@@ -1,0 +1,1138 @@
+{%- comment -%}
+  "Build Your Agenda" bundle builder — mirrors the Foxsell Mix & Match block of the original store.
+  Products come from "product" blocks, each assigned to a step (1–5). Everything is added to the cart
+  as regular lines sharing hidden _bundle properties, then the customer is sent to the cart page.
+{%- endcomment -%}
+{%- liquid
+  assign step_count = 5
+  assign title_1 = section.settings.step_1_title
+  assign title_2 = section.settings.step_2_title
+  assign title_3 = section.settings.step_3_title
+  assign title_4 = section.settings.step_4_title
+  assign title_5 = section.settings.step_5_title
+-%}
+
+<section class="bya" data-bya data-section-id="{{ section.id }}">
+  <h1 class="h2 bya__page-title">{{ section.settings.heading | escape }}</h1>
+
+  <div class="bya__container">
+    <div class="bya__steps">
+      {%- for n in (1..step_count) -%}
+        {%- liquid
+          assign step_key = n | append: ''
+          case n
+            when 1
+              assign step_title = title_1
+              assign step_rule = 'Select 1 item(s)'
+            when 2
+              assign step_title = title_2
+              assign step_rule = 'Optional, select up to 1 item(s)'
+            when 3
+              assign step_title = title_3
+              assign step_rule = 'Optional, select up to 1 item(s)'
+            when 4
+              assign step_title = title_4
+              assign step_rule = 'Optional, select up to 1 item(s)'
+            else
+              assign step_title = title_5
+              assign step_rule = 'Optional'
+          endcase
+        -%}
+        <div class="bya__step" data-step="{{ forloop.index0 }}" {% unless forloop.first %}hidden{% endunless %}>
+          <div class="bya__step-header">
+            <p class="bya__step-title">Step {{ n }}</p>
+            <p class="bya__step-rule">{{ step_rule }}</p>
+            <p class="bya__step-description">{{ step_title | escape }}</p>
+          </div>
+
+          <ul class="bya__grid">
+            {%- assign card_index = 0 -%}
+            {%- for block in section.blocks -%}
+              {%- if block.settings.step != step_key or block.settings.product == blank -%}{%- continue -%}{%- endif -%}
+              {%- assign product = block.settings.product -%}
+              <li
+                class="bya__card"
+                data-card
+                data-handle="{{ product.handle }}"
+                style="animation-delay: {{ card_index | times: 45 | plus: 40 | at_most: 260 }}ms"
+                {{ block.shopify_attributes }}
+              >
+                <button type="button" class="bya__card-media" aria-haspopup="dialog" aria-label="{{ product.title | escape }}" data-open-modal>
+                  {%- if product.featured_image -%}
+                    {{ product.featured_image | image_url: width: 600 | image_tag: alt: '', loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1024px) 220px, 50vw' }}
+                  {%- endif -%}
+                </button>
+                <div class="bya__card-info">
+                  <p class="bya__card-title">{{ product.title | escape }}</p>
+                  <p class="bya__card-price">{{ product.price | money_without_trailing_zeros }}</p>
+                  <div class="bya__card-action" data-control></div>
+                </div>
+              </li>
+              {%- assign card_index = card_index | plus: 1 -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="bya__summary-wrapper">
+      <div class="bya__overlay" data-summary-overlay></div>
+      <aside class="bya__summary" aria-label="My Agenda" data-summary>
+        <div class="bya__summary-header">
+          <button type="button" class="bya__summary-title" aria-expanded="false" data-summary-toggle>
+            <span>My Agenda (<span data-item-count>0</span>)</span>
+            <span class="bya__toggle-icon">{% render 'icon', icon: 'chevron-down' %}</span>
+          </button>
+          <span class="bya__summary-price" data-total></span>
+        </div>
+
+        <div class="bya__progress">
+          <p class="bya__progress-label" data-progress-label></p>
+          <div class="bya__bars">
+            {%- for n in (1..step_count) -%}<span class="bya__track" data-track></span>{%- endfor -%}
+          </div>
+        </div>
+
+        <div class="bya__summary-steps" data-summary-steps></div>
+
+        <div class="bya__navigation">
+          <button type="button" class="bya__back" data-back>
+            <svg viewBox="0 0 8 12" aria-hidden="true"><path d="M6.5 1 1.5 6l5 5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+            Back
+          </button>
+          <button type="button" class="bya__primary" data-primary></button>
+        </div>
+        <p class="bya__error" data-error hidden></p>
+      </aside>
+    </div>
+  </div>
+
+  <div class="bya__modal-overlay" data-modal-overlay></div>
+  <div class="bya__modal" role="dialog" aria-modal="true" aria-hidden="true" data-modal inert>
+    <button type="button" class="bya__modal-close" data-modal-close>
+      Close {% render 'icon', icon: 'close' %}
+    </button>
+    <div class="bya__modal-content" data-modal-content></div>
+  </div>
+
+  <script type="application/json" data-bya-products>
+    [
+      {%- assign first = true -%}
+      {%- for block in section.blocks -%}
+        {%- assign product = block.settings.product -%}
+        {%- if product == blank -%}{%- continue -%}{%- endif -%}
+        {%- unless first -%},{%- endunless -%}
+        {%- assign first = false -%}
+        {
+          "step": {{ block.settings.step | plus: 0 | minus: 1 }},
+          "handle": {{ product.handle | json }},
+          "title": {{ product.title | json }},
+          "variantId": {{ product.selected_or_first_available_variant.id | json }},
+          "available": {{ product.available | json }},
+          "price": {{ product.price | json }},
+          "priceFormatted": {{ product.price | money_without_trailing_zeros | json }},
+          "image": {{ product.featured_image | image_url: width: 240 | json }},
+          "images": [
+            {%- for image in product.images limit: 10 -%}
+              {{ image | image_url: width: 900 | json }}{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          ],
+          "description": {{ product.description | json }}
+        }
+      {%- endfor -%}
+    ]
+  </script>
+  {%- comment -%} A formatted sample amount gives JS the store's money format for the current currency {%- endcomment -%}
+  <script type="application/json" data-bya-money>
+    {{ 100000 | money_without_trailing_zeros | json }}
+  </script>
+</section>
+
+<script>
+  (() => {
+    const root = document.querySelector('[data-bya][data-section-id="{{ section.id }}"]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+
+    const products = JSON.parse(root.querySelector('[data-bya-products]').textContent);
+    const moneySample = JSON.parse(root.querySelector('[data-bya-money]').textContent);
+    const moneyMatch = moneySample.match(/1([.,'\s]?)000/);
+    const steps = [
+      { required: true, max: 1, rule: 'Select 1 item(s)' },
+      { required: false, max: 1, rule: 'Optional, select up to 1 item(s)' },
+      { required: false, max: 1, rule: 'Optional, select up to 1 item(s)' },
+      { required: false, max: 1, rule: 'Optional, select up to 1 item(s)' },
+      { required: false, max: null, rule: 'Optional' },
+    ];
+    const last = steps.length - 1;
+    const byHandle = Object.fromEntries(products.map((product) => [product.handle, product]));
+    const selection = steps.map(() => ({}));
+    let current = 0;
+    let modal = null;
+
+    const icons = {
+      minus: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0 6h12" stroke="currentColor" stroke-width="1.5"/></svg>',
+      plus: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0v12M0 6h12" stroke="currentColor" stroke-width="1.5"/></svg>',
+      right: '<svg viewBox="0 0 8 12" aria-hidden="true"><path d="m1.5 1 5 5-5 5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>',
+      trash: '<svg viewBox="0 0 16 18" aria-hidden="true"><path d="M1 4h14M5.5 4V2h5v2M3 4l.8 12.2a1 1 0 0 0 1 .8h6.4a1 1 0 0 0 1-.8L13 4M6.5 7.5v6M9.5 7.5v6" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>',
+    };
+
+    const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+    // Same output as Liquid's money_without_trailing_zeros, using the sample "£1,000" as a template
+    const money = (cents) => {
+      if (!moneyMatch) return (cents / 100).toFixed(2);
+      const separator = moneyMatch[1];
+      const units = Math.floor(cents / 100);
+      const decimals = cents % 100;
+      let amount = String(units).replace(/\B(?=(\d{3})+(?!\d))/g, separator);
+      if (decimals) amount += (separator === '.' ? ',' : '.') + String(decimals).padStart(2, '0');
+      return moneySample.replace(moneyMatch[0], amount);
+    };
+
+    const stepCount = (index) => Object.values(selection[index]).reduce((sum, quantity) => sum + quantity, 0);
+    const canAdd = (index) => steps[index].max === null || stepCount(index) < steps[index].max;
+    const items = () =>
+      products
+        .filter((product) => selection[product.step][product.handle])
+        .map((product) => ({ product, quantity: selection[product.step][product.handle] }));
+    const requiredDone = () => steps.every((step, index) => !step.required || stepCount(index) === step.max);
+
+    const controlHTML = (product) => {
+      const quantity = selection[product.step][product.handle] || 0;
+      const label = escape(product.title);
+      if (!quantity) {
+        const disabled = !product.available || !canAdd(product.step) ? 'disabled' : '';
+        return `<button type="button" class="bya__add" aria-label="Add ${label}" data-set="1" ${disabled}>${product.available ? 'Add' : 'Sold out'}</button>`;
+      }
+      return `<div class="bya__stepper">
+        <button type="button" data-set="${quantity - 1}"><span class="sr-only">Remove ${label}</span>${icons.minus}</button>
+        <span>${quantity}</span>
+        <button type="button" data-set="${quantity + 1}" ${canAdd(product.step) ? '' : 'disabled'}><span class="sr-only">Add ${label}</span>${icons.plus}</button>
+      </div>`;
+    };
+
+    const goTo = (index) => {
+      current = index;
+      root.querySelector('[data-summary-toggle]').setAttribute('aria-expanded', 'false');
+      root.classList.remove('bya--summary-open');
+      window.scrollTo({ top: root.getBoundingClientRect().top + window.scrollY - (document.querySelector('[data-header]')?.offsetHeight || 0), behavior: 'smooth' });
+      render();
+    };
+
+    const setQuantity = (handle, quantity) => {
+      const product = byHandle[handle];
+      const step = steps[product.step];
+      const previous = selection[product.step][handle] || 0;
+      const others = stepCount(product.step) - previous;
+      const next = Math.max(0, step.max === null ? quantity : Math.min(quantity, step.max - others));
+      if (next) selection[product.step][handle] = next;
+      else delete selection[product.step][handle];
+
+      // A step that is now full moves straight on to the next one, like the original
+      if (step.max !== null && others + next === step.max && next > previous) {
+        closeModal();
+        if (product.step < last) return goTo(product.step + 1);
+      }
+      render();
+    };
+
+    const renderSummary = () => {
+      const picked = items();
+      const total = picked.reduce((sum, item) => sum + item.quantity * item.product.price, 0);
+      root.querySelector('[data-item-count]').textContent = picked.reduce((sum, item) => sum + item.quantity, 0);
+      root.querySelector('[data-total]').textContent = money(total);
+      root.querySelector('[data-progress-label]').textContent = `Step ${current + 1} of ${steps.length}`;
+      root.querySelectorAll('[data-track]').forEach((track, index) => track.classList.toggle('is-done', index <= current));
+
+      root.querySelector('[data-summary-steps]').innerHTML = steps
+        .map((step, index) => {
+          const stepItems = picked.filter((item) => item.product.step === index);
+          const body = stepItems.length
+            ? `<ul class="bya__summary-items">${stepItems
+                .map(
+                  ({ product, quantity }) => `<li class="bya__summary-item">
+                    <img src="${product.image}" alt="" width="60" height="75" loading="lazy">
+                    <div class="bya__summary-item-info">
+                      <p class="bya__summary-item-title">${escape(product.title)}</p>
+                      <p>${product.priceFormatted}</p>
+                    </div>
+                    <span class="bya__summary-quantity">× ${quantity}</span>
+                    <button type="button" class="bya__summary-delete" data-remove="${product.handle}">
+                      <span class="sr-only">Remove ${escape(product.title)}</span>${icons.trash}
+                    </button>
+                  </li>`,
+                )
+                .join('')}</ul>`
+            : `<div class="bya__empty-step">
+                <button type="button" class="bya__empty-step-add" data-go="${index}"><span class="sr-only">Go to step ${index + 1}</span>${icons.plus}</button>
+                <p class="bya__empty-step-text">${step.rule}</p>
+              </div>`;
+          return `<div class="bya__summary-step"><p class="bya__summary-step-title">Step ${index + 1}</p>${body}</div>`;
+        })
+        .join('');
+
+      const back = root.querySelector('[data-back]');
+      const primary = root.querySelector('[data-primary]');
+      back.disabled = current === 0;
+      if (current === last) {
+        primary.innerHTML = `Add to cart - ${money(total)}`;
+        primary.disabled = !requiredDone();
+        primary.dataset.action = 'cart';
+      } else {
+        const blocked = steps[current].required && stepCount(current) < steps[current].max;
+        primary.innerHTML = `${!blocked && stepCount(current) === 0 ? 'Skip' : 'Next'} ${icons.right}`;
+        primary.disabled = blocked;
+        primary.dataset.action = 'next';
+      }
+    };
+
+    const render = () => {
+      root.querySelectorAll('[data-step]').forEach((step) => {
+        step.hidden = Number(step.dataset.step) !== current;
+      });
+      root.querySelectorAll(`[data-step="${current}"] [data-card]`).forEach((card) => {
+        const product = byHandle[card.dataset.handle];
+        card.classList.toggle('is-selected', Boolean(selection[product.step][product.handle]));
+        card.querySelector('[data-control]').innerHTML = controlHTML(product);
+      });
+      if (modal) renderModalAction();
+      renderSummary();
+    };
+
+    /* Product drawer */
+    const modalEl = root.querySelector('[data-modal]');
+    const renderModalAction = () => {
+      const action = modalEl.querySelector('[data-modal-action]');
+      if (action) action.innerHTML = controlHTML(modal);
+    };
+
+    const showImage = (index) => {
+      modalEl.querySelector('[data-modal-image]').src = modal.images[index];
+      modalEl.querySelectorAll('[data-thumb]').forEach((thumb, thumbIndex) => thumb.classList.toggle('is-active', thumbIndex === index));
+    };
+
+    const openModal = (handle) => {
+      modal = byHandle[handle];
+      const images = modal.images.length ? modal.images : [modal.image];
+      modalEl.querySelector('[data-modal-content]').innerHTML = `
+        <div class="bya__modal-media"><img src="${images[0]}" alt="${escape(modal.title)}" data-modal-image></div>
+        ${
+          images.length > 1
+            ? `<div class="bya__thumbnails">${images
+                .map((image, index) => `<button type="button" class="bya__thumbnail${index ? '' : ' is-active'}" data-thumb="${index}"><span class="sr-only">Show image ${index + 1}</span><img src="${image}" alt="" loading="lazy"></button>`)
+                .join('')}</div>`
+            : ''
+        }
+        <p class="bya__modal-title">${escape(modal.title)}</p>
+        <p class="bya__modal-price">${modal.priceFormatted}</p>
+        <div class="prose bya__modal-description">${modal.description}</div>
+        <div class="bya__modal-action" data-modal-action></div>`;
+      fillPreorderDates(modalEl);
+      renderModalAction();
+      modalEl.inert = false;
+      modalEl.setAttribute('aria-hidden', 'false');
+      root.classList.add('bya--modal-open');
+      document.documentElement.style.overflow = 'hidden';
+      modalEl.querySelector('[data-modal-close]').focus({ preventScroll: true });
+    };
+
+    function closeModal() {
+      if (!modal) return;
+      modal = null;
+      modalEl.inert = true;
+      modalEl.setAttribute('aria-hidden', 'true');
+      root.classList.remove('bya--modal-open');
+      document.documentElement.style.overflow = '';
+    }
+
+    // Same rolling pre-order date as the theme script, for descriptions injected in the drawer
+    function fillPreorderDates(scope) {
+      scope.querySelectorAll('[data-preorder-ordinal]').forEach((el) => {
+        const date = new Date();
+        date.setDate(date.getDate() + (parseInt(el.getAttribute('data-offset-days'), 10) || 16));
+        const day = date.getDate();
+        const suffix = day >= 11 && day <= 13 ? 'th' : { 1: 'st', 2: 'nd', 3: 'rd' }[day % 10] || 'th';
+        el.textContent = `${day}${suffix} ${date.toLocaleDateString('en-GB', { month: 'long' })}`;
+      });
+    }
+
+    /* Add to cart: every component becomes its own line, grouped by hidden _bundle properties */
+    const addToCart = async (button) => {
+      const error = root.querySelector('[data-error]');
+      error.hidden = true;
+      button.disabled = true;
+      button.classList.add('is-loading');
+      const bundleId = `build-${Date.now()}`;
+      try {
+        const response = await fetch(`${window.theme?.routes?.cartAdd || '/cart/add'}.js`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          // Reversed because the cart lists the most recently added line first: the agenda ends up on top
+          body: JSON.stringify({
+            items: items()
+              .reverse()
+              .map(({ product, quantity }) => ({
+                id: product.variantId,
+                quantity,
+                properties: { _bundle: 'Build Your Agenda', _bundle_id: bundleId },
+              })),
+          }),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.description || result.message);
+        window.location.href = window.theme?.routes?.cart || '/cart';
+      } catch (exception) {
+        error.textContent = exception.message;
+        error.hidden = false;
+        button.disabled = false;
+        button.classList.remove('is-loading');
+      }
+    };
+
+    root.addEventListener('click', (event) => {
+      const set = event.target.closest('[data-set]');
+      if (set) {
+        const handle = set.closest('[data-card]')?.dataset.handle || modal?.handle;
+        if (handle) setQuantity(handle, Number(set.dataset.set));
+        return;
+      }
+      const openButton = event.target.closest('[data-open-modal]');
+      if (openButton) return openModal(openButton.closest('[data-card]').dataset.handle);
+      const thumb = event.target.closest('[data-thumb]');
+      if (thumb) return showImage(Number(thumb.dataset.thumb));
+      if (event.target.closest('[data-modal-close], [data-modal-overlay]')) return closeModal();
+      const remove = event.target.closest('[data-remove]');
+      if (remove) return setQuantity(remove.dataset.remove, 0);
+      const go = event.target.closest('[data-go]');
+      if (go) return goTo(Number(go.dataset.go));
+      if (event.target.closest('[data-back]')) return goTo(current - 1);
+      const primary = event.target.closest('[data-primary]');
+      if (primary) return primary.dataset.action === 'cart' ? addToCart(primary) : goTo(current + 1);
+      const toggle = event.target.closest('[data-summary-toggle]');
+      if (toggle || event.target.closest('[data-summary-overlay]')) {
+        const open = !root.classList.contains('bya--summary-open') && Boolean(toggle);
+        root.classList.toggle('bya--summary-open', open);
+        root.querySelector('[data-summary-toggle]').setAttribute('aria-expanded', String(open));
+      }
+    });
+
+    document.addEventListener('keydown', (event) => event.key === 'Escape' && closeModal());
+
+    render();
+  })();
+</script>
+
+{% stylesheet %}
+  .bya {
+    --line: 92 36 54;
+    --sidebar-line: 220 207 205;
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --title-h: 56px;
+    padding: 28px 16px calc(28px + 190px);
+    background: rgb(var(--bordeaux));
+    color: rgb(var(--cream));
+  }
+
+  @media (min-width: 768px) {
+    .bya {
+      --title-h: 68px;
+      padding: 42px 40px;
+    }
+  }
+
+  .bya__page-title {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    min-height: var(--title-h);
+    margin: 0 0 clamp(16px, 2vw, 28px);
+    padding-block: 8px;
+    font-size: clamp(20px, 2.4vw, 30px);
+    line-height: 1.5;
+    background: rgb(var(--bordeaux));
+  }
+
+  .bya__container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(32px, 4vw, 64px);
+  }
+
+  @media (min-width: 768px) {
+    .bya__container {
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 360px);
+      align-items: start;
+    }
+  }
+
+  @keyframes bya-rise {
+    from { opacity: 0; transform: translateY(10px); }
+  }
+
+  @keyframes bya-fade {
+    from { opacity: 0; }
+  }
+
+  @keyframes bya-pop {
+    from { transform: scale(0.92); }
+  }
+
+  .bya__step {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    animation: bya-fade 0.2s var(--ease) both;
+  }
+
+  .bya__step[hidden] {
+    display: none;
+  }
+
+  .bya__step-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgb(var(--line));
+  }
+
+  .bya__step-header p {
+    margin: 0;
+  }
+
+  .bya__step-title {
+    font: 400 clamp(20px, 2vw, 28px) / 1.5 var(--heading-font);
+    text-transform: uppercase;
+  }
+
+  .bya__step-rule {
+    font-size: 14px;
+    color: color-mix(in srgb, rgb(var(--cream)) 70%, rgb(var(--bordeaux)));
+  }
+
+  .bya__step-description {
+    font-size: 15px;
+  }
+
+  .bya__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 1024px) {
+    .bya__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .bya__card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgb(var(--line));
+    background: rgb(var(--bordeaux));
+    animation: bya-rise 280ms var(--ease) both;
+    transition: transform 220ms var(--ease), box-shadow 220ms ease, border-color 220ms ease;
+  }
+
+  .bya__card.is-selected {
+    border-color: rgb(var(--cream));
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .bya__card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -16px rgb(0 0 0 / 0.6);
+      border-color: rgb(var(--cream) / 0.35);
+    }
+
+    .bya__card.is-selected:hover {
+      border-color: rgb(var(--cream));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bya__card,
+    .bya__step {
+      animation: none;
+    }
+
+    .bya__card:hover {
+      transform: none;
+    }
+  }
+
+  .bya__card-media {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    padding: 0;
+    background: rgb(var(--cream));
+  }
+
+  .bya__card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .bya__card-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+  }
+
+  .bya__card-info p {
+    margin: 0;
+  }
+
+  @media (min-width: 768px) {
+    .bya__card-info {
+      padding: 16px;
+    }
+  }
+
+  .bya__card-title {
+    font: 400 14px / 1.5 var(--heading-font);
+    text-transform: uppercase;
+  }
+
+  .bya__card-price {
+    font-size: 14px;
+  }
+
+  .bya__card-action {
+    margin-top: auto;
+    padding-top: 10px;
+  }
+
+  .bya__add {
+    width: 100%;
+    min-height: 44px;
+    padding-inline: 8px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border: 1px solid rgb(var(--cream));
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .bya__add:hover:not(:disabled) {
+    background: rgb(var(--cream));
+    color: rgb(var(--bordeaux));
+  }
+
+  .bya__add:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .bya__stepper {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    min-height: 44px;
+    background: rgb(var(--cream));
+    color: rgb(var(--bordeaux));
+    text-align: center;
+    animation: bya-pop 200ms var(--ease) both;
+  }
+
+  .bya__stepper button {
+    display: grid;
+    place-items: center;
+    height: 44px;
+    color: inherit;
+  }
+
+  .bya__stepper button:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+
+  .bya__stepper svg {
+    width: 11px;
+  }
+
+  /* Summary: fixed bar on mobile, sticky cream card on desktop */
+  .bya__summary-wrapper {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 11;
+  }
+
+  .bya__summary {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px 16px max(10px, env(safe-area-inset-bottom));
+    background: rgb(var(--bordeaux));
+    border-top: 1px solid rgb(var(--line));
+  }
+
+  .bya__overlay {
+    position: fixed;
+    inset: 0;
+    background: rgb(194 194 194 / 0.32);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease-out, visibility 0.2s;
+  }
+
+  .bya--summary-open .bya__overlay {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .bya__summary-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .bya__summary-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 400 20px / 1.5 var(--heading-font);
+    text-transform: uppercase;
+  }
+
+  .bya__toggle-icon {
+    display: grid;
+    width: 12px;
+    transform: rotate(180deg);
+    transition: transform 0.2s ease;
+  }
+
+  .bya__summary-title[aria-expanded="true"] .bya__toggle-icon {
+    transform: none;
+  }
+
+  .bya__summary-price {
+    font: 400 16px / 1.5 var(--heading-font);
+  }
+
+  .bya__progress {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .bya__progress-label {
+    margin: 0;
+    font-size: 15px;
+  }
+
+  .bya__bars {
+    display: flex;
+    gap: 8px;
+  }
+
+  .bya__track {
+    flex: 1;
+    height: 3px;
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    transition: background-color 0.3s ease;
+  }
+
+  .bya__track.is-done {
+    background: currentColor;
+  }
+
+  .bya__summary-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-height: 0;
+    overflow: hidden;
+    margin-top: -12px;
+  }
+
+  .bya--summary-open .bya__summary-steps {
+    max-height: 40vh;
+    overflow: auto;
+    margin-top: 0;
+    transition: max-height 0.28s ease-out;
+  }
+
+  .bya__summary-step {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .bya__summary-step p,
+  .bya__summary-items {
+    margin: 0;
+  }
+
+  .bya__summary-step-title {
+    font: 400 16px / 1.5 var(--heading-font);
+    text-transform: uppercase;
+  }
+
+  .bya__empty-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .bya__empty-step-add {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgb(var(--line));
+  }
+
+  .bya__empty-step-add svg {
+    width: 10px;
+  }
+
+  .bya__empty-step-text {
+    font-size: 14px;
+  }
+
+  .bya__summary-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bya__summary-item {
+    display: grid;
+    grid-template-columns: 60px 1fr auto auto;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+  }
+
+  .bya__summary-item img {
+    width: 60px;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+  }
+
+  .bya__summary-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .bya__summary-item-title,
+  .bya__summary-quantity {
+    font-family: var(--heading-font);
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+
+  .bya__summary-quantity {
+    white-space: nowrap;
+  }
+
+  .bya__summary-delete {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 44px;
+  }
+
+  .bya__summary-delete svg {
+    width: 13px;
+  }
+
+  .bya__navigation {
+    display: flex;
+    gap: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgb(var(--line));
+  }
+
+  .bya__back,
+  .bya__primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    font-size: var(--text-sm);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    line-height: 1.65;
+  }
+
+  .bya__back {
+    min-width: 44px;
+  }
+
+  .bya__primary {
+    flex-grow: 1;
+    padding-inline: 12px;
+    background: rgb(var(--cream));
+    color: rgb(var(--bordeaux));
+    transition: transform 140ms var(--ease), filter 160ms ease;
+  }
+
+  .bya__primary:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .bya__primary:hover:not(:disabled) {
+      filter: brightness(1.05);
+    }
+  }
+
+  .bya__back:disabled,
+  .bya__primary:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .bya__primary.is-loading {
+    cursor: progress;
+  }
+
+  .bya__back svg,
+  .bya__primary svg {
+    width: 6px;
+  }
+
+  .bya__error {
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+
+  @media (min-width: 768px) {
+    .bya__summary-wrapper {
+      position: static;
+      align-self: stretch;
+    }
+
+    .bya__overlay {
+      display: none;
+    }
+
+    .bya__summary {
+      --line: var(--sidebar-line);
+      position: sticky;
+      top: calc(var(--header-height) + var(--title-h) + 16px);
+      max-height: calc(100dvh - var(--header-height) - var(--title-h) - 32px);
+      gap: 20px;
+      padding: 20px;
+      overflow: hidden;
+      background: rgb(var(--cream));
+      color: rgb(var(--bordeaux));
+      border: 1px solid rgb(var(--line));
+    }
+
+    .bya__summary-header {
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgb(var(--line));
+    }
+
+    .bya__summary-title {
+      pointer-events: none;
+    }
+
+    .bya__toggle-icon {
+      display: none;
+    }
+
+    .bya__summary-steps,
+    .bya--summary-open .bya__summary-steps {
+      flex: 1 1 auto;
+      min-height: 0;
+      max-height: none;
+      margin-top: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-gutter: stable;
+    }
+
+    .bya__navigation {
+      flex-shrink: 0;
+      padding-top: 20px;
+    }
+
+    .bya__primary {
+      background: rgb(var(--bordeaux));
+      color: rgb(var(--cream));
+    }
+  }
+
+  /* Product drawer */
+  .bya__modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgb(0 0 0 / 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s;
+  }
+
+  .bya--modal-open .bya__modal-overlay {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .bya__modal {
+    position: fixed;
+    inset: 0 0 0 auto;
+    z-index: 61;
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 440px);
+    padding: 20px;
+    background: rgb(var(--bordeaux));
+    color: rgb(var(--cream));
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.4s var(--ease), visibility 0.4s;
+  }
+
+  .bya--modal-open .bya__modal {
+    transform: none;
+    visibility: visible;
+  }
+
+  .bya__modal-close {
+    align-self: flex-end;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: var(--text-sm);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .bya__modal-close svg {
+    width: 14px;
+  }
+
+  .bya__modal-content {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+  }
+
+  .bya__modal-content > p {
+    margin: 0;
+  }
+
+  .bya__modal-media img {
+    width: 100%;
+    height: 30dvh;
+    object-fit: contain;
+  }
+
+  @media (min-width: 768px) {
+    .bya__modal-media img {
+      height: auto;
+      aspect-ratio: 4 / 5;
+    }
+  }
+
+  .bya__thumbnails {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: -12px;
+    padding-inline: 1px;
+  }
+
+  .bya__thumbnail {
+    width: calc((100% - 9 * 4px) / 10);
+    padding: 0;
+    outline: 1px solid transparent;
+  }
+
+  .bya__thumbnail.is-active {
+    outline-color: rgb(var(--cream));
+  }
+
+  .bya__modal-title {
+    font: 400 20px / 1.5 var(--heading-font);
+    text-transform: uppercase;
+  }
+
+  .bya__modal-price {
+    margin-top: -8px !important;
+    font-size: 18px;
+  }
+
+  .bya__modal-description {
+    font-size: 15px;
+  }
+
+  .bya__modal-action {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    margin-top: auto;
+    padding-top: 8px;
+    background: rgb(var(--bordeaux));
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Build your agenda",
+  "class": "shopify-section--build-your-agenda",
+  "max_blocks": 50,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Build your dream Agenda" },
+    { "type": "text", "id": "step_1_title", "label": "Step 1 title (required, 1 item)", "default": "Choose your agenda" },
+    { "type": "text", "id": "step_2_title", "label": "Step 2 title (optional, up to 1)", "default": "Choose your pouch" },
+    { "type": "text", "id": "step_3_title", "label": "Step 3 title (optional, up to 1)", "default": "Choose your whiteboard" },
+    { "type": "text", "id": "step_4_title", "label": "Step 4 title (optional, up to 1)", "default": "Choose your mirror" },
+    { "type": "text", "id": "step_5_title", "label": "Step 5 title (optional, unlimited)", "default": "Choose your inserts" }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        {
+          "type": "select",
+          "id": "step",
+          "label": "Step",
+          "options": [
+            { "value": "1", "label": "Step 1" },
+            { "value": "2", "label": "Step 2" },
+            { "value": "3", "label": "Step 3" },
+            { "value": "4", "label": "Step 4" },
+            { "value": "5", "label": "Step 5" }
+          ],
+          "default": "1"
+        }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Build your agenda" }]
+}
+{% endschema %}

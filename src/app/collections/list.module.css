@@ -1,0 +1,75 @@
+.section {
+  padding-block: var(--section-spacing);
+}
+
+.stack {
+  display: grid;
+  gap: var(--section-stack-gap);
+  text-align: center;
+}
+
+.list {
+  --per-row: 1;
+  --gap: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+
+@media (min-width: 700px) {
+  .list {
+    --per-row: 2;
+    --gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1000px) {
+  .list {
+    --per-row: 3;
+  }
+}
+
+.card {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  flex-basis: calc(100% / var(--per-row) - var(--gap) * (var(--per-row) - 1) / var(--per-row));
+  text-align: start;
+}
+
+.card img {
+  grid-area: 1 / 1;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.15, 0.75, 0.5, 1);
+}
+
+/* 30% black overlay, as on the original */
+.card::before {
+  content: "";
+  grid-area: 1 / 1;
+  z-index: 1;
+  background: rgb(0 0 0 / 0.3);
+  pointer-events: none;
+}
+
+.title {
+  grid-area: 1 / 1;
+  z-index: 2;
+  place-self: end start;
+  padding: 1.25rem;
+  color: #fff;
+}
+
+@media (min-width: 1000px) {
+  .title {
+    padding: 3rem;
+  }
+}
+
+@media (pointer: fine) {
+  .card:hover img {
+    transform: scale(1.05);
+  }
+}

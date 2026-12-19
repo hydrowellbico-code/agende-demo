@@ -1,0 +1,18 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "agende-main-menu",
+        "color_scheme": "bordeaux",
+        "show_localization": true,
+        "show_search": false
+      }
+    }
+  },
+  "order": [
+    "header"
+  ]
+}

@@ -1,0 +1,191 @@
+.section {
+  padding-block: var(--section-spacing);
+}
+
+.container {
+  --container-max-width: 61.25rem;
+  display: grid;
+  gap: var(--section-stack-gap);
+  text-align: center;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.table th {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgb(var(--border-color));
+  font-weight: 400;
+  text-align: start;
+}
+
+.table th:last-child,
+.table td:last-child {
+  text-align: end;
+}
+
+.table td {
+  padding-block: 1.5rem;
+  border-bottom: 1px solid rgb(var(--border-color));
+  vertical-align: top;
+}
+
+.product {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.product img {
+  width: 6rem;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+}
+
+.quantity {
+  display: inline-flex;
+  border: 1px solid rgb(var(--border-color));
+}
+
+.quantity button,
+.quantity span {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.remove {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: var(--text-xs);
+}
+
+.cartFooter {
+  display: grid;
+  gap: 2rem;
+  text-align: start;
+}
+
+@media (min-width: 700px) {
+  .cartFooter {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 3rem;
+  }
+
+  .cartFooter > * {
+    width: min(24rem, 100%);
+  }
+}
+
+.note {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.field {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid rgb(var(--border-color));
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: text;
+}
+
+.field:focus {
+  outline: none;
+  border-color: currentColor;
+}
+
+.summary {
+  display: grid;
+  gap: 0.5rem;
+}
+
+@media (min-width: 700px) {
+  .summary {
+    justify-items: end;
+    text-align: end;
+  }
+}
+
+.total {
+  display: flex;
+  gap: 1.5rem;
+  font-size: var(--text-lg, 1rem);
+}
+
+.summary .text-subdued,
+.summary p:nth-child(2) {
+  font-size: var(--text-sm);
+}
+
+.checkout {
+  margin-top: 1rem;
+}
+
+/* Bordered box whose title sits on the top border */
+.estimate {
+  position: relative;
+  margin-top: 2rem;
+  padding: 2.5rem 1.25rem 1.25rem;
+  border: 1px solid rgb(var(--border-color));
+}
+
+@media (min-width: 1000px) {
+  .estimate {
+    margin-top: 4rem;
+    padding: 3rem;
+  }
+}
+
+.estimateTitle {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  padding-inline: 0.5rem;
+  background: rgb(var(--background));
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+
+.estimateForm {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 700px) {
+  .estimateForm {
+    display: flex;
+    justify-content: center;
+  }
+
+  .estimateForm .field {
+    max-width: 15rem;
+  }
+}
+
+@media (max-width: 699px) {
+  .table thead {
+    display: none;
+  }
+
+  .table td:nth-child(2) {
+    padding-inline: 0.75rem;
+  }
+}
+
+/* Components of a "Build Your Agenda" bundle line */
+.components {
+  margin-top: 0.75rem;
+  padding-left: 1.125rem;
+  list-style: disc;
+  display: grid;
+  row-gap: 0.15rem;
+  color: rgb(var(--text-color) / 0.65);
+}

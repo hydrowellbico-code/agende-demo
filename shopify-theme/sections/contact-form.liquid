@@ -1,0 +1,152 @@
+{%- assign form_id = 'ContactForm-' | append: section.id -%}
+<section class="contact-section scheme-{{ section.settings.color_scheme }}">
+  <div class="container container--xs contact-section__stack">
+    {%- if section.settings.heading != blank or section.settings.text != blank -%}
+      <div class="prose contact-section__intro">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="h1">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {{ section.settings.text }}
+      </div>
+    {%- endif -%}
+
+    {%- form 'contact', id: form_id, class: 'contact-form' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="contact-form__success" role="status">{{ 'contact.success' | t }}</p>
+      {%- else -%}
+        {%- if form.errors -%}
+          <div class="form-message" role="alert">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+        <div class="contact-form__fieldset">
+          <div class="contact-form__row">
+            <div class="field">
+              <input
+                id="{{ form_id }}-name"
+                type="text"
+                name="contact[name]"
+                class="input"
+                placeholder="{{ 'contact.name' | t }}"
+                value="{{ form.name }}"
+                autocomplete="name"
+                required
+              >
+              <label for="{{ form_id }}-name" class="field__label">{{ 'contact.name' | t }}</label>
+            </div>
+            <div class="field">
+              <input
+                id="{{ form_id }}-email"
+                type="email"
+                name="contact[email]"
+                class="input"
+                placeholder="{{ 'contact.email' | t }}"
+                value="{{ form.email }}"
+                autocomplete="email"
+                required
+              >
+              <label for="{{ form_id }}-email" class="field__label">{{ 'contact.email' | t }}</label>
+            </div>
+          </div>
+          {%- if section.settings.show_phone -%}
+            <div class="field">
+              <input
+                id="{{ form_id }}-phone"
+                type="tel"
+                name="contact[phone]"
+                class="input"
+                placeholder="{{ 'contact.phone' | t }}"
+                value="{{ form.phone }}"
+                autocomplete="tel"
+              >
+              <label for="{{ form_id }}-phone" class="field__label">{{ 'contact.phone' | t }}</label>
+            </div>
+          {%- endif -%}
+          <div class="field">
+            <textarea
+              id="{{ form_id }}-body"
+              name="contact[body]"
+              rows="4"
+              class="input"
+              placeholder="{{ 'contact.message' | t }}"
+              required
+            >{{ form.body }}</textarea>
+            <label for="{{ form_id }}-body" class="field__label">{{ 'contact.message' | t }}</label>
+          </div>
+        </div>
+        <button type="submit" class="button contact-form__submit">{{ 'contact.send' | t }}</button>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .contact-section {
+    padding-block: var(--section-spacing);
+  }
+
+  .contact-section__stack {
+    display: grid;
+    gap: var(--section-stack-gap);
+  }
+
+  .contact-section__intro {
+    text-align: center;
+  }
+
+  .contact-form {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .contact-form__fieldset {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .contact-form__row {
+    display: grid;
+    gap: inherit;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  }
+
+  .contact-form textarea {
+    resize: vertical;
+  }
+
+  .contact-form__submit {
+    justify-self: center;
+  }
+
+  .contact-form__success {
+    text-align: center;
+    padding: 1rem;
+    border: 1px solid rgb(var(--border-color));
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "GET IN TOUCH" },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Have a question or want to work with us? Get in touch with the AGENDES team using the form below and we’ll get back to you as soon as possible.</p>"
+    },
+    { "type": "checkbox", "id": "show_phone", "label": "Show phone field", "default": false },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "bordeaux", "label": "Bordeaux" },
+        { "value": "cream", "label": "Cream" },
+        { "value": "grey", "label": "Grey" }
+      ],
+      "default": "cream"
+    }
+  ],
+  "presets": [{ "name": "Contact form" }]
+}
+{% endschema %}

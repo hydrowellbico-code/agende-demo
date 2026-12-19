@@ -1,0 +1,277 @@
+/* Each block gets margin above and below, like the theme's block rhythm (adjacent margins add up) */
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.info > * {
+  margin-block: 1rem;
+}
+
+.info > :first-child {
+  margin-top: 0;
+}
+
+@media (min-width: 1000px) {
+  .info {
+    position: sticky;
+    z-index: 2;
+    top: calc(var(--header-height) + 20px);
+  }
+}
+
+.info > .title,
+.info > .price {
+  margin-block: 0.5rem;
+}
+
+.info > .separator,
+.info > .description {
+  margin-block: 1.5rem;
+}
+
+.info > .buyButtons {
+  margin-block: 2rem 0;
+}
+
+.paymentTerms {
+  font-size: var(--text-sm);
+  color: rgb(var(--text-color) / 0.65);
+}
+
+.shop {
+  font-family: var(--heading-font);
+  font-size: 0.85em;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+}
+
+.separator {
+  border-top: 1px solid rgb(var(--border-color));
+}
+
+/* Accordions */
+.accordion {
+  border-block: 1px solid rgb(var(--border-color));
+}
+
+.accordion + .accordion {
+  border-top-width: 0;
+}
+
+.toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 0.625rem;
+  padding-block: 1.25rem;
+  text-align: start;
+}
+
+/* Animated plus: rotates 180° and loses its horizontal bar when open */
+.plus {
+  position: relative;
+  flex-shrink: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+}
+
+.plus::before,
+.plus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: currentColor;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  transition: transform 0.25s ease-in-out, opacity 0.25s ease-in-out;
+}
+
+.plus::before {
+  width: 0.625rem;
+  height: 1px;
+}
+
+.plus::after {
+  width: 1px;
+  height: 0.625rem;
+}
+
+.toggle[aria-expanded="true"] .plus::before {
+  opacity: 0;
+}
+
+.toggle[aria-expanded="true"] .plus::before,
+.toggle[aria-expanded="true"] .plus::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.accordionBody {
+  overflow: hidden;
+  transition: height 0.25s ease;
+}
+
+.accordionContent {
+  margin-top: -0.25rem;
+  padding-bottom: 1.25rem;
+  padding-inline-end: 1.25rem;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.contentVisible {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.1s;
+}
+
+/* Quantity selector */
+.quantity {
+  --h: 2.4rem;
+  align-self: flex-start;
+  display: inline-grid;
+  grid-template-columns: var(--h) auto var(--h);
+  grid-auto-rows: var(--h);
+  align-items: center;
+  border: 1px solid rgb(var(--border-color));
+}
+
+@media (min-width: 700px) {
+  .quantity {
+    --h: 2.7rem;
+  }
+}
+
+.quantity button {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+
+.quantity svg {
+  width: 10px;
+  transition: opacity 0.2s;
+}
+
+.quantity button:hover svg,
+.quantity button:disabled svg {
+  opacity: 0.65;
+}
+
+.quantity button:disabled {
+  cursor: default;
+}
+
+.quantity input {
+  min-width: 2.5rem;
+  width: 2.5rem;
+  text-align: center;
+  background: none;
+  cursor: text;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.quantity input::-webkit-inner-spin-button,
+.quantity input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.quantity input:focus {
+  outline: none;
+}
+
+.buyButtons {
+  display: grid;
+  row-gap: 1rem;
+}
+
+.buyButtons .button {
+  width: 100%;
+}
+
+/* Shopify's accelerated checkout button */
+.shopPay {
+  min-height: calc(1lh + 1.3rem + 2px);
+  border-radius: 4px;
+  background: #5a31f4;
+  color: #fff;
+  font: 500 1rem / 1.65 system-ui, sans-serif;
+  transition: background 0.2s;
+}
+
+.shopPay:hover {
+  background: #390ced;
+}
+
+.shopPay .shop {
+  font-weight: 700;
+  font-size: 1.1em;
+}
+
+.morePayment {
+  justify-self: center;
+  margin-top: -0.25rem;
+  font-size: var(--text-sm);
+}
+
+/* Sticky add-to-cart bar: floating button on mobile, full-width bar under the header from 700px */
+.stickyBar {
+  position: fixed;
+  z-index: 3;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  padding: var(--container-gutter);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0.2s;
+}
+
+.stickyBarVisible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.stickyInfo {
+  display: none;
+}
+
+.stickyButton {
+  width: 100%;
+}
+
+@media (min-width: 700px) {
+  .stickyBar {
+    top: var(--header-height);
+    bottom: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.125rem var(--container-gutter);
+    background: rgb(var(--background));
+    border-bottom: 1px solid rgb(var(--border-color));
+  }
+
+  .stickyInfo {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+
+  .stickyInfo img {
+    width: 3.75rem;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+  }
+
+  .stickyButton {
+    width: auto;
+  }
+}

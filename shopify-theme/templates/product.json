@@ -1,0 +1,106 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "installments": {
+          "type": "installments",
+          "settings": {}
+        },
+        "separator": {
+          "type": "separator",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "tab_shipping": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "UK & WORLDWIDE SHIPPING",
+            "content": "<p><strong>Pre-order: 24/48 hour and express/standard delivery starts from dispatch, not the order date.</strong></p><p>Please note that all orders are made on a pre-order basis. Please refer to the product description for the estimated shipping date of your item.</p><p>International Orders: Please note that international orders do not include customs fees. Any applicable customs duties or fees will be payable by the customer upon import.</p><p>For the UK, order before <strong>6pm</strong> for <strong>next-day delivery</strong>. Delivery runs <strong>Monday to Saturday</strong>, and you’ll get a tracking email once your order’s on its way.</p><ul><li>Letter delivery (paper inserts only) £1.95</li><li>48-hour delivery £3.95</li><li>24-hour delivery £5.95</li><li>Free 48-hour delivery on all orders over £250</li></ul><p>Your delivery options and costs are shown at checkout. Next-day and 48-hour delivery are UK only.</p><p>For worldwide, we ship with DHL, fully tracked door to door. Choose Economy or Express at checkout:</p><p><strong>Europe</strong></p><ul><li>Economy (5 to 10 working days) £14</li><li>Express (2 to 4 working days) £18</li></ul><p><strong>USA & Canada</strong></p><ul><li>Economy (5 to 10 working days) £22</li><li>Express (2 to 4 working days) £28</li></ul><p><strong>Rest of the World (Including UAE and everywhere else)</strong></p><ul><li>Economy (5 to 10 working days) £30</li><li>Express (2 to 4 working days) £35</li></ul><p>International delivery times are estimates and don’t include any time held in customs. Any customs duties or import taxes are the responsibility of the recipient.</p><p>Please view our <a href=\"/pages/shipping-and-returns\">returns policy</a> here</p>"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false
+          }
+        },
+        "tabs": {
+          "type": "metafield_tabs",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "installments",
+        "separator",
+        "description",
+        "tabs",
+        "tab_shipping",
+        "variant_picker",
+        "buy_buttons"
+      ],
+      "settings": {
+        "color_scheme": "cream",
+        "show_sticky_bar": false
+      }
+    },
+    "pair_it_with": {
+      "type": "pair-it-with",
+      "blocks": {
+        "agendas": {
+          "type": "collection",
+          "settings": {
+            "title": "Agendas",
+            "collection": "agendas"
+          }
+        },
+        "leather": {
+          "type": "collection",
+          "settings": {
+            "title": "Leather Inserts",
+            "collection": "leather-inserts"
+          }
+        },
+        "paper": {
+          "type": "collection",
+          "settings": {
+            "title": "Paper Refills",
+            "collection": "paper-inserts"
+          }
+        }
+      },
+      "block_order": [
+        "agendas",
+        "leather",
+        "paper"
+      ],
+      "settings": {
+        "subheading": "pair it with",
+        "products_to_show": 12,
+        "show_view_all": true,
+        "color_scheme": "cream"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "pair_it_with"
+  ]
+}

@@ -1,0 +1,153 @@
+<section class="list-collections scheme-{{ section.settings.color_scheme }}">
+  <div class="container list-collections__stack">
+    <h1 class="h2">
+      {%- if section.settings.heading != blank -%}
+        {{ section.settings.heading | escape }}
+      {%- else -%}
+        {{ 'collections.title' | t }}
+      {%- endif -%}
+    </h1>
+    <div class="list-collections__list">
+      {%- liquid
+        if section.settings.sort == 'alphabetical'
+          assign sorted_collections = collections | sort: 'title'
+        else
+          assign sorted_collections = collections
+        endif
+      -%}
+      {%- for collection in sorted_collections -%}
+        <a href="{{ collection.url }}" class="list-collections__card">
+          {%- liquid
+            assign image = collection.featured_image
+            if image == blank
+              assign image = collection.products.first.featured_media.preview_image
+            endif
+          -%}
+          {%- if image -%}
+            {{
+              image
+              | image_url: width: 1200
+              | image_tag: widths: '400,600,800,1000,1200', sizes: '(min-width: 1000px) 33vw, (min-width: 700px) 50vw, 100vw', loading: 'lazy', alt: ''
+            }}
+          {%- else -%}
+            {{ 'collection-1' | placeholder_svg_tag: 'list-collections__placeholder' }}
+          {%- endif -%}
+          <p class="h3 list-collections__title">{{ collection.title | escape }}</p>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .list-collections {
+    padding-block: var(--section-spacing);
+  }
+
+  .list-collections__stack {
+    display: grid;
+    gap: var(--section-stack-gap);
+    text-align: center;
+  }
+
+  .list-collections__list {
+    --per-row: 1;
+    --gap: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+  }
+
+  @media (min-width: 700px) {
+    .list-collections__list {
+      --per-row: 2;
+      --gap: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .list-collections__list {
+      --per-row: 3;
+    }
+  }
+
+  .list-collections__card {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    flex-basis: calc(100% / var(--per-row) - var(--gap) * (var(--per-row) - 1) / var(--per-row));
+    text-align: start;
+  }
+
+  .list-collections__card img,
+  .list-collections__placeholder {
+    grid-area: 1 / 1;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.15, 0.75, 0.5, 1);
+  }
+
+  .list-collections__placeholder {
+    background: rgb(var(--text-color) / 0.08);
+  }
+
+  /* 30% black overlay, as on the original */
+  .list-collections__card::before {
+    content: "";
+    grid-area: 1 / 1;
+    z-index: 1;
+    background: rgb(0 0 0 / 0.3);
+    pointer-events: none;
+  }
+
+  .list-collections__title {
+    grid-area: 1 / 1;
+    z-index: 2;
+    place-self: end start;
+    padding: 1.25rem;
+    color: #fff;
+  }
+
+  @media (min-width: 1000px) {
+    .list-collections__title {
+      padding: 3rem;
+    }
+  }
+
+  @media (pointer: fine) {
+    .list-collections__card:hover img {
+      transform: scale(1.05);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Collections list page",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "All collections" },
+    {
+      "type": "select",
+      "id": "sort",
+      "label": "Sort collections",
+      "options": [
+        { "value": "alphabetical", "label": "Alphabetically" },
+        { "value": "default", "label": "Default" }
+      ],
+      "default": "alphabetical"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "bordeaux", "label": "Bordeaux" },
+        { "value": "cream", "label": "Cream" },
+        { "value": "grey", "label": "Grey" }
+      ],
+      "default": "grey"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,100 @@
+{% doc %}
+  Product card with hover image and quick add button.
+
+  @param {product} [product] - The product to show. A placeholder card is rendered when blank.
+  @param {boolean} [show_quick_add] - Show the quick add button (default true)
+
+  @example
+  {% render 'product-card', product: product %}
+{% enddoc %}
+{%- liquid
+  assign quick_add = true
+  if show_quick_add == false
+    assign quick_add = false
+  endif
+-%}
+<article class="product-card">
+  {%- if product != blank -%}
+    {%- liquid
+      assign image = product.featured_media.preview_image
+      assign hover_image = product.media[1].preview_image
+      assign sizes = '(min-width: 1150px) 20vw, (min-width: 700px) 33vw, 50vw'
+    -%}
+    <div class="product-card__figure">
+      <a href="{{ product.url }}" class="product-card__media" draggable="false" tabindex="-1" aria-hidden="true">
+        {%- unless product.available -%}
+          <span class="product-card__badge">{{ 'products.product.sold_out' | t }}</span>
+        {%- endunless -%}
+        {%- if image -%}
+          {{
+            image
+            | image_url: width: 1200
+            | image_tag:
+              class: 'product-card__image product-card__image--primary',
+              loading: 'lazy',
+              sizes: sizes,
+              widths: '300,450,600,800,1000,1200',
+              alt: product.title
+          }}
+          {%- if hover_image -%}
+            {{
+              hover_image
+              | image_url: width: 1200
+              | image_tag:
+                class: 'product-card__image product-card__image--secondary',
+                loading: 'lazy',
+                sizes: sizes,
+                widths: '300,450,600,800,1000,1200',
+                alt: ''
+            }}
+          {%- endif -%}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'product-card__placeholder' }}
+        {%- endif -%}
+      </a>
+
+      {%- if quick_add and product.available -%}
+        {%- if product.has_only_default_variant -%}
+          <form action="{{ routes.cart_add_url }}" method="post" class="product-card__form" data-quick-add>
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="product-card__quick-add">
+              <span class="sr-only">{{ 'products.product.add_to_cart' | t }}</span>
+              {% render 'icon', icon: 'plus' %}
+            </button>
+          </form>
+        {%- else -%}
+          <a href="{{ product.url }}" class="product-card__quick-add">
+            <span class="sr-only">{{ 'products.product.choose_options' | t }}</span>
+            {% render 'icon', icon: 'plus' %}
+          </a>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+
+    <div class="product-card__info">
+      <a href="{{ product.url }}" class="h6">{{ product.title | escape }}</a>
+      <span class="h6 text-subdued price">
+        {%- if product.compare_at_price > product.price -%}
+          <span class="sr-only">{{ 'products.product.regular_price' | t }}</span>
+          <s>{{ product.compare_at_price | money }}</s>
+        {%- endif -%}
+        <span class="sr-only">{{ 'products.product.sale_price' | t }}</span>
+        {%- if product.price_varies -%}
+          {%- assign price_min = product.price_min | money -%}
+          {{ 'products.product.price_from' | t: price: price_min }}
+        {%- else -%}
+          {{ product.price | money }}
+        {%- endif -%}
+      </span>
+    </div>
+  {%- else -%}
+    <div class="product-card__figure">
+      {{ 'product-1' | placeholder_svg_tag: 'product-card__placeholder' }}
+    </div>
+    <div class="product-card__info">
+      <span class="h6">{{ 'products.product.placeholder_title' | t }}</span>
+      <span class="h6 text-subdued">{{ 13900 | money }}</span>
+    </div>
+  {%- endif -%}
+</article>

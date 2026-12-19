@@ -1,0 +1,123 @@
+/* Shared building blocks for content pages (rich text, image with text, empty states) */
+
+.richText {
+  padding-block: var(--section-spacing);
+  text-align: center;
+}
+
+.bordered {
+  border-top: 1px solid rgb(var(--border-color));
+}
+
+.narrow {
+  --container-max-width: 61.25rem;
+}
+
+.imageWithText {
+  display: grid;
+  overflow: hidden;
+}
+
+.imageWithText img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.imageWithText .text {
+  box-sizing: content-box;
+  max-width: 36rem;
+  margin-block: 1.5rem;
+  padding-inline: var(--container-gutter);
+  text-align: center;
+}
+
+@media (max-width: 699px) {
+  .imageWithText .text {
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 700px) {
+  .imageWithText {
+    --gap: 2.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  .imageWithText .text {
+    padding-inline-start: var(--gap);
+    text-align: start;
+  }
+
+  .reverse > :first-child {
+    order: 9999;
+  }
+
+  .reverse .text {
+    margin-inline-start: auto;
+    padding-inline-start: var(--container-gutter);
+    padding-inline-end: var(--gap);
+  }
+}
+
+@media (min-width: 1000px) {
+  .imageWithText {
+    --gap: 6rem;
+  }
+}
+
+.emptyState {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.5rem;
+  padding-block: 6.25rem;
+  text-align: center;
+}
+
+@media (min-width: 1000px) {
+  .emptyState {
+    padding-block: 12.5rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  .emptyState {
+    padding-block: 15.625rem;
+  }
+}
+
+.page {
+  padding-block: var(--section-spacing);
+}
+
+.pageStack {
+  display: grid;
+  gap: var(--section-stack-gap);
+}
+
+.pageTitle {
+  text-align: center;
+}
+
+.pageBody h2,
+.pageBody h3 {
+  font-family: var(--heading-font);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+
+.pageBody h2 {
+  font-size: calc(clamp(1rem, 0.9543rem + 0.1951vw, 1.125rem) * 1.2);
+}
+
+.pageBody h3 {
+  font-size: calc(clamp(1.125rem, 1.0335rem + 0.3902vw, 1.375rem) * 1.2);
+}
+
+.pageBody > * + h2,
+.pageBody > * + h3 {
+  margin-top: 2rem;
+}

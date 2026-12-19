@@ -1,0 +1,298 @@
+{%- assign all_tab_blocks = section.blocks | where: 'type', 'collection' -%}
+{%- assign own_collections = '' -%}
+{%- if product -%}{%- assign own_collections = product.collections | map: 'handle' | join: ',' | prepend: ',' | append: ',' -%}{%- endif -%}
+{%- capture kept_ids -%}
+  {%- for block in all_tab_blocks -%}
+    {%- assign tab_handle = block.settings.collection.handle | default: 'none' | prepend: ',' | append: ',' -%}
+    {%- unless own_collections contains tab_handle -%}{{ block.id }},{%- endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign kept_ids = kept_ids | strip | split: ',' -%}
+{%- assign tab_blocks = all_tab_blocks -%}
+{%- if kept_ids.size == 0 -%}{%- assign kept_ids = all_tab_blocks | map: 'id' -%}{%- endif -%}
+{%- assign first_kept = kept_ids | first -%}
+<section class="pair-it-with scheme-{{ section.settings.color_scheme }}" data-pair-tabs>
+  <div class="container pair-it-with__stack">
+    <div class="pair-it-with__header">
+      {%- if section.settings.subheading != blank -%}
+        <p class="h6">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+      {%- if tab_blocks.size > 0 -%}
+        <div class="pair-it-with__tabs" role="tablist">
+          {%- for block in tab_blocks -%}
+            {%- unless kept_ids contains block.id -%}{%- continue -%}{%- endunless -%}
+            {%- assign tab_collection = block.settings.collection -%}
+            <button
+              type="button"
+              role="tab"
+              id="PairTab-{{ block.id }}"
+              class="h2 pair-it-with__tab"
+              aria-controls="PairPanel-{{ block.id }}"
+              aria-selected="{% if block.id == first_kept %}true{% else %}false{% endif %}"
+              data-pair-tab
+              {{ block.shopify_attributes }}
+            >
+              {%- if block.settings.title != blank -%}
+                {{ block.settings.title | escape }}
+              {%- elsif tab_collection != blank -%}
+                {{ tab_collection.title | escape }}
+              {%- else -%}
+                {{ 'collections.title' | t }}
+              {%- endif -%}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- for block in tab_blocks -%}
+      {%- unless kept_ids contains block.id -%}{%- continue -%}{%- endunless -%}
+      {%- assign tab_collection = block.settings.collection -%}
+      <div
+        id="PairPanel-{{ block.id }}"
+        class="pair-it-with__panel"
+        role="tabpanel"
+        aria-labelledby="PairTab-{{ block.id }}"
+        {% unless block.id == first_kept %}hidden{% endunless %}
+        data-pair-panel
+      >
+        <div class="pair-it-with__carousel">
+          <button type="button" class="circle-button pair-it-with__arrow pair-it-with__arrow--prev" data-pair-prev>
+            <span class="sr-only">{{ 'general.previous' | t }}</span>
+            {% render 'icon', icon: 'chevron-left' %}
+          </button>
+          <div class="pair-it-with__track" data-pair-track>
+            {%- if tab_collection != blank and tab_collection.products_count > 0 -%}
+              {%- for product in tab_collection.products limit: section.settings.products_to_show -%}
+                {% render 'product-card', product: product %}
+              {%- endfor -%}
+            {%- else -%}
+              {%- for i in (1..4) -%}
+                {% render 'product-card' %}
+              {%- endfor -%}
+            {%- endif -%}
+          </div>
+          <button type="button" class="circle-button pair-it-with__arrow pair-it-with__arrow--next" data-pair-next>
+            <span class="sr-only">{{ 'general.next' | t }}</span>
+            {% render 'icon', icon: 'chevron-right' %}
+          </button>
+        </div>
+
+        {%- if section.settings.show_view_all and tab_collection != blank -%}
+          <a href="{{ tab_collection.url }}" class="button pair-it-with__view-all">{{ 'sections.featured_collection.view_all' | t }}</a>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .pair-it-with {
+    padding-block: var(--section-spacing);
+    border-top: 1px solid rgb(var(--border-color));
+  }
+
+  .pair-it-with__stack,
+  .pair-it-with__panel {
+    display: grid;
+    gap: var(--section-stack-gap);
+  }
+
+  .pair-it-with__panel[hidden] {
+    display: none;
+  }
+
+  .pair-it-with__header {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  @media (min-width: 700px) {
+    .pair-it-with__header {
+      gap: 1.25rem;
+    }
+  }
+
+  .pair-it-with__tabs {
+    display: flex;
+    justify-content: safe center;
+    column-gap: 1.5rem;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+  }
+
+  @media (min-width: 700px) {
+    .pair-it-with__tabs {
+      column-gap: 2.5rem;
+    }
+  }
+
+  .pair-it-with__tab {
+    position: relative;
+    flex-shrink: 0;
+    padding-bottom: 2px;
+    opacity: 0.3;
+    transition: opacity 0.2s;
+  }
+
+  .pair-it-with__tab[aria-selected="true"],
+  .pair-it-with__tab:hover {
+    opacity: 1;
+  }
+
+  /* Underline scales in under the active tab */
+  .pair-it-with__tab::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .pair-it-with__tab[aria-selected="true"]::after {
+    transform: scaleX(1);
+  }
+
+  .pair-it-with__carousel {
+    position: relative;
+  }
+
+  .pair-it-with__track {
+    --per-row: 2;
+    --gap: 1.25rem;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(300px, 65%);
+    gap: var(--gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * var(--container-gutter));
+    padding-inline: var(--container-gutter);
+    scroll-padding-inline: var(--container-gutter);
+    text-align: center;
+    animation: fade-in 0.3s ease both;
+  }
+
+  .pair-it-with__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pair-it-with__track > * {
+    scroll-snap-align: start;
+  }
+
+  @media (min-width: 700px) {
+    .pair-it-with__track {
+      --per-row: 4;
+      --gap: 1.5rem;
+      grid-auto-columns: calc((100% - 2 * var(--container-gutter) - (var(--per-row) - 1) * var(--gap)) / var(--per-row));
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .pair-it-with__track {
+      --gap: 3rem;
+      margin-inline: 0;
+      padding-inline: 0;
+      scroll-padding-inline: 0;
+      grid-auto-columns: calc((100% - (var(--per-row) - 1) * var(--gap)) / var(--per-row));
+    }
+  }
+
+  /* Arrows sit inside the list and only appear while hovering it */
+  .pair-it-with__arrow {
+    display: none;
+  }
+
+  @media (pointer: fine) and (min-width: 1000px) {
+    .pair-it-with__arrow {
+      display: grid;
+      position: absolute;
+      z-index: 1;
+      top: calc(50% - 1.5625rem - 3rem);
+      background: #fff;
+      color: #1c1c1c;
+      box-shadow: 0 0.125rem 0.625rem rgb(28 28 28 / 0.15);
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .pair-it-with__arrow--prev {
+      left: 1.5rem;
+    }
+
+    .pair-it-with__arrow--next {
+      right: 1.5rem;
+    }
+
+    .pair-it-with__arrow svg {
+      width: 0.5rem;
+    }
+
+    .pair-it-with__carousel:hover .pair-it-with__arrow {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .pair-it-with__view-all {
+    justify-self: center;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Pair it with",
+  "settings": [
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "pair it with" },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products per tab",
+      "min": 4,
+      "max": 16,
+      "step": 1,
+      "default": 12
+    },
+    { "type": "checkbox", "id": "show_view_all", "label": "Show 'View all' button", "default": true },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "bordeaux", "label": "Bordeaux" },
+        { "value": "cream", "label": "Cream" },
+        { "value": "grey", "label": "Grey" }
+      ],
+      "default": "cream"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection tab",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Tab title", "info": "Defaults to the collection title." },
+        { "type": "collection", "id": "collection", "label": "Collection" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pair it with",
+      "blocks": [{ "type": "collection" }, { "type": "collection" }, { "type": "collection" }]
+    }
+  ]
+}
+{% endschema %}

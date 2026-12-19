@@ -1,0 +1,16 @@
+{% doc %}
+  Outputs the theme colour tokens from the theme settings as CSS custom properties.
+
+  @example
+  {% render 'theme-styles' %}
+{% enddoc %}
+{% style %}
+  :root {
+    --bordeaux: {{ settings.color_bordeaux.red }} {{ settings.color_bordeaux.green }} {{ settings.color_bordeaux.blue }};
+    --cream: {{ settings.color_cream.red }} {{ settings.color_cream.green }} {{ settings.color_cream.blue }};
+    --grey-text: {{ settings.color_grey_text.red }} {{ settings.color_grey_text.green }} {{ settings.color_grey_text.blue }};
+    --grey-background: {{ settings.color_grey_background.red }} {{ settings.color_grey_background.green }} {{ settings.color_grey_background.blue }};
+    --header-logo-width-mobile: {{ settings.logo_width_mobile }}px;
+    --header-logo-width-desktop: {{ settings.logo_width }}px;
+  }
+{% endstyle %}

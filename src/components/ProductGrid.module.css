@@ -1,0 +1,136 @@
+.stack {
+  display: grid;
+  gap: var(--section-stack-gap);
+  text-align: center;
+}
+
+.list {
+  --per-row: 2;
+  --column-gap: 0.625rem;
+  --row-gap: 2.1875rem;
+  display: grid;
+  grid-template-columns: repeat(var(--per-row), minmax(0, 1fr));
+  column-gap: var(--column-gap);
+  row-gap: var(--row-gap);
+  align-items: start;
+  text-align: center;
+}
+
+@media (max-width: 699px) {
+  .list {
+    margin-inline: -0.625rem;
+  }
+}
+
+@media (min-width: 700px) {
+  .list {
+    --per-row: 3;
+    --column-gap: 1.5rem;
+    --row-gap: 3rem;
+  }
+}
+
+@media (min-width: 1000px) {
+  .list {
+    --per-row: 4;
+    --column-gap: 3rem;
+    --row-gap: 4rem;
+  }
+}
+
+@media (min-width: 1150px) {
+  .list {
+    --per-row: 5;
+  }
+}
+
+@media (min-width: 1400px) {
+  .list {
+    --column-gap: 3.75rem;
+  }
+}
+
+.card {
+  display: grid;
+  align-content: start;
+}
+
+.figure {
+  position: relative;
+}
+
+.media {
+  position: relative;
+  display: block;
+  isolation: isolate;
+}
+
+.primary,
+.secondary {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  transition: opacity 0.1s ease-in-out;
+}
+
+.secondary {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  display: none;
+}
+
+.quickAdd {
+  position: absolute;
+  z-index: 1;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  padding: 0.625rem;
+  background: #fff;
+  color: #1c1c1c;
+}
+
+.quickAdd svg {
+  display: block;
+  width: 0.75rem;
+  transition: transform 0.2s ease-in-out;
+}
+
+@media (pointer: fine) {
+  .secondary {
+    display: block;
+    opacity: 0;
+  }
+
+  .figure:hover .primary {
+    opacity: 0;
+  }
+
+  .figure:hover .secondary {
+    opacity: 1;
+  }
+
+  .quickAdd {
+    opacity: 0;
+    transform: translateY(5px);
+    transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+  }
+
+  .card:hover .quickAdd,
+  .card:focus-within .quickAdd {
+    opacity: 1;
+    transform: none;
+  }
+
+  .quickAdd:hover svg,
+  .quickAdd:focus svg {
+    transform: rotate(90deg);
+  }
+}
+
+.info {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  padding-top: 1.25rem;
+}

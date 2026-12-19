@@ -1,0 +1,57 @@
+<article class="main-article scheme-{{ section.settings.color_scheme }}">
+  <div class="container container--xs main-article__stack">
+    <header class="main-article__header">
+      <p class="smallcaps text-subdued">{{ article.published_at | time_tag: format: 'date' }}</p>
+      <h1 class="h2">{{ article.title | escape }}</h1>
+    </header>
+    {%- if article.image -%}
+      {{ article.image | image_url: width: 1600 | image_tag: widths: '600,900,1200,1600', sizes: '(min-width: 700px) 680px, 100vw', class: 'main-article__image', alt: article.image.alt }}
+    {%- endif -%}
+    <div class="prose">{{ article.content }}</div>
+    <a href="{{ blog.url }}" class="link main-article__back">{{ 'blogs.back' | t: title: blog.title }}</a>
+  </div>
+</article>
+
+{% stylesheet %}
+  .main-article {
+    padding-block: var(--section-spacing);
+  }
+
+  .main-article__stack {
+    display: grid;
+    gap: var(--section-stack-gap);
+  }
+
+  .main-article__header {
+    display: grid;
+    gap: 0.75rem;
+    text-align: center;
+  }
+
+  .main-article__image {
+    width: 100%;
+  }
+
+  .main-article__back {
+    justify-self: center;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Blog post",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "bordeaux", "label": "Bordeaux" },
+        { "value": "cream", "label": "Cream" },
+        { "value": "grey", "label": "Grey" }
+      ],
+      "default": "cream"
+    }
+  ]
+}
+{% endschema %}

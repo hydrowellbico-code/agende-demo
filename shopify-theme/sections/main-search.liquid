@@ -1,0 +1,215 @@
+{%- capture search_form -%}
+  <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
+    <input
+      type="search"
+      name="q"
+      value="{{ search.terms | escape }}"
+      placeholder="{{ 'search.placeholder' | t }}"
+      aria-label="{{ 'search.placeholder' | t }}"
+      class="input search-form__input"
+    >
+    <input type="hidden" name="options[prefix]" value="last">
+    <button type="submit" class="search-form__submit">
+      <span class="sr-only">{{ 'search.submit' | t }}</span>
+      {% render 'icon', icon: 'search' %}
+    </button>
+  </form>
+{%- endcapture -%}
+
+{%- if search.performed == false or search.terms == blank -%}
+  <section class="scheme-grey">
+    <div class="container container--xs empty-state">
+      <h1 class="h4">{{ 'search.title' | t }}</h1>
+      {{ search_form }}
+    </div>
+  </section>
+{%- else -%}
+  {%- paginate search.results by section.settings.results_per_page -%}
+    {%- liquid
+      assign product_results = search.results | where: 'object_type', 'product'
+      assign page_results = search.results | where: 'object_type', 'page'
+      assign article_results = search.results | where: 'object_type', 'article'
+    -%}
+    <section class="main-search scheme-{{ section.settings.color_scheme }}">
+      <div class="container main-search__stack">
+        <div class="main-search__header">
+          <h1 class="h2">{{ 'search.title' | t }}</h1>
+          <p class="text-subdued">{{ 'search.results' | t: count: search.results_count, terms: search.terms }}</p>
+          {{ search_form }}
+        </div>
+
+        {%- if product_results.size > 0 -%}
+          <div class="main-search__group">
+            <div class="main-search__toolbar">
+              <p class="h6">{{ 'search.products' | t }}</p>
+              <form action="{{ routes.search_url }}" method="get" class="main-search__sort">
+                <input type="hidden" name="q" value="{{ search.terms | escape }}">
+                <label class="smallcaps" for="SearchSort">{{ 'collections.sort_by' | t }}</label>
+                <select id="SearchSort" name="sort_by" data-auto-submit>
+                  {%- for option in search.sort_options -%}
+                    <option value="{{ option.value }}" {% if option.value == search.sort_by %}selected{% endif %}>
+                      {{- option.name -}}
+                    </option>
+                  {%- endfor -%}
+                </select>
+              </form>
+            </div>
+            <div class="product-list main-search__grid">
+              {%- for product in product_results -%}
+                {% render 'product-card', product: product %}
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if page_results.size > 0 or article_results.size > 0 -%}
+          <div class="main-search__group">
+            <p class="h6">{{ 'search.pages' | t }}</p>
+            <ul class="main-search__pages">
+              {%- for item in page_results -%}
+                <li><a href="{{ item.url }}" class="link">{{ item.title | escape }}</a></li>
+              {%- endfor -%}
+              {%- for item in article_results -%}
+                <li><a href="{{ item.url }}" class="link">{{ item.title | escape }}</a></li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- if search.results_count == 0 -%}
+          <p class="main-search__no-results">{{ 'search.no_results' | t }}</p>
+        {%- endif -%}
+
+        {%- if paginate.pages > 1 -%}
+          <nav class="pagination" aria-label="{{ 'general.pagination' | t }}">
+            {%- for part in paginate.parts -%}
+              {%- if part.is_link -%}
+                <a href="{{ part.url }}">{{ part.title }}</a>
+              {%- elsif part.title == paginate.current_page -%}
+                <span class="current" aria-current="page">{{ part.title }}</span>
+              {%- else -%}
+                <span>{{ part.title }}</span>
+              {%- endif -%}
+            {%- endfor -%}
+          </nav>
+        {%- endif -%}
+      </div>
+    </section>
+  {%- endpaginate -%}
+{%- endif -%}
+
+{% stylesheet %}
+  .search-form {
+    position: relative;
+    width: min(100%, 25rem);
+    min-width: 18.75rem;
+  }
+
+  .search-form__input {
+    padding-inline-end: 2.75rem;
+  }
+
+  .search-form__input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .search-form__submit {
+    position: absolute;
+    top: 50%;
+    right: 0.8rem;
+    width: 1.125rem;
+    transform: translateY(-50%);
+  }
+
+  .search-form__submit svg {
+    display: block;
+    width: 100%;
+  }
+
+  .main-search {
+    padding-block: var(--section-spacing);
+  }
+
+  .main-search__stack {
+    display: grid;
+    gap: var(--section-stack-gap);
+  }
+
+  .main-search__header {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .main-search__group {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .main-search__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1rem;
+    border-block: 1px solid rgb(var(--border-color));
+  }
+
+  .main-search__sort {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .main-search__sort select {
+    padding: 0.25rem 0.5rem;
+    border: 1px solid rgb(var(--border-color));
+    background: transparent;
+    font: inherit;
+    color: inherit;
+  }
+
+  @media (min-width: 1000px) {
+    .main-search__grid.product-list {
+      --per-row: 4;
+    }
+  }
+
+  .main-search__pages {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .main-search__no-results {
+    text-align: center;
+    color: rgb(var(--text-color) / 0.65);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Search results",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "bordeaux", "label": "Bordeaux" },
+        { "value": "cream", "label": "Cream" },
+        { "value": "grey", "label": "Grey" }
+      ],
+      "default": "cream"
+    },
+    {
+      "type": "range",
+      "id": "results_per_page",
+      "label": "Results per page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    }
+  ]
+}
+{% endschema %}

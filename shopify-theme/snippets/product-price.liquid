@@ -1,0 +1,14 @@
+{% doc %}
+  Renders the price of a variant, with its compare-at price when on sale.
+
+  @param {variant} variant - The variant to show the price of
+
+  @example
+  {% render 'product-price', variant: product.selected_or_first_available_variant %}
+{% enddoc %}
+{%- if variant.compare_at_price > variant.price -%}
+  <span class="sr-only">{{ 'products.product.regular_price' | t }}</span>
+  <s>{{ variant.compare_at_price | money }}</s>
+{%- endif -%}
+<span class="sr-only">{{ 'products.product.sale_price' | t }}</span>
+{{ variant.price | money }}

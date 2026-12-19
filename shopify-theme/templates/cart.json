@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {
+        "color_scheme": "grey",
+        "show_note": true,
+        "show_dynamic_checkout": false
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

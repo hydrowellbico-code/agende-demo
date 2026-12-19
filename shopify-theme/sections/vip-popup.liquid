@@ -1,0 +1,162 @@
+{%- assign form_id = 'VipForm-' | append: section.id -%}
+<div class="vip" data-vip data-section-id="{{ section.id }}">
+  <div class="vip__teaser" data-vip-teaser hidden>
+    <button type="button" class="vip__label" data-vip-open>{{ section.settings.teaser_label }}</button>
+    <button type="button" class="vip__dismiss" data-vip-dismiss>
+      <span class="sr-only">{{ 'general.close' | t }}</span>
+      {% render 'icon', icon: 'close' %}
+    </button>
+  </div>
+
+  <dialog class="vip__modal scheme-{{ section.settings.color_scheme }}" aria-labelledby="VipTitle-{{ section.id }}" data-vip-dialog>
+    <button type="button" class="vip__close" data-vip-close>
+      <span class="sr-only">{{ 'general.close' | t }}</span>
+      {% render 'icon', icon: 'close' %}
+    </button>
+    <p id="VipTitle-{{ section.id }}" class="vip__title">{{ section.settings.heading }}</p>
+    {%- form 'customer', id: form_id, class: 'vip__form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter,{{ section.settings.customer_tag }}">
+      {%- if form.posted_successfully? -%}
+        <p class="vip__text" role="status" data-vip-success>{{ section.settings.success_text }}</p>
+      {%- else -%}
+        <div class="vip__text">{{ section.settings.text }}</div>
+        {%- if form.errors -%}
+          <p class="vip__text" role="alert" data-vip-error>{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+        {%- endif -%}
+        <input
+          type="email"
+          name="contact[email]"
+          class="input"
+          placeholder="{{ 'newsletter.email' | t }}"
+          aria-label="{{ 'newsletter.email' | t }}"
+          autocomplete="email"
+          required
+        >
+        <button type="submit" class="button">{{ section.settings.button_label }}</button>
+      {%- endif -%}
+    {%- endform -%}
+  </dialog>
+</div>
+
+{% stylesheet %}
+  .vip__teaser {
+    position: fixed;
+    z-index: 50;
+    left: 16px;
+    bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.1rem;
+    background: rgb(var(--bordeaux));
+    color: rgb(var(--cream));
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.15);
+    animation: fade-up 0.4s ease both;
+  }
+
+  .vip__label {
+    font: 400 1.1rem / 1.2 var(--text-font);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .vip__dismiss {
+    width: 0.7rem;
+    line-height: 0;
+  }
+
+  .vip__modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(calc(100% - 2rem), 28rem);
+    max-height: calc(100dvh - 2rem);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    border: 0;
+  }
+
+  .vip__modal[open] {
+    display: grid;
+    gap: 1.25rem;
+    animation: vip-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .vip__modal::backdrop {
+    background: rgb(0 0 0 / 0.4);
+    animation: fade-in 0.25s ease both;
+  }
+
+  .vip__close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 0.9rem;
+  }
+
+  .vip__title {
+    font: 400 1.4rem / 1.4 var(--heading-font);
+    text-transform: uppercase;
+  }
+
+  .vip__text {
+    color: rgb(var(--text-color) / 0.75);
+  }
+
+  .vip__form {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  @keyframes vip-pop {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "VIP popup",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "bordeaux", "label": "Bordeaux" },
+        { "value": "cream", "label": "Cream" },
+        { "value": "grey", "label": "Grey" }
+      ],
+      "default": "bordeaux"
+    },
+    { "type": "text", "id": "teaser_label", "label": "Teaser label", "default": "Get VIP access" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Get VIP access" },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Join the wait list for first access to restocks and new releases.</p>"
+    },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Join the wait list" },
+    {
+      "type": "text",
+      "id": "success_text",
+      "label": "Success message",
+      "default": "You're on the list. We'll be in touch soon."
+    },
+    {
+      "type": "text",
+      "id": "customer_tag",
+      "label": "Customer tag",
+      "default": "vip",
+      "info": "Added to customers who sign up, so you can target them in Shopify Email or Klaviyo."
+    }
+  ],
+  "presets": [{ "name": "VIP popup" }],
+  "enabled_on": {
+    "groups": ["footer"]
+  }
+}
+{% endschema %}

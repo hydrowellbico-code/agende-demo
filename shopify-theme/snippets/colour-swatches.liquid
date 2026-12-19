@@ -1,0 +1,44 @@
+{%- comment -%}
+  Colour swatches linking products of the same family (same product type),
+  e.g. The Navy Agenda / The Tan Agenda. Colour is read from the product title.
+{%- endcomment -%}
+{%- assign colours = 'Bordeaux,Navy,Noir,Chocolate Suede,Tan' | split: ',' -%}
+
+{%- assign current_colour = '' -%}
+{%- for colour in colours -%}
+  {%- if product.title contains colour -%}{%- assign current_colour = colour -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+
+{%- if current_colour != blank -%}
+  {%- assign family = collections['agendes-shop-all'].products | where: 'type', product.type -%}
+  {%- if family.size > 1 -%}
+    <div class="colour-swatches">
+      <p class="colour-swatches__label">
+        <span class="colour-swatches__label-name">{{ 'products.product.colour' | t }}</span><span>{{ current_colour }}</span>
+      </p>
+      <div class="colour-swatches__list" role="list">
+        {%- for colour in colours -%}
+          {%- for sibling in family -%}
+            {%- if sibling.title contains colour -%}
+              {%- assign is_current = false -%}
+              {%- if sibling.id == product.id -%}{%- assign is_current = true -%}{%- endif -%}
+              <a
+                href="{{ sibling.url }}"
+                class="colour-swatches__item{% if is_current %} is-active{% endif %}{% unless sibling.available %} is-unavailable{% endunless %}"
+                role="listitem"
+                title="{{ colour }}"
+                aria-label="{{ 'products.product.colour' | t }}: {{ colour }}"
+                {% if is_current %}aria-current="page"{% endif %}
+              >
+                {%- if sibling.featured_media -%}
+                  {{ sibling.featured_media | image_url: width: 160, height: 160, crop: 'center' | image_tag: alt: colour, loading: 'lazy', width: 60, height: 60 }}
+                {%- endif -%}
+              </a>
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+{%- endif -%}

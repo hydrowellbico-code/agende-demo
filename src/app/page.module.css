@@ -1,0 +1,16 @@
+/* The hero's "next section" button overlaps this block, hence the extra top compensation */
+.richText {
+  padding-block: calc(var(--section-spacing) + 1.5625rem + 1px) calc(var(--section-spacing) + 5px);
+  text-align: center;
+}
+
+.shopAll {
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+@media (min-width: 1000px) {
+  .shopAll {
+    margin-top: 1.25rem;
+  }
+}

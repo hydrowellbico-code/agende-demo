@@ -1,0 +1,254 @@
+{
+  "sections": {
+    "main": {
+      "type": "build-your-agenda",
+      "blocks": {
+        "step1-the-agenda-bordeaux-leather": {
+          "type": "product",
+          "settings": {
+            "product": "the-agenda-bordeaux-leather",
+            "step": "1"
+          }
+        },
+        "step1-the-agenda-black-leather": {
+          "type": "product",
+          "settings": {
+            "product": "the-agenda-black-leather",
+            "step": "1"
+          }
+        },
+        "step1-the-agenda-chocolate-suede-launch-edition": {
+          "type": "product",
+          "settings": {
+            "product": "the-agenda-chocolate-suede-launch-edition",
+            "step": "1"
+          }
+        },
+        "step1-the-agenda-navy-leather": {
+          "type": "product",
+          "settings": {
+            "product": "the-agenda-navy-leather",
+            "step": "1"
+          }
+        },
+        "step1-the-agenda-tan-leather": {
+          "type": "product",
+          "settings": {
+            "product": "the-agenda-tan-leather",
+            "step": "1"
+          }
+        },
+        "step2-the-pouch-burgundy-leather": {
+          "type": "product",
+          "settings": {
+            "product": "the-pouch-burgundy-leather",
+            "step": "2"
+          }
+        },
+        "step2-the-pouch-chocolate-suede": {
+          "type": "product",
+          "settings": {
+            "product": "the-pouch-chocolate-suede",
+            "step": "2"
+          }
+        },
+        "step2-the-pouch-navy-leather": {
+          "type": "product",
+          "settings": {
+            "product": "the-pouch-navy-leather",
+            "step": "2"
+          }
+        },
+        "step2-the-pouch-black-togo-leather": {
+          "type": "product",
+          "settings": {
+            "product": "the-pouch-black-togo-leather",
+            "step": "2"
+          }
+        },
+        "step2-the-pouch-tan-togo-leather": {
+          "type": "product",
+          "settings": {
+            "product": "the-pouch-tan-togo-leather",
+            "step": "2"
+          }
+        },
+        "step3-the-whiteboard-burgundy-leather": {
+          "type": "product",
+          "settings": {
+            "product": "the-whiteboard-burgundy-leather",
+            "step": "3"
+          }
+        },
+        "step3-the-whiteboard-chocolate-suede": {
+          "type": "product",
+          "settings": {
+            "product": "the-whiteboard-chocolate-suede",
+            "step": "3"
+          }
+        },
+        "step3-the-whiteboard-navy-leather": {
+          "type": "product",
+          "settings": {
+            "product": "the-whiteboard-navy-leather",
+            "step": "3"
+          }
+        },
+        "step3-the-whiteboard-black-leather": {
+          "type": "product",
+          "settings": {
+            "product": "the-whiteboard-black-leather",
+            "step": "3"
+          }
+        },
+        "step3-the-whiteboard-tan-leather": {
+          "type": "product",
+          "settings": {
+            "product": "the-whiteboard-tan-leather",
+            "step": "3"
+          }
+        },
+        "step4-the-mirror-burgundy-leather": {
+          "type": "product",
+          "settings": {
+            "product": "the-mirror-burgundy-leather",
+            "step": "4"
+          }
+        },
+        "step4-the-mirror-chocolate-suede": {
+          "type": "product",
+          "settings": {
+            "product": "the-mirror-chocolate-suede",
+            "step": "4"
+          }
+        },
+        "step4-the-mirror-navy-togo-leather": {
+          "type": "product",
+          "settings": {
+            "product": "the-mirror-navy-togo-leather",
+            "step": "4"
+          }
+        },
+        "step4-the-mirror-black-leather": {
+          "type": "product",
+          "settings": {
+            "product": "the-mirror-black-leather",
+            "step": "4"
+          }
+        },
+        "step4-the-mirror-tan-leather": {
+          "type": "product",
+          "settings": {
+            "product": "the-mirror-tan-leather",
+            "step": "4"
+          }
+        },
+        "step5-daily-manifesting-affirmations-a5-insert": {
+          "type": "product",
+          "settings": {
+            "product": "daily-manifesting-affirmations-a5-insert",
+            "step": "5"
+          }
+        },
+        "step5-the-daily-planner-a5-day-to-a-page-insert": {
+          "type": "product",
+          "settings": {
+            "product": "the-daily-planner-a5-day-to-a-page-insert",
+            "step": "5"
+          }
+        },
+        "step5-lined-pages-a5-agenda-insert": {
+          "type": "product",
+          "settings": {
+            "product": "lined-pages-a5-agenda-insert",
+            "step": "5"
+          }
+        },
+        "step5-plain-pages": {
+          "type": "product",
+          "settings": {
+            "product": "plain-pages",
+            "step": "5"
+          }
+        },
+        "step5-saving-the-pennies-isobel-s-method-a5-money-planner-pa": {
+          "type": "product",
+          "settings": {
+            "product": "saving-the-pennies-isobel-s-method-a5-money-planner-pack",
+            "step": "5"
+          }
+        },
+        "step5-the-manifesting-pack-a5-goal-setting-insert-pack": {
+          "type": "product",
+          "settings": {
+            "product": "the-manifesting-pack-a5-goal-setting-insert-pack",
+            "step": "5"
+          }
+        },
+        "step5-the-to-do-list-a5-agenda-insert": {
+          "type": "product",
+          "settings": {
+            "product": "the-to-do-list-a5-agenda-insert",
+            "step": "5"
+          }
+        },
+        "step5-the-weekly-planner-a5-week-to-view-insert": {
+          "type": "product",
+          "settings": {
+            "product": "the-weekly-planner-a5-week-to-view-insert",
+            "step": "5"
+          }
+        },
+        "step5-the-year-planner-a5-insert": {
+          "type": "product",
+          "settings": {
+            "product": "the-year-planner-a5-insert",
+            "step": "5"
+          }
+        }
+      },
+      "block_order": [
+        "step1-the-agenda-bordeaux-leather",
+        "step1-the-agenda-black-leather",
+        "step1-the-agenda-chocolate-suede-launch-edition",
+        "step1-the-agenda-navy-leather",
+        "step1-the-agenda-tan-leather",
+        "step2-the-pouch-burgundy-leather",
+        "step2-the-pouch-chocolate-suede",
+        "step2-the-pouch-navy-leather",
+        "step2-the-pouch-black-togo-leather",
+        "step2-the-pouch-tan-togo-leather",
+        "step3-the-whiteboard-burgundy-leather",
+        "step3-the-whiteboard-chocolate-suede",
+        "step3-the-whiteboard-navy-leather",
+        "step3-the-whiteboard-black-leather",
+        "step3-the-whiteboard-tan-leather",
+        "step4-the-mirror-burgundy-leather",
+        "step4-the-mirror-chocolate-suede",
+        "step4-the-mirror-navy-togo-leather",
+        "step4-the-mirror-black-leather",
+        "step4-the-mirror-tan-leather",
+        "step5-daily-manifesting-affirmations-a5-insert",
+        "step5-the-daily-planner-a5-day-to-a-page-insert",
+        "step5-lined-pages-a5-agenda-insert",
+        "step5-plain-pages",
+        "step5-saving-the-pennies-isobel-s-method-a5-money-planner-pa",
+        "step5-the-manifesting-pack-a5-goal-setting-insert-pack",
+        "step5-the-to-do-list-a5-agenda-insert",
+        "step5-the-weekly-planner-a5-week-to-view-insert",
+        "step5-the-year-planner-a5-insert"
+      ],
+      "settings": {
+        "heading": "Build your dream Agenda",
+        "step_1_title": "Choose your agenda",
+        "step_2_title": "Choose your pouch",
+        "step_3_title": "Choose your whiteboard",
+        "step_4_title": "Choose your mirror",
+        "step_5_title": "Choose your inserts"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

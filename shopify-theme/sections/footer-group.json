@@ -1,0 +1,44 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "heading": "Mailing list",
+            "text": "<p>Sign up for early access to restock alerts, new products, and exclusive offers.</p>"
+          }
+        },
+        "links": {
+          "type": "links",
+          "settings": {
+            "menu": "agende-footer"
+          }
+        }
+      },
+      "block_order": [
+        "newsletter",
+        "links"
+      ],
+      "settings": {
+        "color_scheme": "bordeaux",
+        "show_social": true,
+        "show_localization": true,
+        "show_payment_icons": false
+      }
+    },
+    "vip": {
+      "type": "vip-popup",
+      "settings": {
+        "color_scheme": "bordeaux"
+      }
+    }
+  },
+  "order": [
+    "footer",
+    "vip"
+  ]
+}

@@ -1,0 +1,35 @@
+.section {
+  padding-bottom: var(--section-spacing);
+}
+
+@media (min-width: 1000px) {
+  .section {
+    padding-top: var(--container-gutter);
+  }
+}
+
+.container {
+  --container-max-width: 78.75rem;
+}
+
+/* Gallery 65% / info 35% on desktop, stacked on mobile */
+.product {
+  --product-gap: 1.875rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--product-gap);
+  align-items: start;
+}
+
+@media (min-width: 1000px) {
+  .product {
+    --product-gap: 3.5rem;
+    grid-template-columns: minmax(0, 0.65fr) minmax(0, 0.35fr);
+  }
+}
+
+@media (min-width: 1150px) {
+  .product {
+    --product-gap: 5rem;
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "overlay": true,
+        "heading": "",
+        "button_label": "Shop now",
+        "button_link": "shopify://collections/agendes-shop-all",
+        "show_scroll_button": true
+      }
+    },
+    "rich_text": {
+      "type": "rich-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "SOLD OUT - PRE-ORDER NOW over 100,000+ wait list",
+            "size": "h5"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "label": "Shop All",
+            "link": "shopify://collections/agendes-shop-all",
+            "style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "button"
+      ],
+      "settings": {
+        "color_scheme": "bordeaux",
+        "width": "container--xs",
+        "bordered": false,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Agendas",
+        "products_to_show": 10,
+        "columns_desktop": 5,
+        "show_view_all": false,
+        "color_scheme": "cream",
+        "collection": "agendes-shop-all"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "rich_text",
+    "featured_collection"
+  ]
+}

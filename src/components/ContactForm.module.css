@@ -1,0 +1,83 @@
+.section {
+  padding-block: var(--section-spacing);
+}
+
+.stack {
+  display: grid;
+  gap: var(--section-stack-gap);
+}
+
+.intro {
+  text-align: center;
+}
+
+.form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.fieldset {
+  display: grid;
+  gap: 1rem;
+}
+
+.row {
+  display: grid;
+  gap: inherit;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.control {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid rgb(var(--border-color));
+  background: transparent;
+  cursor: text;
+  font: inherit;
+  resize: vertical;
+  transition: border-color 0.1s ease-in-out;
+}
+
+.input::placeholder {
+  color: rgb(var(--text-color) / 0.6);
+}
+
+.input:focus {
+  border-color: currentColor;
+  outline: none;
+}
+
+/* Label fades in above the field once the user types */
+.floatingLabel {
+  position: absolute;
+  z-index: 1;
+  top: calc(-0.65rem + 1px);
+  left: calc(0.8rem - 0.25rem + 1px);
+  padding: 0 0.25rem;
+  font-size: var(--text-xs);
+  background: rgb(var(--background));
+  color: rgb(var(--text-color) / 0.6);
+  opacity: 0;
+  transform: translateY(3px);
+  pointer-events: none;
+  transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.input:not(:placeholder-shown) ~ .floatingLabel {
+  opacity: 1;
+  transform: none;
+}
+
+.submit {
+  justify-self: center;
+}
+
+.success {
+  text-align: center;
+  padding: 1rem;
+  border: 1px solid rgb(var(--border-color));
+}

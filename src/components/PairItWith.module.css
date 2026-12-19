@@ -1,0 +1,169 @@
+.section {
+  padding-block: var(--section-spacing);
+  border-top: 1px solid rgb(var(--border-color));
+}
+
+.stack {
+  display: grid;
+  gap: var(--section-stack-gap);
+}
+
+.header {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+@media (min-width: 700px) {
+  .header {
+    gap: 1.25rem;
+  }
+}
+
+.tabs {
+  display: flex;
+  justify-content: safe center;
+  column-gap: 1.5rem;
+  overflow-x: auto;
+  max-width: 100%;
+  scrollbar-width: none;
+}
+
+@media (min-width: 700px) {
+  .tabs {
+    column-gap: 2.5rem;
+  }
+}
+
+.tab {
+  position: relative;
+  flex-shrink: 0;
+  padding-bottom: 2px;
+  opacity: 0.3;
+  transition: opacity 0.2s;
+}
+
+.tab[aria-selected="true"],
+.tab:hover {
+  opacity: 1;
+}
+
+/* Underline scales in under the active tab */
+.tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+
+.tab[aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+
+.carousel {
+  position: relative;
+}
+
+.track {
+  --per-row: 2;
+  --gap: 1.25rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(300px, 65%);
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin-inline: calc(-1 * var(--container-gutter));
+  padding-inline: var(--container-gutter);
+  scroll-padding-inline: var(--container-gutter);
+  text-align: center;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.track > * {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 700px) {
+  .track {
+    --per-row: 4;
+    --gap: 1.5rem;
+    grid-auto-columns: calc((100% - 2 * var(--container-gutter) - (var(--per-row) - 1) * var(--gap)) / var(--per-row));
+  }
+}
+
+@media (min-width: 1000px) {
+  .track {
+    --gap: 3rem;
+    margin-inline: 0;
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+    grid-auto-columns: calc((100% - (var(--per-row) - 1) * var(--gap)) / var(--per-row));
+  }
+}
+
+.track {
+  animation: tab-in 0.3s ease both;
+}
+
+@keyframes tab-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Arrows sit inside the list and only appear while hovering it */
+.prev,
+.next {
+  display: none;
+}
+
+@media (pointer: fine) and (min-width: 1000px) {
+  .prev,
+  .next {
+    display: grid;
+    position: absolute;
+    z-index: 1;
+    top: calc(50% - 1.5625rem - 3rem);
+    background: #fff;
+    color: #1c1c1c;
+    box-shadow: 0 0.125rem 0.625rem rgb(28 28 28 / 0.15);
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .prev {
+    left: 1.5rem;
+  }
+
+  .next {
+    right: 1.5rem;
+  }
+
+  .prev svg,
+  .next svg {
+    width: 0.5rem;
+  }
+
+  .carousel:hover .prev,
+  .carousel:hover .next {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.viewAll {
+  justify-self: center;
+}

@@ -1,0 +1,154 @@
+.footer {
+  padding-block: var(--section-spacing) min(var(--section-spacing), 3rem);
+}
+
+.inner {
+  display: grid;
+  row-gap: min(var(--section-spacing), 3rem);
+}
+
+.blockList {
+  display: grid;
+  align-items: start;
+  gap: min(var(--section-spacing), 2.5rem);
+}
+
+@media (min-width: 700px) {
+  .blockList {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+}
+
+.newsletter {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 700px) {
+  .newsletter {
+    flex: 1 1 14rem;
+    max-width: 18rem;
+    gap: 1.25rem;
+  }
+}
+
+.form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.control {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid rgb(var(--border-color));
+  background: transparent;
+  cursor: text;
+  transition: border-color 0.1s ease-in-out;
+}
+
+.input::placeholder {
+  color: rgb(var(--text-color) / 0.6);
+}
+
+.input:focus {
+  border-color: currentColor;
+  outline: none;
+}
+
+/* Label fades in above the field once the user types */
+.floatingLabel {
+  position: absolute;
+  z-index: 1;
+  top: calc(-0.65rem + 1px);
+  left: calc(0.8rem - 0.25rem + 1px);
+  padding: 0 0.25rem;
+  font-size: var(--text-xs);
+  background: rgb(var(--background));
+  color: rgb(var(--text-color) / 0.6);
+  opacity: 0;
+  transform: translateY(3px);
+  pointer-events: none;
+  transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.input:not(:placeholder-shown) ~ .floatingLabel {
+  opacity: 1;
+  transform: none;
+}
+
+.success {
+  color: rgb(var(--text-color) / 0.65);
+}
+
+.links {
+  display: grid;
+  row-gap: 0.625rem;
+}
+
+@media (min-width: 700px) {
+  .links {
+    max-width: 14rem;
+  }
+}
+
+.social {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem 2rem;
+}
+
+.social li {
+  opacity: 0.65;
+  transition: opacity 0.2s;
+}
+
+.social li:hover {
+  opacity: 1;
+}
+
+.social svg {
+  width: 1.25rem;
+  display: block;
+}
+
+.aside {
+  display: grid;
+  justify-content: center;
+  justify-items: center;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1000px) {
+  .aside {
+    grid-auto-flow: column;
+    justify-content: space-between;
+  }
+}
+
+.localization {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.625rem;
+  font-size: 0.6875rem;
+}
+
+.localization img {
+  width: 20px;
+  height: 15px;
+  object-fit: cover;
+}
+
+.localization svg {
+  width: 0.5rem;
+}
+
+.copyright {
+  font-size: 0.6875rem;
+}

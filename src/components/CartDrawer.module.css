@@ -1,0 +1,246 @@
+.overlay {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  background: rgb(0 0 0 / 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), visibility 0.3s;
+}
+
+.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.drawer {
+  --drawer-padding-inline: 1.25rem;
+  position: fixed;
+  z-index: 61;
+  inset: 0 0 0 auto;
+  width: min(92vw, 28.125rem);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), visibility 0.3s;
+}
+
+@media (min-width: 1000px) {
+  .drawer {
+    --drawer-padding-inline: 2rem;
+  }
+}
+
+.open {
+  transform: none;
+  visibility: visible;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: min(var(--header-height), 5rem);
+  padding: 1rem var(--drawer-padding-inline);
+  border-bottom: 1px solid rgb(var(--border-color));
+  transition: opacity 0.2s;
+}
+
+@media (min-width: 1000px) {
+  .header {
+    padding-block: 1.125rem;
+  }
+}
+
+.close {
+  width: 14px;
+  opacity: 0.6;
+  transition: opacity 0.2s ease-in;
+}
+
+.close:hover {
+  opacity: 1;
+}
+
+.empty {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+.lines {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  padding: 1.25rem var(--drawer-padding-inline);
+  transition: opacity 0.2s;
+}
+
+@media (min-width: 1000px) {
+  .lines {
+    padding-block: 2rem;
+  }
+}
+
+.line {
+  --media-width: 4.375rem;
+  display: flex;
+  align-items: center;
+  column-gap: 1.5rem;
+}
+
+@media (min-width: 700px) {
+  .line {
+    --media-width: 7.5rem;
+  }
+}
+
+.line img {
+  flex-shrink: 0;
+  width: var(--media-width);
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+}
+
+.lineInfo {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.lineTitle {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.lineActions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.quantity {
+  --h: 2.2rem;
+  display: inline-grid;
+  grid-template-columns: var(--h) 2rem var(--h);
+  grid-auto-rows: var(--h);
+  align-items: center;
+  border: 1px solid rgb(var(--border-color));
+}
+
+.quantity button,
+.quantity span {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+
+.quantity svg {
+  width: 10px;
+  transition: opacity 0.2s;
+}
+
+.quantity button:hover svg {
+  opacity: 0.65;
+}
+
+.remove {
+  font-size: var(--text-xs);
+}
+
+/* Footer fades up after the drawer has slid in */
+.footer {
+  display: grid;
+  gap: 1rem;
+  padding: 0.5rem var(--drawer-padding-inline) 1rem;
+  border-top: 1px solid rgb(var(--border-color));
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.open .footer {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.3s;
+}
+
+.footerTop {
+  display: grid;
+  gap: 0.125rem;
+  justify-items: start;
+  padding-top: 0.5rem;
+}
+
+.checkout {
+  width: 100%;
+  column-gap: 1.125rem;
+}
+
+/* "Checkout • £172" */
+.checkoutPrice {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 1.125rem;
+}
+
+.checkoutPrice::before {
+  content: "";
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: currentColor;
+}
+
+/* Order note panel slides up from the bottom and dims the rest */
+.notePanel {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem var(--drawer-padding-inline);
+  background: rgb(var(--background));
+  border-top: 1px solid rgb(var(--border-color));
+  transform: translateY(100%);
+  transition: transform 0.2s ease-in;
+}
+
+.noteOpen .notePanel {
+  transform: none;
+}
+
+.noteOpen .header,
+.noteOpen .lines,
+.noteOpen .footer {
+  opacity: 0.4;
+}
+
+.noteInput {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid rgb(var(--border-color));
+  background: transparent;
+  font: inherit;
+  cursor: text;
+  resize: vertical;
+}
+
+.noteInput:focus {
+  outline: none;
+  border-color: currentColor;
+}
+
+/* Components of a "Build Your Agenda" bundle line */
+.components {
+  padding-left: 1rem;
+  list-style: disc;
+  display: grid;
+  row-gap: 0.1rem;
+  font-size: var(--text-sm);
+  color: rgb(var(--text-color) / 0.65);
+}

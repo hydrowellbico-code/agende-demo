@@ -1,0 +1,297 @@
+{%- liquid
+  assign show_localization = false
+  if section.settings.show_localization and localization.available_countries.size > 1
+    assign show_localization = true
+  endif
+-%}
+<footer class="footer scheme-{{ section.settings.color_scheme }}">
+  <div class="container footer__inner">
+    <div class="footer__block-list">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'newsletter' -%}
+            <div class="footer__newsletter" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}
+                <p class="h6">{{ block.settings.heading }}</p>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}
+                <div class="text-subdued">{{ block.settings.text }}</div>
+              {%- endif -%}
+              {%- form 'customer', id: 'FooterNewsletter', class: 'footer__form' -%}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                {%- if form.posted_successfully? -%}
+                  <p class="text-subdued" role="status">{{ 'newsletter.success' | t }}</p>
+                {%- else -%}
+                  {%- if form.errors -%}
+                    <p class="text-subdued" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+                  {%- endif -%}
+                  <div class="field">
+                    <input
+                      id="FooterNewsletterEmail"
+                      class="input"
+                      type="email"
+                      name="contact[email]"
+                      placeholder="{{ 'newsletter.email' | t }}"
+                      autocomplete="email"
+                      autocorrect="off"
+                      autocapitalize="off"
+                      required
+                    >
+                    <label for="FooterNewsletterEmail" class="field__label">{{ 'newsletter.email' | t }}</label>
+                  </div>
+                  <div>
+                    <button type="submit" class="button">{{ 'newsletter.subscribe' | t }}</button>
+                  </div>
+                {%- endif -%}
+              {%- endform -%}
+            </div>
+
+          {%- when 'links' -%}
+            {%- if block.settings.menu != blank -%}
+              <ul class="footer__links" {{ block.shopify_attributes }}>
+                {%- for link in block.settings.menu.links -%}
+                  <li>
+                    <a href="{{ link.url }}" class="link-faded">{{ link.title }}</a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+
+          {%- when 'text' -%}
+            <div class="footer__text" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}
+                <p class="h6">{{ block.settings.heading }}</p>
+              {%- endif -%}
+              <div class="prose text-subdued">{{ block.settings.text }}</div>
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.show_social -%}
+      {%- capture social_links -%}
+        {%- if settings.social_instagram_link != blank -%}
+          <li><a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener">{% render 'icon', icon: 'instagram' %}<span class="sr-only">Instagram</span></a></li>
+        {%- endif -%}
+        {%- if settings.social_tiktok_link != blank -%}
+          <li><a href="{{ settings.social_tiktok_link }}" target="_blank" rel="noopener">{% render 'icon', icon: 'tiktok' %}<span class="sr-only">TikTok</span></a></li>
+        {%- endif -%}
+        {%- if settings.social_facebook_link != blank -%}
+          <li><a href="{{ settings.social_facebook_link }}" target="_blank" rel="noopener">{% render 'icon', icon: 'facebook' %}<span class="sr-only">Facebook</span></a></li>
+        {%- endif -%}
+        {%- if settings.social_pinterest_link != blank -%}
+          <li><a href="{{ settings.social_pinterest_link }}" target="_blank" rel="noopener">{% render 'icon', icon: 'pinterest' %}<span class="sr-only">Pinterest</span></a></li>
+        {%- endif -%}
+        {%- if settings.social_youtube_link != blank -%}
+          <li><a href="{{ settings.social_youtube_link }}" target="_blank" rel="noopener">{% render 'icon', icon: 'youtube' %}<span class="sr-only">YouTube</span></a></li>
+        {%- endif -%}
+      {%- endcapture -%}
+      {%- if social_links != blank -%}
+        <ul class="footer__social">{{ social_links }}</ul>
+      {%- endif -%}
+    {%- endif -%}
+
+    <div class="footer__aside">
+      {%- if show_localization -%}
+        {% render 'localization-form', id: 'FooterLocalization', show_country_name: true, direction: 'up' %}
+      {%- endif -%}
+      {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+        <ul class="footer__payment" role="list">
+          {%- for type in shop.enabled_payment_types -%}
+            <li>{{ type | payment_type_svg_tag: class: 'footer__payment-icon' }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      <p class="footer__copyright heading text-subdued">
+        &copy; {{ 'now' | date: '%Y' }} &ndash; {{ shop.name | link_to: routes.root_url }}
+      </p>
+    </div>
+  </div>
+</footer>
+
+{% stylesheet %}
+  .footer {
+    padding-block: var(--section-spacing) min(var(--section-spacing), 3rem);
+  }
+
+  .footer__inner {
+    display: grid;
+    row-gap: min(var(--section-spacing), 3rem);
+  }
+
+  .footer__block-list {
+    display: grid;
+    align-items: start;
+    gap: min(var(--section-spacing), 2.5rem);
+  }
+
+  @media (min-width: 700px) {
+    .footer__block-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+  }
+
+  .footer__newsletter,
+  .footer__text {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 700px) {
+    .footer__newsletter,
+    .footer__text {
+      flex: 1 1 14rem;
+      max-width: 18rem;
+      gap: 1.25rem;
+    }
+  }
+
+  .footer__form {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .footer__links {
+    display: grid;
+    row-gap: 0.625rem;
+  }
+
+  @media (min-width: 700px) {
+    .footer__links {
+      max-width: 14rem;
+    }
+  }
+
+  .footer__social {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem 2rem;
+  }
+
+  .footer__social li {
+    opacity: 0.65;
+    transition: opacity 0.2s;
+  }
+
+  .footer__social li:hover {
+    opacity: 1;
+  }
+
+  .footer__social svg {
+    width: 1.25rem;
+  }
+
+  .footer__aside {
+    display: grid;
+    justify-content: center;
+    justify-items: center;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 1000px) {
+    .footer__aside {
+      grid-auto-flow: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
+  .footer__payment {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .footer__payment-icon {
+    width: 2.375rem;
+    height: auto;
+  }
+
+  .footer__copyright {
+    font-size: 0.6875rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "footer-wrapper",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "bordeaux", "label": "Bordeaux" },
+        { "value": "cream", "label": "Cream" },
+        { "value": "grey", "label": "Grey" }
+      ],
+      "default": "bordeaux"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Show social media icons",
+      "default": true,
+      "info": "Add your links in Theme settings > Social media."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_localization",
+      "label": "Show country / currency selector",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment icons",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Mailing list" },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Sign up for early access to restock alerts, new products, and exclusive offers.</p>"
+        }
+      ]
+    },
+    {
+      "type": "links",
+      "name": "Menu",
+      "settings": [
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "About" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Share something about your brand.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer",
+      "blocks": [{ "type": "newsletter" }, { "type": "links" }]
+    }
+  ],
+  "enabled_on": {
+    "groups": ["footer"]
+  }
+}
+{% endschema %}

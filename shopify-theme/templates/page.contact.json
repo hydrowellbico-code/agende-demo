@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "GET IN TOUCH",
+        "show_phone": false,
+        "color_scheme": "cream"
+      }
+    }
+  },
+  "order": [
+    "form"
+  ]
+}

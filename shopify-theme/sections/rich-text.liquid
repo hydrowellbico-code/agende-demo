@@ -1,0 +1,158 @@
+<section
+  class="rich-text scheme-{{ section.settings.color_scheme }}{% if section.settings.bordered %} section-bordered{% endif %}"
+  style="--padding-top: {{ section.settings.padding_top }}; --padding-bottom: {{ section.settings.padding_bottom }};"
+>
+  <div class="container {{ section.settings.width }} prose rich-text__inner">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'heading' -%}
+          <p class="{{ block.settings.size }}" {{ block.shopify_attributes }}>{{ block.settings.heading }}</p>
+        {%- when 'text' -%}
+          <div class="{{ block.settings.size }}" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+        {%- when 'button' -%}
+          {%- if block.settings.label != blank -%}
+            <p {{ block.shopify_attributes }}>
+              <a
+                {% if block.settings.link != blank %}href="{{ block.settings.link }}"{% else %}role="link" aria-disabled="true"{% endif %}
+                class="{{ block.settings.style }} rich-text__button"
+              >
+                {{- block.settings.label -}}
+              </a>
+            </p>
+          {%- endif -%}
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .rich-text {
+    padding-block: calc(var(--section-spacing) * var(--padding-top) / 64) calc(var(--section-spacing) * var(--padding-bottom) / 64);
+    text-align: center;
+  }
+
+  .hero-section + .shopify-section .rich-text {
+    padding-top: calc(var(--section-spacing) * var(--padding-top) / 64 + 1.5625rem + 1px);
+  }
+
+  .rich-text__inner > div > * + * {
+    margin-top: 1rem;
+  }
+
+  .rich-text__inner .link.rich-text__button {
+    display: inline-block;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Rich text",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "bordeaux", "label": "Bordeaux" },
+        { "value": "cream", "label": "Cream" },
+        { "value": "grey", "label": "Grey" }
+      ],
+      "default": "cream"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Width",
+      "options": [
+        { "value": "container--xs", "label": "Narrow" },
+        { "value": "container--sm", "label": "Medium" }
+      ],
+      "default": "container--xs"
+    },
+    { "type": "checkbox", "id": "bordered", "label": "Show top border", "default": false },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 128,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 128,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "settings": [
+        { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Talk about your brand" },
+        {
+          "type": "select",
+          "id": "size",
+          "label": "Size",
+          "options": [
+            { "value": "h1", "label": "Extra large" },
+            { "value": "h2", "label": "Large" },
+            { "value": "h3", "label": "Medium" },
+            { "value": "h5", "label": "Small" },
+            { "value": "h6", "label": "Extra small" }
+          ],
+          "default": "h5"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Share information about your brand with your customers.</p>" },
+        {
+          "type": "select",
+          "id": "size",
+          "label": "Style",
+          "options": [
+            { "value": "prose", "label": "Body" },
+            { "value": "prose h3", "label": "Large heading" }
+          ],
+          "default": "prose"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Shop All" },
+        { "type": "url", "id": "link", "label": "Link" },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Style",
+          "options": [
+            { "value": "link", "label": "Underlined link" },
+            { "value": "button", "label": "Button" }
+          ],
+          "default": "link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rich text",
+      "blocks": [{ "type": "heading" }, { "type": "text" }]
+    }
+  ]
+}
+{% endschema %}

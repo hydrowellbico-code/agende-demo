@@ -1,0 +1,651 @@
+/* "Build Your Agenda" bundle builder — mirrors the Foxsell Mix & Match block of the original store */
+.section {
+  --line: 92 36 54; /* #5c2436 */
+  --sidebar-line: 220 207 205; /* #dccfcd */
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --title-h: 56px;
+  padding: 28px 16px calc(28px + 190px); /* room for the fixed mobile summary */
+  background: rgb(var(--bordeaux));
+  color: rgb(var(--cream));
+}
+
+@media (min-width: 768px) {
+  .section {
+    --title-h: 68px;
+    padding: 42px 40px;
+  }
+}
+
+.pageTitle {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  min-height: var(--title-h);
+  margin-bottom: clamp(16px, 2vw, 28px);
+  padding-block: 8px;
+  font-size: clamp(20px, 2.4vw, 30px);
+  line-height: 1.5;
+  background: rgb(var(--bordeaux));
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(32px, 4vw, 64px);
+}
+
+@media (min-width: 768px) {
+  .container {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 360px);
+    align-items: start;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Step
+   -------------------------------------------------------------------------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.92);
+  }
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: fade 0.2s var(--ease) both;
+}
+
+.stepHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgb(var(--line));
+}
+
+.stepTitle {
+  font: 400 clamp(20px, 2vw, 28px) / 1.5 var(--heading-font);
+  text-transform: uppercase;
+}
+
+.stepRule {
+  font-size: 14px;
+  color: color-mix(in srgb, rgb(var(--cream)) 70%, rgb(var(--bordeaux)));
+}
+
+.stepDescription {
+  font-size: 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 8px;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgb(var(--line));
+  background: rgb(var(--bordeaux));
+  animation: rise 280ms var(--ease) both;
+  transition: transform 220ms var(--ease), box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.cardSelected {
+  border-color: rgb(var(--cream));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px -16px rgb(0 0 0 / 0.6);
+    border-color: rgb(var(--cream) / 0.35);
+  }
+
+  .cardSelected:hover {
+    border-color: rgb(var(--cream));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .step {
+    animation: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
+
+.cardMedia {
+  display: block;
+  aspect-ratio: 4 / 5;
+  background: rgb(var(--cream));
+}
+
+.cardMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cardInfo {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+}
+
+@media (min-width: 768px) {
+  .cardInfo {
+    padding: 16px;
+  }
+}
+
+.cardTitle {
+  font: 400 14px / 1.5 var(--heading-font);
+  text-transform: uppercase;
+}
+
+.cardPrice {
+  font-size: 14px;
+}
+
+.cardAction {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+/* Outline "ADD" button, filled cream on hover */
+.addButton {
+  width: 100%;
+  min-height: 44px;
+  padding-inline: 8px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid rgb(var(--cream));
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.addButton:hover:not(:disabled) {
+  background: rgb(var(--cream));
+  color: rgb(var(--bordeaux));
+}
+
+.addButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Cream "− n +" stepper shown once a product is in the build */
+.stepper {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  min-height: 44px;
+  background: rgb(var(--cream));
+  color: rgb(var(--bordeaux));
+  text-align: center;
+  animation: pop 200ms var(--ease) both;
+}
+
+.stepper button {
+  display: grid;
+  place-items: center;
+  height: 44px;
+}
+
+.stepper button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.stepper svg {
+  width: 11px;
+}
+
+/* --------------------------------------------------------------------------
+   Summary ("My Agenda") — fixed bar on mobile, sticky cream card on desktop
+   -------------------------------------------------------------------------- */
+.summaryWrapper {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 11;
+}
+
+.summary {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px 16px max(10px, env(safe-area-inset-bottom));
+  background: rgb(var(--bordeaux));
+  border-top: 1px solid rgb(var(--line));
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(194 194 194 / 0.32);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease-out, visibility 0.2s;
+}
+
+.overlayVisible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.summaryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.summaryTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 20px / 1.5 var(--heading-font);
+  text-transform: uppercase;
+}
+
+.toggleIcon {
+  display: grid;
+  width: 12px;
+  transition: transform 0.2s ease;
+}
+
+.summaryTitle[aria-expanded="true"] .toggleIcon {
+  transform: rotate(180deg);
+}
+
+.summaryPrice {
+  font: 400 16px / 1.5 var(--heading-font);
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.progressLabel {
+  font-size: 15px;
+}
+
+.bars {
+  display: flex;
+  gap: 8px;
+}
+
+.track {
+  flex: 1;
+  height: 3px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  transition: background-color 0.3s ease;
+}
+
+.trackDone {
+  background: currentColor;
+}
+
+/* Steps list: collapsed on mobile until the title is tapped */
+.summarySteps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 0;
+  overflow: hidden;
+  margin-top: -12px;
+}
+
+.summaryOpen .summarySteps {
+  max-height: 40vh;
+  overflow: auto;
+  margin-top: 0;
+  transition: max-height 0.28s ease-out;
+}
+
+.summaryStep {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.summaryStepTitle {
+  font: 400 16px / 1.5 var(--heading-font);
+  text-transform: uppercase;
+}
+
+.emptyStep {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.emptyStepAdd {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(var(--line));
+}
+
+.emptyStepAdd svg {
+  width: 10px;
+}
+
+.emptyStepText {
+  font-size: 14px;
+}
+
+.summaryItems {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summaryItem {
+  display: grid;
+  grid-template-columns: 60px 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.summaryItem img {
+  width: 60px;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+}
+
+.summaryItemInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summaryItemTitle,
+.summaryQuantity {
+  font-family: var(--heading-font);
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+.summaryQuantity {
+  white-space: nowrap;
+}
+
+.summaryDelete {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 44px;
+}
+
+.summaryDelete svg {
+  width: 13px;
+}
+
+.navigation {
+  display: flex;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(var(--line));
+}
+
+.back,
+.primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: var(--text-sm);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1.65;
+}
+
+.back {
+  min-width: 44px;
+}
+
+.primary {
+  flex-grow: 1;
+  padding-inline: 12px;
+  background: rgb(var(--cream));
+  color: rgb(var(--bordeaux));
+  transition: transform 140ms var(--ease), filter 160ms ease;
+}
+
+.primary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover:not(:disabled) {
+    filter: brightness(1.05);
+  }
+}
+
+.back:disabled,
+.primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.back svg,
+.primary svg {
+  width: 6px;
+}
+
+@media (min-width: 768px) {
+  /* Full column height so the sticky summary can travel along the grid */
+  .summaryWrapper {
+    position: static;
+    align-self: stretch;
+  }
+
+  .overlay {
+    display: none;
+  }
+
+  .summary {
+    --line: var(--sidebar-line);
+    position: sticky;
+    top: calc(var(--header-height) + var(--title-h) + 16px);
+    max-height: calc(100dvh - var(--header-height) - var(--title-h) - 32px);
+    gap: 20px;
+    padding: 20px;
+    overflow: hidden;
+    background: rgb(var(--cream));
+    color: rgb(var(--bordeaux));
+    border: 1px solid rgb(var(--line));
+  }
+
+  .summaryHeader {
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgb(var(--line));
+  }
+
+  .summaryTitle {
+    pointer-events: none;
+  }
+
+  .toggleIcon {
+    display: none;
+  }
+
+  .summarySteps,
+  .summaryOpen .summarySteps {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    margin-top: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+
+  .navigation {
+    flex-shrink: 0;
+    padding-top: 20px;
+  }
+
+  .primary {
+    background: rgb(var(--bordeaux));
+    color: rgb(var(--cream));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Product drawer
+   -------------------------------------------------------------------------- */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgb(0 0 0 / 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s;
+}
+
+.modalOverlayVisible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 61;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 440px);
+  padding: 20px;
+  background: rgb(var(--bordeaux));
+  color: rgb(var(--cream));
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.4s var(--ease), visibility 0.4s;
+}
+
+.modalOpen {
+  transform: none;
+  visibility: visible;
+}
+
+.modalClose {
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: var(--text-sm);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.modalClose svg {
+  width: 14px;
+}
+
+.modalContent {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.modalMedia img {
+  width: 100%;
+  height: 30dvh;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .modalMedia img {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+}
+
+.thumbnails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: -12px;
+  padding-inline: 1px;
+}
+
+.thumbnail {
+  width: calc((100% - 9 * 4px) / 10);
+  outline: 1px solid transparent;
+}
+
+.thumbnailActive {
+  outline-color: rgb(var(--cream));
+}
+
+.modalTitle {
+  font: 400 20px / 1.5 var(--heading-font);
+  text-transform: uppercase;
+}
+
+.modalPrice {
+  margin-top: -8px;
+  font-size: 18px;
+}
+
+.modalDescription {
+  font-size: 15px;
+}
+
+.modalAction {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin-top: auto;
+  padding-top: 8px;
+  background: rgb(var(--bordeaux));
+}

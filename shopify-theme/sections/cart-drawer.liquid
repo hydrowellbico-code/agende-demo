@@ -1,0 +1,319 @@
+{%- liquid
+  if cart.item_count == 0
+    assign scheme = 'cream'
+  else
+    assign scheme = 'grey'
+  endif
+-%}
+<div class="cart-drawer" data-cart-drawer>
+  <div class="cart-drawer__overlay" data-cart-close></div>
+  <aside
+    class="cart-drawer__panel scheme-{{ scheme }}"
+    aria-label="{{ 'cart.title' | t }}"
+    aria-hidden="true"
+    inert
+    data-cart-panel
+  >
+    <div class="cart-drawer__header">
+      <p class="h4">{{ 'cart.title' | t }}</p>
+      <button type="button" class="cart-drawer__close" data-cart-close>
+        <span class="sr-only">{{ 'general.close' | t }}</span>
+        {% render 'icon', icon: 'close' %}
+      </button>
+    </div>
+
+    {%- if cart.item_count == 0 -%}
+      <div class="cart-drawer__empty">
+        <p class="h5">{{ 'cart.empty' | t }}</p>
+      </div>
+    {%- else -%}
+      <ul class="cart-drawer__lines">
+        {%- for item in cart.items -%}
+          <li class="cart-drawer__line" data-line="{{ forloop.index }}">
+            {%- if item.image -%}
+              {{ item.image | image_url: width: 240 | image_tag: alt: '', loading: 'lazy' }}
+            {%- endif -%}
+            <div class="cart-drawer__line-info">
+              <div class="cart-drawer__line-title">
+                <a href="{{ item.url }}" class="h6">{{ item.product.title | escape }}</a>
+                {%- unless item.product.has_only_default_variant -%}
+                  <span class="text-subdued cart-drawer__variant">{{ item.variant.title | escape }}</span>
+                {%- endunless -%}
+                <span class="h6 text-subdued price">
+                  {%- if item.original_price > item.final_price -%}
+                    <s>{{ item.original_price | money }}</s>
+                  {%- endif -%}
+                  {{ item.final_price | money }}
+                </span>
+              </div>
+              <div class="cart-drawer__line-actions">
+                <div class="quantity quantity--sm">
+                  <button type="button" data-cart-quantity="{{ item.quantity | minus: 1 }}">
+                    <span class="sr-only">{{ 'products.product.quantity.decrease' | t }}</span>
+                    {% render 'icon', icon: 'minus' %}
+                  </button>
+                  <input
+                    type="number"
+                    min="0"
+                    value="{{ item.quantity }}"
+                    aria-label="{{ 'products.product.quantity.label' | t }}"
+                    data-cart-quantity-input
+                  >
+                  <button type="button" data-cart-quantity="{{ item.quantity | plus: 1 }}">
+                    <span class="sr-only">{{ 'products.product.quantity.increase' | t }}</span>
+                    {% render 'icon', icon: 'plus' %}
+                  </button>
+                </div>
+                <button type="button" class="link cart-drawer__remove" data-cart-quantity="0">
+                  {{- 'cart.remove' | t -}}
+                </button>
+              </div>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      <form action="{{ routes.cart_url }}" method="post" class="cart-drawer__footer">
+        <div class="cart-drawer__footer-top">
+          <button type="button" class="link-faded-reverse" data-cart-note-open>{{ 'cart.note_toggle' | t }}</button>
+          <p class="text-subdued">{{ 'cart.taxes_shipping' | t }}</p>
+        </div>
+        <button type="submit" name="checkout" class="button cart-drawer__checkout">
+          {{ 'cart.checkout' | t }}
+          <span class="cart-drawer__checkout-price">{{ cart.total_price | money }}</span>
+        </button>
+      </form>
+
+      <div class="cart-drawer__note" aria-hidden="true" inert data-cart-note>
+        <label for="CartDrawerNote" class="h6">{{ 'cart.note_label' | t }}</label>
+        <textarea
+          id="CartDrawerNote"
+          rows="3"
+          class="input"
+          placeholder="{{ 'cart.note_placeholder' | t }}"
+          data-cart-note-input
+        >{{ cart.note }}</textarea>
+        <button type="button" class="button" data-cart-note-save>{{ 'cart.note_save' | t }}</button>
+      </div>
+    {%- endif -%}
+  </aside>
+</div>
+
+{% stylesheet %}
+  .cart-drawer__overlay {
+    position: fixed;
+    z-index: 60;
+    inset: 0;
+    background: rgb(0 0 0 / 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), visibility 0.3s;
+  }
+
+  .cart-drawer__panel {
+    --drawer-padding-inline: 1.25rem;
+    position: fixed;
+    z-index: 61;
+    inset: 0 0 0 auto;
+    width: min(92vw, 28.125rem);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), visibility 0.3s;
+  }
+
+  @media (min-width: 1000px) {
+    .cart-drawer__panel {
+      --drawer-padding-inline: 2rem;
+    }
+  }
+
+  .cart-drawer.is-open .cart-drawer__overlay {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .cart-drawer.is-open .cart-drawer__panel {
+    transform: none;
+    visibility: visible;
+  }
+
+  .cart-drawer__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: min(var(--header-height), 5rem);
+    padding: 1rem var(--drawer-padding-inline);
+    border-bottom: 1px solid rgb(var(--border-color));
+    transition: opacity 0.2s;
+  }
+
+  @media (min-width: 1000px) {
+    .cart-drawer__header {
+      padding-block: 1.125rem;
+    }
+  }
+
+  .cart-drawer__close {
+    width: 14px;
+    opacity: 0.6;
+    transition: opacity 0.2s ease-in;
+  }
+
+  .cart-drawer__close:hover {
+    opacity: 1;
+  }
+
+  .cart-drawer__empty {
+    flex: 1;
+    display: grid;
+    place-content: center;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .cart-drawer__lines {
+    flex: 1;
+    overflow-y: auto;
+    display: grid;
+    align-content: start;
+    gap: 1.5rem;
+    padding: 1.25rem var(--drawer-padding-inline);
+    transition: opacity 0.2s;
+  }
+
+  @media (min-width: 1000px) {
+    .cart-drawer__lines {
+      padding-block: 2rem;
+    }
+  }
+
+  .cart-drawer__panel.is-loading .cart-drawer__lines {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .cart-drawer__line {
+    --media-width: 4.375rem;
+    display: flex;
+    align-items: center;
+    column-gap: 1.5rem;
+  }
+
+  @media (min-width: 700px) {
+    .cart-drawer__line {
+      --media-width: 7.5rem;
+    }
+  }
+
+  .cart-drawer__line img {
+    flex-shrink: 0;
+    width: var(--media-width);
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+  }
+
+  .cart-drawer__line-info,
+  .cart-drawer__line-title {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .cart-drawer__line-title {
+    gap: 0.25rem;
+  }
+
+  .cart-drawer__variant {
+    font-size: var(--text-xs);
+  }
+
+  .cart-drawer__line-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .cart-drawer__remove {
+    font-size: var(--text-xs);
+  }
+
+  /* Footer fades up after the drawer has slid in */
+  .cart-drawer__footer {
+    display: grid;
+    gap: 1rem;
+    padding: 0.5rem var(--drawer-padding-inline) 1rem;
+    border-top: 1px solid rgb(var(--border-color));
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .cart-drawer.is-open .cart-drawer__footer {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.3s;
+  }
+
+  .cart-drawer__footer-top {
+    display: grid;
+    gap: 0.125rem;
+    justify-items: start;
+    padding-top: 0.5rem;
+  }
+
+  .cart-drawer__checkout {
+    width: 100%;
+    column-gap: 1.125rem;
+  }
+
+  /* "Checkout • £172" */
+  .cart-drawer__checkout-price {
+    display: inline-flex;
+    align-items: center;
+    column-gap: 1.125rem;
+  }
+
+  .cart-drawer__checkout-price::before {
+    content: "";
+    width: 3px;
+    height: 3px;
+    border-radius: 9999px;
+    background: currentColor;
+  }
+
+  /* Order note panel slides up from the bottom and dims the rest */
+  .cart-drawer__note {
+    position: absolute;
+    inset: auto 0 0;
+    display: grid;
+    gap: 1rem;
+    padding: 1.5rem var(--drawer-padding-inline);
+    background: rgb(var(--background));
+    border-top: 1px solid rgb(var(--border-color));
+    transform: translateY(100%);
+    transition: transform 0.2s ease-in;
+  }
+
+  .cart-drawer__panel.note-open .cart-drawer__note {
+    transform: none;
+  }
+
+  .cart-drawer__panel.note-open .cart-drawer__header,
+  .cart-drawer__panel.note-open .cart-drawer__lines,
+  .cart-drawer__panel.note-open .cart-drawer__footer {
+    opacity: 0.4;
+  }
+
+  .cart-drawer__note .input {
+    resize: vertical;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": []
+}
+{% endschema %}

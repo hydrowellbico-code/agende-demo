@@ -1,0 +1,83 @@
+{
+  "sections": {
+    "intro": {
+      "type": "rich-text",
+      "blocks": {
+        "sub": {
+          "type": "heading",
+          "settings": {
+            "heading": "our promise",
+            "size": "h6"
+          }
+        },
+        "title": {
+          "type": "heading",
+          "settings": {
+            "heading": "a page of her own",
+            "size": "h1"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p><em>AGENDES’ give-back initiative</em></p>",
+            "size": "prose"
+          }
+        }
+      },
+      "block_order": [
+        "sub",
+        "title",
+        "text"
+      ],
+      "settings": {
+        "color_scheme": "cream",
+        "width": "container--sm",
+        "bordered": true,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "story": {
+      "type": "image-with-text",
+      "blocks": {
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>For every 100 Agendas sold, we donate an Agenda, complete with paper inserts, to a women’s shelter, here in the UK and around the world.</strong></p><p>For many of the women these shelters support, a phone or a laptop is not an option. Pen and paper is. It needs no charge, no password and no wifi. And it should be beautiful, because a fresh start deserves something to be proud of. Somewhere private to write a plan, a feeling, a list or a dream, and to begin again on her own terms.</p><p>Because everyone deserves a page of her own.</p>"
+          }
+        },
+        "how": {
+          "type": "heading",
+          "settings": {
+            "heading": "How it works",
+            "size": "h4"
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Every 100 Agendas sold adds one Agenda to our giving count.</p><p>We work with women’s shelters and support charities in the UK and internationally.</p><p>We share our running total, and where donations have gone, so you can see the difference your order makes.</p><p>Every Agenda you buy writes the first line of someone else’s fresh start. Thank you for being part of it.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "text",
+        "how",
+        "text_2"
+      ],
+      "settings": {
+        "fallback_asset": "page-promise.jpg",
+        "image_position": "start",
+        "bordered": true,
+        "color_scheme": "cream",
+        "fallback_width": 844,
+        "fallback_height": 1272
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "story"
+  ]
+}

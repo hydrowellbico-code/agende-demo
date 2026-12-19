@@ -1,0 +1,85 @@
+.teaser {
+  position: fixed;
+  z-index: 50;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.1rem;
+  background: rgb(var(--bordeaux));
+  color: rgb(var(--cream));
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.15);
+}
+
+.label {
+  font: 400 1.1rem / 1.2 var(--text-font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dismiss {
+  width: 0.7rem;
+  line-height: 0;
+}
+
+.backdrop {
+  position: fixed;
+  z-index: 70;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(0 0 0 / 0.4);
+  animation: fade 0.25s ease both;
+}
+
+.modal {
+  position: relative;
+  width: min(100%, 28rem);
+  padding: 3rem 2rem 2.5rem;
+  text-align: center;
+  display: grid;
+  gap: 1.25rem;
+  animation: pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.modalClose {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 0.9rem;
+}
+
+.modalTitle {
+  font: 400 1.4rem / 1.4 var(--heading-font);
+  text-transform: uppercase;
+}
+
+.modalText {
+  color: rgb(var(--text-color) / 0.75);
+}
+
+.modalForm {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.modalInput {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid rgb(var(--border-color));
+  cursor: text;
+}
+
+.modalInput:focus {
+  outline: none;
+  border-color: currentColor;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+}

@@ -1,0 +1,19 @@
+{%- comment -%}
+  Rolling pre-order dispatch date: today + offset days, recomputed client-side
+  so cached pages always show the current date.
+{%- endcomment -%}
+{%- assign offset_days = offset_days | default: 16 -%}
+{%- assign offset_seconds = offset_days | times: 86400 -%}
+<p class="preorder-date smallcaps" data-preorder-date data-offset-days="{{ offset_days }}">
+  {{ 'products.product.preorder_ships_by' | t }}
+  <span data-preorder-date-value>{{ 'now' | date: '%s' | plus: offset_seconds | date: '%-d %B' }}</span>
+</p>
+<script>
+  (function () {
+    var el = document.currentScript.previousElementSibling.querySelector('[data-preorder-date-value]');
+    var days = parseInt(el.parentNode.getAttribute('data-offset-days'), 10) || 16;
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    el.textContent = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+  })();
+</script>

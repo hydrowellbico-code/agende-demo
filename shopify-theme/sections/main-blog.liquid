@@ -1,0 +1,104 @@
+{%- paginate blog.articles by 12 -%}
+  <section class="main-blog scheme-{{ section.settings.color_scheme }}">
+    <div class="container main-blog__stack">
+      <h1 class="h2 text-center">{{ blog.title | escape }}</h1>
+      <div class="main-blog__list">
+        {%- for article in blog.articles -%}
+          <article class="main-blog__card">
+            <a href="{{ article.url }}" class="main-blog__media" tabindex="-1" aria-hidden="true">
+              {%- if article.image -%}
+                {{ article.image | image_url: width: 1000 | image_tag: widths: '400,600,800,1000', sizes: '(min-width: 1000px) 33vw, (min-width: 700px) 50vw, 100vw', loading: 'lazy', alt: '' }}
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'main-blog__placeholder' }}
+              {%- endif -%}
+            </a>
+            <p class="smallcaps text-subdued">{{ article.published_at | time_tag: format: 'date' }}</p>
+            <h2 class="h4"><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+            {%- if article.excerpt != blank -%}
+              <div class="prose">{{ article.excerpt }}</div>
+            {%- endif -%}
+            <a href="{{ article.url }}" class="link">{{ 'blogs.read_more' | t }}</a>
+          </article>
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}
+        <nav class="pagination" aria-label="{{ 'general.pagination' | t }}">
+          {%- for part in paginate.parts -%}
+            {%- if part.is_link -%}
+              <a href="{{ part.url }}">{{ part.title }}</a>
+            {%- elsif part.title == paginate.current_page -%}
+              <span class="current" aria-current="page">{{ part.title }}</span>
+            {%- else -%}
+              <span>{{ part.title }}</span>
+            {%- endif -%}
+          {%- endfor -%}
+        </nav>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endpaginate -%}
+
+{% stylesheet %}
+  .main-blog {
+    padding-block: var(--section-spacing);
+  }
+
+  .main-blog__stack {
+    display: grid;
+    gap: var(--section-stack-gap);
+  }
+
+  .main-blog__list {
+    display: grid;
+    gap: 3rem 1.5rem;
+  }
+
+  @media (min-width: 700px) {
+    .main-blog__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .main-blog__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 3rem;
+    }
+  }
+
+  .main-blog__card {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+  }
+
+  .main-blog__media img,
+  .main-blog__placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .main-blog__placeholder {
+    background: rgb(var(--text-color) / 0.08);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "bordeaux", "label": "Bordeaux" },
+        { "value": "cream", "label": "Cream" },
+        { "value": "grey", "label": "Grey" }
+      ],
+      "default": "cream"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,253 @@
+{%- if cart.item_count == 0 -%}
+  <section class="scheme-grey">
+    <div class="container container--xs empty-state">
+      <h1 class="h4">{{ 'cart.title' | t }}</h1>
+      <p>{{ 'cart.empty' | t }}</p>
+      <a href="{{ routes.collections_url }}/agendes-shop-all" class="button">{{ 'general.continue_shopping' | t }}</a>
+    </div>
+  </section>
+{%- else -%}
+  <section class="main-cart scheme-{{ section.settings.color_scheme }}" data-cart-page>
+    <form action="{{ routes.cart_url }}" method="post" id="CartForm" class="container main-cart__container">
+      <h1 class="h2">{{ 'cart.title' | t }}</h1>
+
+      <table class="main-cart__table">
+        <thead>
+          <tr>
+            <th class="smallcaps">{{ 'cart.product' | t }}</th>
+            <th class="smallcaps">{{ 'cart.quantity' | t }}</th>
+            <th class="smallcaps">{{ 'cart.total' | t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for item in cart.items -%}
+            <tr>
+              <td>
+                <div class="main-cart__product">
+                  {%- if item.image -%}
+                    {{ item.image | image_url: width: 200 | image_tag: alt: '', loading: 'lazy' }}
+                  {%- endif -%}
+                  <div>
+                    <a href="{{ item.url }}" class="h6">{{ item.product.title | escape }}</a>
+                    {%- unless item.product.has_only_default_variant -%}
+                      <p class="text-subdued">{{ item.variant.title | escape }}</p>
+                    {%- endunless -%}
+                    <p class="text-subdued price">
+                      {%- if item.original_price > item.final_price -%}
+                        <s>{{ item.original_price | money }}</s>
+                      {%- endif -%}
+                      {{ item.final_price | money }}
+                    </p>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="quantity quantity--sm" data-quantity>
+                  <button type="button" data-quantity-minus>
+                    <span class="sr-only">{{ 'products.product.quantity.decrease' | t }}</span>
+                    {% render 'icon', icon: 'minus' %}
+                  </button>
+                  <input
+                    type="number"
+                    name="updates[]"
+                    min="0"
+                    value="{{ item.quantity }}"
+                    aria-label="{{ 'products.product.quantity.label' | t }}"
+                    data-cart-page-input
+                  >
+                  <button type="button" data-quantity-plus>
+                    <span class="sr-only">{{ 'products.product.quantity.increase' | t }}</span>
+                    {% render 'icon', icon: 'plus' %}
+                  </button>
+                </div>
+                <a href="{{ item.url_to_remove }}" class="link main-cart__remove">{{ 'cart.remove' | t }}</a>
+              </td>
+              <td class="h6">{{ item.final_line_price | money }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+
+      <div class="main-cart__footer">
+        {%- if section.settings.show_note -%}
+          <div class="main-cart__note">
+            <label for="CartNote" class="h6">{{ 'cart.note_toggle' | t }}</label>
+            <textarea
+              id="CartNote"
+              name="note"
+              rows="4"
+              class="input"
+              placeholder="{{ 'cart.note_placeholder' | t }}"
+            >{{ cart.note }}</textarea>
+          </div>
+        {%- else -%}
+          <div></div>
+        {%- endif -%}
+
+        <div class="main-cart__summary">
+          <p class="main-cart__total">
+            <span>{{ 'cart.total_label' | t }}</span>
+            <span>{{ cart.total_price | money_with_currency }}</span>
+          </p>
+          <p class="text-subdued">
+            {%- if cart.taxes_included -%}
+              {{ 'cart.taxes_included_html' | t: link: shop.shipping_policy.url }}
+            {%- else -%}
+              {{ 'cart.taxes_excluded_html' | t: link: shop.shipping_policy.url }}
+            {%- endif -%}
+          </p>
+          <noscript>
+            <button type="submit" name="update" class="button button--outline">{{ 'cart.update' | t }}</button>
+          </noscript>
+          <button type="submit" name="checkout" class="button main-cart__checkout">{{ 'cart.checkout' | t }}</button>
+          {%- if additional_checkout_buttons and section.settings.show_dynamic_checkout -%}
+            <div class="main-cart__dynamic-checkout">{{ content_for_additional_checkout_buttons }}</div>
+          {%- endif -%}
+        </div>
+      </div>
+    </form>
+  </section>
+{%- endif -%}
+
+{% stylesheet %}
+  .main-cart {
+    padding-block: var(--section-spacing);
+  }
+
+  .main-cart__container {
+    --container-max-width: 61.25rem;
+    display: grid;
+    gap: var(--section-stack-gap);
+    text-align: center;
+  }
+
+  .main-cart__table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: start;
+  }
+
+  .main-cart__table th {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgb(var(--border-color));
+    font-weight: 400;
+    text-align: start;
+  }
+
+  .main-cart__table th:last-child,
+  .main-cart__table td:last-child {
+    text-align: end;
+  }
+
+  .main-cart__table td {
+    padding-block: 1.5rem;
+    border-bottom: 1px solid rgb(var(--border-color));
+    vertical-align: top;
+  }
+
+  .main-cart__product {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  .main-cart__product img {
+    width: 6rem;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+  }
+
+  .main-cart__remove {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: var(--text-xs);
+  }
+
+  .main-cart__footer {
+    display: grid;
+    gap: 2rem;
+    text-align: start;
+  }
+
+  @media (min-width: 700px) {
+    .main-cart__footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 3rem;
+    }
+
+    .main-cart__footer > * {
+      width: min(24rem, 100%);
+    }
+  }
+
+  .main-cart__note {
+    display: grid;
+    gap: 0.625rem;
+  }
+
+  .main-cart__note .input {
+    resize: vertical;
+  }
+
+  .main-cart__summary {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  @media (min-width: 700px) {
+    .main-cart__summary {
+      justify-items: end;
+      text-align: end;
+    }
+  }
+
+  .main-cart__total {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 1rem;
+  }
+
+  .main-cart__summary .text-subdued {
+    font-size: var(--text-sm);
+  }
+
+  .main-cart__checkout {
+    margin-top: 1rem;
+  }
+
+  .main-cart__dynamic-checkout {
+    width: 100%;
+  }
+
+  @media (max-width: 699px) {
+    .main-cart__table thead {
+      display: none;
+    }
+
+    .main-cart__table td:nth-child(2) {
+      padding-inline: 0.75rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "bordeaux", "label": "Bordeaux" },
+        { "value": "cream", "label": "Cream" },
+        { "value": "grey", "label": "Grey" }
+      ],
+      "default": "grey"
+    },
+    { "type": "checkbox", "id": "show_note", "label": "Show order note", "default": true },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout buttons", "default": false }
+  ]
+}
+{% endschema %}

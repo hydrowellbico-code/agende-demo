@@ -1,0 +1,217 @@
+.gallery {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+/* Mobile: full-bleed horizontal snap carousel */
+.carousel {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: 1.5rem min(1.5rem, var(--container-gutter));
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin-inline: calc(-1 * var(--container-gutter));
+}
+
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.media {
+  scroll-snap-align: center;
+  scroll-margin-top: calc(var(--header-height) + 1.25rem);
+}
+
+.media img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+}
+
+/* Small white zoom button, mobile only */
+.zoomButton {
+  --size: 2.25rem;
+  position: absolute;
+  z-index: 1;
+  top: 1.25rem;
+  right: 0;
+  background: #fff;
+  color: #1c1c1c;
+  box-shadow: 0 0.125rem 0.625rem rgb(28 28 28 / 0.15);
+}
+
+.zoomButton svg {
+  width: 14px;
+}
+
+.thumbnails {
+  display: none;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.dots button {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: currentColor;
+  opacity: 0.4;
+  transition: opacity 0.25s;
+}
+
+/* Bigger tap area */
+.dots button::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.dots button[aria-current="true"] {
+  opacity: 1;
+}
+
+/* Desktop: images stacked in one column, sticky thumbnails on the left */
+@media (min-width: 1000px) {
+  .gallery {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1.5rem var(--product-gap);
+    align-items: start;
+  }
+
+  .carousel {
+    grid-column: 2;
+    grid-row: 1;
+    grid-auto-flow: row;
+    gap: 30px;
+    overflow: visible;
+    margin-inline: 0;
+    scroll-snap-type: none;
+  }
+
+  /* Custom zoom cursor: burgundy disc with a cream "+" */
+  .media {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='18' fill='%23410016'/%3E%3Cpath fill='%23f7f3ed' d='M24.688 18.516h-6.172v6.172h-1.032v-6.172h-6.172v-1.032h6.172v-6.172h1.032v6.172h6.172z'/%3E%3C/svg%3E")
+        18 18,
+      zoom-in;
+  }
+
+  .thumbnails {
+    grid-column: 1;
+    grid-row: 1;
+    position: sticky;
+    top: calc(var(--header-height) + 20px);
+    display: grid;
+    gap: 1rem;
+    max-height: calc(100vh - var(--header-height) - 40px);
+    overflow: auto;
+    scrollbar-width: none;
+  }
+
+  .thumbnail {
+    width: 3.5rem;
+    padding: 1px;
+    border: 1px solid transparent;
+    transition: border-color 0.1s;
+  }
+
+  .thumbnail[aria-current="true"] {
+    border-color: currentColor;
+  }
+
+  .thumbnail img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+  }
+
+  .zoomButton,
+  .dots {
+    display: none;
+  }
+}
+
+/* Lightbox (PhotoSwipe-like): cream backdrop, 3 white circle buttons centered at the bottom */
+.lightbox {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(var(--cream));
+  animation: fade 0.33s ease both;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 100dvh;
+  object-fit: contain;
+  cursor: zoom-out;
+}
+
+.lightboxBar {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  column-gap: 0.75rem;
+  transform: translateX(-50%);
+  animation: bar-in 0.3s 0.3s cubic-bezier(0.4, 0, 0.22, 1) both;
+}
+
+@media (min-width: 700px) {
+  .lightboxBar {
+    column-gap: 1.125rem;
+  }
+}
+
+.lightboxBar button {
+  background: #fff;
+  color: #1c1c1c;
+  box-shadow: 0 0.125rem 0.625rem rgb(28 28 28 / 0.15);
+  transition: transform 0.2s;
+}
+
+.lightboxBar button:hover {
+  transform: scale(1.1);
+}
+
+.lightboxBar svg {
+  width: 0.5rem;
+}
+
+.lightboxClose {
+  --size: 3.125rem;
+}
+
+.lightboxClose svg {
+  width: 0.875rem;
+}
+
+@media (min-width: 700px) {
+  .lightboxClose {
+    --size: 3.5rem;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes bar-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 15px);
+  }
+}
