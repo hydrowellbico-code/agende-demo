@@ -1,0 +1,7 @@
+:HL["/agende-demo/_next/static/chunks/0uj8yth4zxfee.css","style"]
+:HL["/agende-demo/_next/static/media/b22b8ffdd838db61-s.p.1invpuxep94a8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/agende-demo/_next/static/media/b6993172ae5d8694-s.p.2yk4qfuofiic3.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/agende-demo/_next/static/media/f0bd9438cd939e22-s.p.09hbj2qs2d6mm.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/agende-demo/_next/static/chunks/1wp_g5t26abw9.css","style"]
+:HL["/agende-demo/_next/static/chunks/3hbag2w9dvs_g.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"products","param":null,"prefetchHints":4192,"slots":{"children":{"name":"handle","param":{"type":"d","key":"the-pouch-tan-togo-leather","siblings":["build-your-agenda"]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"O-Y9x2ZR1dNxoE3mE-W-c"}

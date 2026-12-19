@@ -1,0 +1,3 @@
+:HL["/agende-demo/_next/static/chunks/0uj8yth4zxfee.css","style"]
+:HL["/agende-demo/_next/static/chunks/3hbag2w9dvs_g.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"O-Y9x2ZR1dNxoE3mE-W-c"}
