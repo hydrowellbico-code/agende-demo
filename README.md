@@ -1,45 +1,45 @@
-# AGENDES — reproduction de boutique Shopify (Next.js + thème Liquid)
+# AGENDES — Shopify store rebuild (Next.js + Liquid theme)
 
-**Démo en ligne : https://hydrowellbico-code.github.io/agende-demo/**
+**Live demo: https://hydrowellbico-code.github.io/agende-demo/**
 
-![Page d'accueil](docs/home.jpg)
+![Home page](docs/home.jpg)
 
-Reproduction fidèle d'une boutique Shopify de planners A5 en cuir, réalisée pour mon portfolio, en deux versions :
+A faithful rebuild of a Shopify store selling A5 leather planners, made for my portfolio, in two versions:
 
-1. **Front-end Next.js** (dossier `src/`) — la boutique reconstruite composant par composant et exportée en site statique (la démo ci-dessus).
-2. **Thème Shopify Online Store 2.0** (dossier `shopify-theme/`) — le même design converti en thème Liquid installable sur une boutique.
+1. **Next.js front end** (`src/` folder) — the store rebuilt component by component and exported as a static site (the demo above).
+2. **Shopify Online Store 2.0 theme** (`shopify-theme/` folder) — the same design converted into a Liquid theme that can be installed on a store.
 
-## Ce qui a été réalisé
+## What was built
 
-**Site Next.js**
-- Accueil : hero responsive (image desktop / mobile), collections mises en avant, blocs image + texte, apparitions au scroll.
-- Collections et « Shop All » : grilles produits avec image au survol et tri côté client.
-- Fiches produit : galerie avec miniatures et lightbox, sélecteur de quantité, accordéons, barre d'ajout au panier collante, onglets « Pair it with ».
-- **Configurateur « Build your Agenda »** en 5 étapes (agenda, pochette, tableau blanc, miroir, inserts) avec règles par étape, récapitulatif et ajout groupé au panier.
-- Panier tiroir + page panier (état React côté client), recherche instantanée, pages de contenu (About, Contact, politique, livraison), fenêtre VIP / liste d'attente.
+**Next.js site**
+- Home: responsive hero (desktop / mobile image), featured collections, image + text blocks, scroll-triggered reveals.
+- Collections and "Shop All": product grids with hover image and client-side sorting.
+- Product pages: gallery with thumbnails and lightbox, quantity selector, accordions, sticky add-to-cart bar, "Pair it with" tabs.
+- **"Build your Agenda" configurator** in 5 steps (agenda, pouch, whiteboard, mirror, inserts) with per-step rules, summary and bundled add-to-cart.
+- Cart drawer + cart page (client-side React state), instant search, content pages (About, Contact, policy, shipping), VIP / waitlist popup.
 
-**Thème Shopify Liquid (OS 2.0)**
-- 21 sections (`header`, `hero`, `featured-collection`, `main-product`, `main-collection`, `cart-drawer`, `build-your-agenda`, `pair-it-with`, `contact-form`…), groupes header/footer en JSON.
-- Snippets réutilisables : `product-card`, `product-price`, `colour-swatches`, `preorder-date`, `localization-form`, `meta-tags`, `icon`.
-- 16 templates JSON (produit, collection, liste de collections, panier, recherche, blog, pages About / Contact / Promise / Build your Agenda, 404, mot de passe).
-- `settings_schema.json` (logo, couleurs, panier, réseaux sociaux, précommande) éditable dans l'éditeur de thème Shopify.
+**Shopify Liquid theme (OS 2.0)**
+- 21 sections (`header`, `hero`, `featured-collection`, `main-product`, `main-collection`, `cart-drawer`, `build-your-agenda`, `pair-it-with`, `contact-form`…), header/footer groups in JSON.
+- Reusable snippets: `product-card`, `product-price`, `colour-swatches`, `preorder-date`, `localization-form`, `meta-tags`, `icon`.
+- 16 JSON templates (product, collection, collection list, cart, search, blog, About / Contact / Promise / Build your Agenda pages, 404, password).
+- `settings_schema.json` (logo, colors, cart, social networks, preorder) editable in the Shopify theme editor.
 
 ## Stack
 
-Next.js 16 (App Router, export statique) · React 19 · TypeScript · CSS Modules · Shopify Liquid · Online Store 2.0 (sections, blocs, templates JSON)
+Next.js 16 (App Router, static export) · React 19 · TypeScript · CSS Modules · Shopify Liquid · Online Store 2.0 (sections, blocks, JSON templates)
 
-## Lancer en local
+## Run locally
 
 ```bash
 npm ci
 npm run dev
 ```
 
-## Notes sur la démo
+## Demo notes
 
-- Paiement désactivé : aucun achat n'est possible, aucun formulaire n'envoie de données.
-- Polices libres utilisées à la place des polices sous licence de la marque.
+- Checkout disabled: no purchase is possible and no form sends any data.
+- Free fonts used in place of the brand's licensed fonts.
 
 ---
 
-> Reproduction réalisée à des fins de portfolio ; ce n'est pas le site officiel de la marque. La marque, les textes et les images appartiennent à leurs propriétaires respectifs.
+> Rebuilt for portfolio purposes only; the brand and its content belong to their respective owners.
