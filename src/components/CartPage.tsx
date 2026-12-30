@@ -1,5 +1,4 @@
 "use client";
-import { paymentDisabled } from "@/components/PortfolioBanner";
 
 import Link from "next/link";
 import { formatPrice, productUrl } from "@/lib/products";
@@ -87,7 +86,7 @@ export default function CartPage() {
             <p className="text-subdued">
               Tax included. <span className="link">Shipping</span> calculated at checkout.
             </p>
-            <button type="button" className={`button ${styles.checkout}`} onClick={paymentDisabled}>
+            <button type="button" className={`button ${styles.checkout}`}>
               Checkout
             </button>
           </div>

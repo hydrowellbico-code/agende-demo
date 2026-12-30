@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BUILD_HANDLE, buildSteps, stepRule } from "@/lib/build";
 import { formatPrice, type Product } from "@/lib/products";
+import { usePreorderDescription } from "@/lib/preorder";
 import { useCart } from "./CartProvider";
 import { CloseIcon } from "./Icons";
 import styles from "./BuildYourAgenda.module.css";
@@ -101,6 +102,7 @@ export default function BuildYourAgenda() {
   const [current, setCurrent] = useState(0);
   const [selection, setSelection] = useState<Selection>(() => buildSteps.map(() => ({})));
   const [modalProduct, setModalProduct] = useState<{ product: Product; step: number } | null>(null);
+  const modalDescription = usePreorderDescription(modalProduct?.product.description ?? "");
   const [modalImage, setModalImage] = useState(0);
   const [summaryOpen, setSummaryOpen] = useState(false);
 
@@ -373,7 +375,7 @@ export default function BuildYourAgenda() {
             )}
             <p className={styles.modalTitle}>{modalProduct.product.title}</p>
             <p className={styles.modalPrice}>{formatPrice(modalProduct.product.price)}</p>
-            <div className={`prose ${styles.modalDescription}`} dangerouslySetInnerHTML={{ __html: modalProduct.product.description }} />
+            <div className={`prose ${styles.modalDescription}`} dangerouslySetInnerHTML={{ __html: modalDescription }} />
             <div className={styles.modalAction}>
               <QuantityControl
                 product={modalProduct.product}

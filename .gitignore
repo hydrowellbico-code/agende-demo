@@ -5,3 +5,10 @@ out
 .env*
 tsconfig.tsbuildinfo
 next-env.d.ts
+# local only: original e-mail files and previews
+shopify-notifications/originaux/
+shopify-notifications/preview/
+shopify-notifications/*.zip
+shopify-notifications/source-order-confirmation.liquid
+shopify-notifications/make_order_emails.py
+shopify-notifications/make_from_originals.py

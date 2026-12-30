@@ -1,0 +1,69 @@
+{%- assign email_title = '' -%}
+{%- capture header_note %}{% endcapture -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ email_title }}</title>
+  <style>
+    body { margin: 0; padding: 0; background: #ffffff; }
+    a { color: #000000; }
+    @media (max-width: 600px) { .container { width: 100% !important; } .pad { padding-left: 18px !important; padding-right: 18px !important; } }
+  </style>
+</head>
+<body style="margin:0; padding:0; background:#ffffff;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;">
+  <tr><td align="center">
+    <table role="presentation" class="container" width="560" cellpadding="0" cellspacing="0" border="0" style="width:560px; max-width:560px;">
+      <tr>
+        <td class="pad" style="padding:32px 0 24px; font-family:Helvetica, Arial, sans-serif;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td valign="middle">
+              {%- if shop.email_logo_url %}
+                <a href="{{ shop.url }}"><img src="{{ shop.email_logo_url }}" alt="{{ shop.name }}" width="{{ shop.email_logo_width | default: 70 }}" style="display:block; border:0;"></a>
+              {%- else %}
+                <a href="{{ shop.url }}" style="font-family:Helvetica, Arial, sans-serif; font-size:28px; letter-spacing:0; color:#000000; text-decoration:none;">{{ shop.name }}</a>
+              {%- endif %}
+            </td>
+            <td valign="middle" align="right" style="font-family:Helvetica, Arial, sans-serif; font-size:14px; color:rgba(0, 0, 0, 0.6); text-transform:uppercase;">{{ header_note }}</td>
+          </tr></table>
+        </td>
+      </tr>
+      <tr>
+        <td class="pad" style="padding:8px 0 24px; font-family:Helvetica, Arial, sans-serif;">
+          <h2 style="margin:0 0 12px; font-family:Helvetica, Arial, sans-serif; font-size:26px; line-height:32px; font-weight:600; letter-spacing:0.025em; color:#000000;">Here&rsquo;s your gift card</h2>
+          <p style="margin:0; font-size:16px; line-height:24px; color:rgba(0, 0, 0, 0.6);">{% if gift_card.message %}{{ gift_card.message }}<br><br>{% endif %}Use this code at checkout to redeem your {{ gift_card.initial_value | money_without_trailing_zeros }} gift card.</p>
+        </td>
+      </tr>
+      <tr><td class="pad" align="center" style="padding:0 0 28px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #e8e8e1; border-radius:16px;"><tr><td align="center" style="padding:28px 16px; font-family:Helvetica, Arial, sans-serif;">
+          <p style="margin:0 0 8px; font-family:Helvetica, Arial, sans-serif; font-size:28px; font-weight:700; color:#000000;">{{ gift_card.balance | money }}</p>
+          <p style="margin:0; font-size:18px; letter-spacing:0.1em; color:#000000;">{{ gift_card.code | format_code }}</p>
+          {%- if gift_card.expires_on %}<p style="margin:8px 0 0; font-size:14px; color:rgba(0, 0, 0, 0.6);">Expires on {{ gift_card.expires_on | date: '%d/%m/%Y' }}</p>{%- endif %}
+        </td></tr></table>
+      </td></tr>
+      <tr>
+        <td class="pad" style="padding:0 0 32px;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td bgcolor="#410016" style="border-radius:0; background:#410016;"><a href="{{ gift_card.url }}" style="display:inline-block; padding:16px 28px; font-family:Helvetica, Arial, sans-serif; font-size:15px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:#ffffff; text-decoration:none;">View gift card</a></td>
+            <td style="padding-left:20px; font-family:Helvetica, Arial, sans-serif; font-size:15px;"><span style="color:rgba(0, 0, 0, 0.6);">or</span> <a href="{{ shop.url }}" style="color:#000000;">Visit our store</a></td>
+          </tr></table>
+        </td>
+      </tr>
+      <tr>
+        <td class="pad" style="padding:32px 0 0; border-top:1px solid #e8e8e1; font-family:Helvetica, Arial, sans-serif; font-size:14px; line-height:22px; color:rgba(0, 0, 0, 0.6);">
+          <p style="margin:0 0 24px;">This is a test message from {{ shop.name }}.</p>
+        </td>
+      </tr>
+      <tr>
+        <td class="pad" style="background:#f7f3ed; padding:28px 24px; font-family:Helvetica, Arial, sans-serif; font-size:13px; line-height:22px; color:#000000;">
+          <p style="margin:0 0 12px;"><strong>Test shop.</strong> This e-mail was sent from a demonstration store. No item will be shipped.</p>
+          <p style="margin:0; font-size:12px; color:rgba(0, 0, 0, 0.75);">Copyright &copy; {{ 'now' | date: '%Y' }}, <a href="{{ shop.url }}" style="color:rgba(0, 0, 0, 0.7);">{{ shop.name }}</a>. All rights reserved. See our terms of use and privacy notice.</p>
+        </td>
+      </tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>

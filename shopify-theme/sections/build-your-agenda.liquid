@@ -115,6 +115,8 @@
     <div class="bya__modal-content" data-modal-content></div>
   </div>
 
+  {%- comment -%} Same rolling pre-order date as the product page; fillPreorderDates() writes the date {%- endcomment -%}
+  {%- capture ship_label -%}<span data-preorder-ordinal data-offset-days="{{ settings.preorder_offset_days | default: 16 }}"></span>{%- endcapture -%}
   <script type="application/json" data-bya-products>
     [
       {%- assign first = true -%}
@@ -137,7 +139,7 @@
               {{ image | image_url: width: 900 | json }}{% unless forloop.last %},{% endunless %}
             {%- endfor -%}
           ],
-          "description": {{ product.description | json }}
+          "description": {{ product.description | replace: '5th October', ship_label | json }}
         }
       {%- endfor -%}
     ]

@@ -29,16 +29,9 @@
         "show_localization": true,
         "show_payment_icons": false
       }
-    },
-    "vip": {
-      "type": "vip-popup",
-      "settings": {
-        "color_scheme": "bordeaux"
-      }
     }
   },
   "order": [
-    "footer",
-    "vip"
+    "footer"
   ]
 }

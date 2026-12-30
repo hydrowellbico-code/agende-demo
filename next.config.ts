@@ -4,6 +4,7 @@ import type { NextConfig } from "next";
 const basePath = "/agende-demo";
 
 const nextConfig: NextConfig = {
+  devIndicators: false,
   output: "export",
   basePath,
   assetPrefix: basePath,

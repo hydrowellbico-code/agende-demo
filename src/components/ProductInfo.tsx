@@ -1,8 +1,8 @@
 "use client";
-import { paymentDisabled } from "@/components/PortfolioBanner";
 
 import { useEffect, useRef, useState } from "react";
 import { formatPrice, type Product } from "@/lib/products";
+import { usePreorderDescription } from "@/lib/preorder";
 import { useCart } from "./CartProvider";
 import styles from "./ProductInfo.module.css";
 
@@ -59,6 +59,7 @@ const PlusSmallIcon = () => (
 
 export default function ProductInfo({ product }: { product: Product }) {
   const { add } = useCart();
+  const description = usePreorderDescription(product.description);
   const [quantity, setQuantity] = useState(1);
   const [showStickyBar, setShowStickyBar] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
@@ -102,8 +103,8 @@ export default function ProductInfo({ product }: { product: Product }) {
 
         <hr className={styles.separator} />
 
-        {product.description && (
-          <div className={`prose ${styles.description}`} dangerouslySetInnerHTML={{ __html: product.description }} />
+        {description && (
+          <div className={`prose ${styles.description}`} dangerouslySetInnerHTML={{ __html: description }} />
         )}
 
         {product.accordions.length > 0 && (
@@ -136,10 +137,10 @@ export default function ProductInfo({ product }: { product: Product }) {
           <button type="button" className="button button--outline" onClick={() => add(product, quantity)}>
             Add to cart
           </button>
-          <button type="button" className={styles.shopPay} onClick={paymentDisabled}>
+          <button type="button" className={styles.shopPay}>
             Buy with <span className={styles.shop}>shop</span>
           </button>
-          <button type="button" className={`link ${styles.morePayment}`} onClick={paymentDisabled}>
+          <button type="button" className={`link ${styles.morePayment}`}>
             More payment options
           </button>
         </div>

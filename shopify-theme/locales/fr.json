@@ -1,0 +1,140 @@
+{
+  "general": {
+    "page": "Page {{ page }}",
+    "close": "Close",
+    "next": "Next",
+    "previous": "Previous",
+    "home": "Home",
+    "shop": "Shop",
+    "continue_shopping": "Continue shopping",
+    "breadcrumb": "Breadcrumb",
+    "pagination": "Pagination"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content"
+  },
+  "newsletter": {
+    "email": "E-mail",
+    "subscribe": "Subscribe",
+    "success": "Thanks for subscribing!"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "pre_order": "Pre-order",
+      "colour": "Colour",
+      "preorder_ships_by": "Pre-order · Ships by",
+      "choose_options": "Choose options",
+      "go_to_item": "Go to item {{ index }}",
+      "media_position": "Item {{ index }} of {{ count }}",
+      "placeholder_title": "Product title",
+      "price_from": "From {{ price }}",
+      "regular_price": "Regular price",
+      "sale_price": "Sale price",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "zoom": "Zoom picture",
+      "zoomed_picture": "Zoomed picture",
+      "quantity": {
+        "label": "Quantity",
+        "decrease": "Decrease quantity",
+        "increase": "Increase quantity"
+      }
+    }
+  },
+  "collections": {
+    "title": "All collections",
+    "products_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "sort_by": "Sort by",
+    "empty": "No products in this collection yet.",
+    "layout_larger": "Switch to larger product images",
+    "layout_smaller": "Switch to smaller product images",
+    "layout_compact": "Switch to compact product images"
+  },
+  "cart": {
+    "title": "Cart",
+    "empty": "Your cart is empty",
+    "product": "Product",
+    "quantity": "Quantity",
+    "total": "Total",
+    "total_label": "Total:",
+    "remove": "Remove",
+    "note_toggle": "Add a order note",
+    "note_label": "Order note (optional)",
+    "note_placeholder": "How can we help?",
+    "note_save": "Save note",
+    "taxes_shipping": "Taxes and shipping calculated at checkout",
+    "taxes_included_html": "Tax included. <a href=\"{{ link }}\" class=\"link\">Shipping</a> calculated at checkout.",
+    "taxes_excluded_html": "Tax excluded. <a href=\"{{ link }}\" class=\"link\">Shipping</a> calculated at checkout.",
+    "checkout": "Checkout",
+    "update": "Update",
+    "error": "There was an error while updating your cart. Please try again."
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search for...",
+    "submit": "Search",
+    "results": {
+      "one": "{{ count }} result for “{{ terms }}”",
+      "other": "{{ count }} results for “{{ terms }}”"
+    },
+    "products": "Products",
+    "pages": "Pages",
+    "articles": "Articles",
+    "no_results": "No results could be found. Please check the spelling or use a different word or phrase."
+  },
+  "contact": {
+    "name": "Name",
+    "email": "E-mail",
+    "phone": "Phone number",
+    "message": "Message",
+    "send": "Send message",
+    "success": "Thanks for contacting us. We’ll get back to you as soon as possible."
+  },
+  "blogs": {
+    "read_more": "Read more",
+    "back": "Back to {{ title }}"
+  },
+  "templates": {
+    "404": {
+      "title": "404",
+      "text": "We could not find the page you were looking for. Please use the navigation or the button below to go back to our website."
+    },
+    "password": {
+      "title": "Opening soon",
+      "enter": "Enter using password",
+      "password": "Password",
+      "login": "Enter",
+      "store_owner_html": "Are you the store owner? <a href=\"/admin\">Log in here</a>"
+    }
+  },
+  "sections": {
+    "header": {
+      "cart": "Cart",
+      "menu": "Navigation menu",
+      "primary_navigation": "Primary navigation",
+      "secondary_navigation": "Secondary navigation",
+      "search": "Search"
+    },
+    "hero": {
+      "next_section": "Scroll to next section"
+    },
+    "featured_collection": {
+      "view_all": "View all"
+    }
+  },
+  "gift_cards": {
+    "title": "Here's your {{ value }} gift card for {{ shop }}!",
+    "code": "Gift card code",
+    "copy": "Copy code",
+    "copied": "Copied!",
+    "expires_on": "Expires on {{ expires_on }}",
+    "expired": "Expired",
+    "disabled": "Disabled",
+    "use_at_checkout": "Use this code at checkout to redeem your gift card",
+    "shop_link": "Start shopping"
+  }
+}

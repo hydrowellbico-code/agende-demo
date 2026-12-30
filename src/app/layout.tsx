@@ -4,8 +4,6 @@ import CartDrawer from "@/components/CartDrawer";
 import { CartProvider } from "@/components/CartProvider";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import VipTeaser from "@/components/VipTeaser";
-import PortfolioBanner from "@/components/PortfolioBanner";
 import "./globals.css";
 
 // Free stand-ins for the licensed "PP Monument Extended" and "Office Times Round".
@@ -35,12 +33,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" translate="no" suppressHydrationWarning className={`${heading.variable} ${text.variable}`}>
       <body className="scheme-bordeaux">
         <CartProvider>
-          <PortfolioBanner />
           <Header />
           <main>{children}</main>
           <Footer />
           <CartDrawer />
-          <VipTeaser />
         </CartProvider>
       </body>
     </html>
