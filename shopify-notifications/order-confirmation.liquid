@@ -1,0 +1,229 @@
+{%- assign brand = shop.name -%}
+{%- assign accent = '#410016' -%}
+{%- assign cream = '#f7f3ed' -%}
+{%- assign site_logo = 'AGENDES_creme.png' | file_url -%}
+{%- assign logo_url = shop.email_logo_url | default: site_logo -%}
+{%- assign hero_url = 'https://agende.co.in/cdn/shop/t/2/assets/hero.jpg?width=1200&height=760&crop=center' -%}
+{%- assign dispatch_date = created_at | date: '%s' | plus: 1382400 | date: '%-d %B %Y' -%}
+{%- capture t_preheader -%}Test message: Order confirmed {{ order_name }}.{%- endcapture -%}
+{%- capture t_eyebrow -%}Order confirmed{%- endcapture -%}
+{%- capture t_title -%}Thank you{% if customer.first_name %}, {{ customer.first_name }}{% endif %}.{%- endcapture -%}
+{%- capture t_intro -%}Your order is confirmed. We will write again the moment it is on its way.{%- endcapture -%}
+{%- capture t_button -%}View your order{%- endcapture -%}
+{%- capture t_items -%}Your order{%- endcapture -%}
+{%- capture t_qty -%}Qty{%- endcapture -%}
+{%- capture t_badge -%}Pre-order{%- endcapture -%}
+{%- capture t_subtotal -%}Subtotal{%- endcapture -%}
+{%- capture t_discount -%}Discount{%- endcapture -%}
+{%- capture t_shipping -%}Shipping{%- endcapture -%}
+{%- capture t_tax -%}Taxes{%- endcapture -%}
+{%- capture t_total -%}Total{%- endcapture -%}
+{%- capture t_ship_to -%}Delivery{%- endcapture -%}
+{%- capture t_dispatch -%}Expected dispatch{%- endcapture -%}
+{%- capture t_payment -%}Payment{%- endcapture -%}
+{%- capture t_quote -%}Thank you for your order.{%- endcapture -%}
+{%- capture t_help -%}Test message from a demonstration store. No item will be shipped.{%- endcapture -%}
+{%- capture t_shop -%}Shop{%- endcapture -%}
+{%- capture t_about -%}About{%- endcapture -%}
+{%- capture t_contact -%}Contact{%- endcapture -%}
+
+{%- assign serif = "Tinos, Georgia, 'Times New Roman', serif" -%}
+{%- assign sans = "'Helvetica Neue', Helvetica, Arial, sans-serif" -%}
+{%- assign label = "font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:10px; line-height:16px; letter-spacing:2.5px; text-transform:uppercase;" -%}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="x-apple-disable-message-reformatting">
+  <meta name="color-scheme" content="light">
+  <title>{{ t_eyebrow }} {{ order_name }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; padding:0; -webkit-text-size-adjust:100%; }
+    img { border:0; outline:none; text-decoration:none; }
+    a { text-decoration:none; }
+    @media (max-width: 620px) {
+      .container { width:100% !important; }
+      .px { padding-left:28px !important; padding-right:28px !important; }
+      .stack { display:block !important; width:100% !important; padding:0 0 28px 0 !important; }
+      .h1 { font-size:34px !important; line-height:40px !important; }
+      .hero { height:auto !important; }
+    }
+  </style>
+</head>
+<body style="margin:0; padding:0; background:{{ cream }};">
+  <div style="display:none; max-height:0; overflow:hidden; mso-hide:all;">{{ t_preheader }}&#8202;&zwnj;&nbsp;&#8202;&zwnj;&nbsp;&#8202;&zwnj;&nbsp;</div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{{ cream }};">
+    <tr>
+      <td align="center" style="padding:40px 12px 48px;">
+        <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px; max-width:600px; background:#ffffff;">
+
+          <!-- Header -->
+          <tr>
+            <td align="center" style="background:{{ accent }}; padding:34px 24px;">
+              <a href="{{ shop.url }}" style="color:{{ cream }};">
+                {%- if logo_url != blank -%}
+                  <img src="{{ logo_url }}" alt="{{ brand }}" width="148" style="display:block; width:auto; height:auto; max-width:148px; max-height:72px;">
+                {%- else -%}
+                  <span style="font-family:{{ sans }}; font-size:20px; letter-spacing:8px; text-transform:uppercase; color:#ffffff;">{{ brand }}</span>
+                {%- endif -%}
+              </a>
+            </td>
+          </tr>
+
+          <!-- Hero image -->
+          {%- if hero_url != blank -%}
+          <tr>
+            <td style="padding:0; line-height:0; font-size:0;">
+              <a href="{{ shop.url }}"><img class="hero" src="{{ hero_url }}" alt="" width="600" style="display:block; width:100%; max-width:600px; height:auto;"></a>
+            </td>
+          </tr>
+          {%- endif -%}
+
+          <!-- Message -->
+          <tr>
+            <td class="px" align="center" style="padding:52px 72px 48px;">
+              <p style="margin:0 0 20px; {{ label }} color:{{ accent }};">{{ t_eyebrow }} &nbsp;&middot;&nbsp; {{ order_name }}</p>
+              <h1 class="h1" style="margin:0 0 20px; font-family:{{ serif }}; font-weight:400; font-size:40px; line-height:46px; color:#1c1c1c;">{{ t_title }}</h1>
+              <p style="margin:0 0 34px; font-family:{{ serif }}; font-size:17px; line-height:28px; color:#5a5550;">{{ t_intro }}</p>
+              {%- if order_status_url -%}
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
+                <tr>
+                  <td align="center" bgcolor="{{ accent }}" style="background:{{ accent }};">
+                    <a href="{{ order_status_url }}" style="display:inline-block; padding:17px 44px; {{ label }} font-size:11px; color:#ffffff;">{{ t_button }}</a>
+                  </td>
+                </tr>
+              </table>
+              {%- endif -%}
+            </td>
+          </tr>
+
+          <!-- Items -->
+          <tr>
+            <td class="px" style="padding:0 56px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="padding:0 0 14px; border-bottom:1px solid #e8e1d7; {{ label }} color:#1c1c1c;">{{ t_items }}</td>
+                </tr>
+                {%- for line in line_items -%}
+                <tr>
+                  <td style="padding:22px 0; border-bottom:1px solid #f0ebe3;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td width="104" valign="middle" style="width:104px;">
+                          {%- if line.image -%}
+                            <img src="{{ line | img_url: '200x200', crop: 'center' }}" alt="{{ line.title | escape }}" width="84" height="84" style="display:block; width:84px; height:84px; background:{{ cream }};">
+                          {%- else -%}
+                            <div style="width:84px; height:84px; background:{{ cream }};"></div>
+                          {%- endif -%}
+                        </td>
+                        <td valign="middle" style="padding-right:12px;">
+                          <p style="margin:0 0 6px; font-family:{{ serif }}; font-size:17px; line-height:23px; color:#1c1c1c;">{{ line.product.title | default: line.title }}</p>
+                          {%- if line.variant.title != 'Default Title' and line.variant.title != blank -%}
+                            <p style="margin:0 0 4px; font-family:{{ serif }}; font-size:14px; color:#8a837b;">{{ line.variant.title }}</p>
+                          {%- endif -%}
+                          <p style="margin:0; {{ label }} color:#8a837b;">{{ t_qty }} {{ line.quantity }}{% if t_badge != blank %} &nbsp;&middot;&nbsp; <span style="color:{{ accent }};">{{ t_badge }}</span>{% endif %}</p>
+                        </td>
+                        <td valign="middle" align="right" style="font-family:{{ serif }}; font-size:17px; color:#1c1c1c; white-space:nowrap;">
+                          {%- if line.original_line_price > line.final_line_price -%}
+                            <span style="display:block; font-size:14px; color:#a8a199; text-decoration:line-through;">{{ line.original_line_price | money }}</span>
+                          {%- endif -%}
+                          {{ line.final_line_price | money }}
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                {%- endfor -%}
+              </table>
+            </td>
+          </tr>
+
+          <!-- Totals -->
+          <tr>
+            <td class="px" style="padding:24px 56px 52px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family:{{ serif }}; font-size:16px; line-height:26px; color:#5a5550;">
+                <tr><td style="padding:3px 0;">{{ t_subtotal }}</td><td align="right" style="padding:3px 0;">{{ subtotal_price | money }}</td></tr>
+                {%- if total_discounts > 0 -%}
+                <tr><td style="padding:3px 0;">{{ t_discount }}</td><td align="right" style="padding:3px 0;">&minus;{{ total_discounts | money }}</td></tr>
+                {%- endif -%}
+                {%- if requires_shipping -%}
+                <tr><td style="padding:3px 0;">{{ t_shipping }}</td><td align="right" style="padding:3px 0;">{{ shipping_price | money }}</td></tr>
+                {%- endif -%}
+                {%- if tax_price > 0 -%}
+                <tr><td style="padding:3px 0;">{{ t_tax }}</td><td align="right" style="padding:3px 0;">{{ tax_price | money }}</td></tr>
+                {%- endif -%}
+                <tr>
+                  <td style="padding:18px 0 0; border-top:1px solid #e8e1d7; {{ label }} font-size:11px; color:#1c1c1c;">{{ t_total }}</td>
+                  <td align="right" style="padding:18px 0 0; border-top:1px solid #e8e1d7; font-family:{{ serif }}; font-size:24px; color:{{ accent }};">{{ total_price | money_with_currency }}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Details -->
+          <tr>
+            <td class="px" style="background:{{ cream }}; padding:40px 56px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  {%- if shipping_address -%}
+                  <td class="stack" width="50%" valign="top" style="width:50%; padding-right:20px; font-family:{{ serif }}; font-size:15px; line-height:24px; color:#5a5550;">
+                    <p style="margin:0 0 10px; {{ label }} color:#1c1c1c;">{{ t_ship_to }}</p>
+                    {{ shipping_address.name }}<br>
+                    {{ shipping_address.address1 }}<br>
+                    {%- if shipping_address.address2 != blank -%}{{ shipping_address.address2 }}<br>{%- endif -%}
+                    {{ shipping_address.city }} {{ shipping_address.zip }}<br>
+                    {{ shipping_address.country }}
+                    {%- if shipping_method -%}<br><span style="color:#8a837b;">{{ shipping_method.title }}</span>{%- endif -%}
+                  </td>
+                  {%- endif -%}
+                  <td class="stack" width="50%" valign="top" style="width:50%; font-family:{{ serif }}; font-size:15px; line-height:24px; color:#5a5550;">
+                    {%- if t_dispatch != blank -%}
+                      <p style="margin:0 0 10px; {{ label }} color:#1c1c1c;">{{ t_dispatch }}</p>
+                      <p style="margin:0 0 24px;">By {{ dispatch_date }}</p>
+                    {%- endif -%}
+                    {%- if gateway != blank -%}
+                      <p style="margin:0 0 10px; {{ label }} color:#1c1c1c;">{{ t_payment }}</p>
+                      <p style="margin:0;">{{ gateway }}</p>
+                    {%- endif -%}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Quote -->
+          {%- if t_quote != blank -%}
+          <tr>
+            <td class="px" align="center" style="background:{{ accent }}; padding:46px 72px;">
+              <p style="margin:0; font-family:{{ serif }}; font-style:italic; font-size:20px; line-height:30px; color:{{ cream }};">{{ t_quote }}</p>
+            </td>
+          </tr>
+          {%- endif -%}
+
+          <!-- Footer -->
+          <tr>
+            <td class="px" align="center" style="padding:40px 56px 44px;">
+              <p style="margin:0 0 22px; {{ label }}">
+                <a href="{{ shop.url }}/collections/agendes-shop-all" style="color:#1c1c1c;">{{ t_shop }}</a>
+                <span style="color:#c9c1b6;">&nbsp;&nbsp;/&nbsp;&nbsp;</span>
+                <a href="{{ shop.url }}/pages/about" style="color:#1c1c1c;">{{ t_about }}</a>
+                <span style="color:#c9c1b6;">&nbsp;&nbsp;/&nbsp;&nbsp;</span>
+                <a href="{{ shop.url }}/pages/contact" style="color:#1c1c1c;">{{ t_contact }}</a>
+              </p>
+              <p style="margin:0; font-family:{{ serif }}; font-size:14px; line-height:22px; color:#8a837b;">
+                {{ t_help }}
+              </p>
+            </td>
+          </tr>
+
+        </table>
+        <p style="margin:24px 0 0; {{ label }} font-size:9px; color:#a8a199;">&copy; {{ 'now' | date: '%Y' }}</p>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
