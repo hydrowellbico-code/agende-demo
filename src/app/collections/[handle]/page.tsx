@@ -45,6 +45,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
         </nav>
         <div className="container container--xs">
           <h1 className="h1">{collection.title}</h1>
+          <p className={styles.description}>{collection.description}</p>
         </div>
       </section>
       <CollectionView products={getCollectionProducts(collection)} />

@@ -5,14 +5,14 @@
   --bordeaux: 65 0 22;
   --cream: 247 243 237;
 
-  --heading-font: var(--font-heading), "Arial Black", sans-serif;
-  --text-font: var(--font-text), "Times New Roman", serif;
+  --heading-font: var(--font-heading), sans-serif;
+  --text-font: var(--font-text), serif;
 
   --container-gutter: 1.25rem;
   --section-spacing: 2.5rem;
   --section-stack-gap: 2.25rem;
   --header-padding-block: 1rem;
-  --header-logo-width: 130px;
+  --header-logo-width: 170px;
   --header-height: 66px;
 
   --text-h2: calc(clamp(1.25rem, 1.0671rem + 0.7805vw, 1.75rem) * 1.2);
@@ -148,7 +148,7 @@ ol {
 .h5,
 .h6 {
   font-family: var(--heading-font);
-  font-weight: 400;
+  font-weight: 700;
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
@@ -304,7 +304,7 @@ ol {
 .h3,
 .h4 {
   font-family: var(--heading-font);
-  font-weight: 400;
+  font-weight: 700;
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
@@ -336,6 +336,7 @@ ol {
 
 .smallcaps {
   font-family: var(--heading-font);
+  font-weight: 700;
   text-transform: uppercase;
   font-size: 0.625rem;
 }

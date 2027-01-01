@@ -4,6 +4,17 @@
   text-align: center;
 }
 
+/* The space stays when the collection has no description, as on the original */
+.description {
+  margin-top: 1rem;
+}
+
+@media (min-width: 700px) {
+  .description {
+    margin-top: 1.25rem;
+  }
+}
+
 .breadcrumb {
   display: none;
   position: absolute;

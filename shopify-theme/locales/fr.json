@@ -23,6 +23,7 @@
       "add_to_cart": "Add to cart",
       "pre_order": "Pre-order",
       "colour": "Colour",
+      "design": "Design",
       "preorder_ships_by": "Pre-order · Ships by",
       "choose_options": "Choose options",
       "go_to_item": "Go to item {{ index }}",
@@ -113,6 +114,7 @@
   },
   "sections": {
     "header": {
+      "account": "Login",
       "cart": "Cart",
       "menu": "Navigation menu",
       "primary_navigation": "Primary navigation",

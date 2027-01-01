@@ -73,6 +73,12 @@
           {% render 'icon', icon: 'search', class: 'header__icon header__icon--search' %}
         </a>
       {%- endif -%}
+      {%- if section.settings.show_account and shop.customer_accounts_enabled -%}
+        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="header__account">
+          <span class="sr-only">{{ 'sections.header.account' | t }}</span>
+          {% render 'icon', icon: 'account', class: 'header__icon' %}
+        </a>
+      {%- endif -%}
       <a href="{{ routes.cart_url }}" class="header__cart" data-cart-toggle>
         <span class="sr-only">{{ 'sections.header.cart' | t }}</span>
         {% render 'icon', icon: 'cart', class: 'header__icon' %}
@@ -156,6 +162,8 @@
 
   .header__logo img {
     width: var(--header-logo-width);
+    aspect-ratio: 1118 / 223;
+    object-fit: contain;
   }
 
   .header__primary-nav {
@@ -318,6 +326,16 @@
     width: 0.5rem;
   }
 
+  .header__account {
+    display: none;
+  }
+
+  @media (min-width: 700px) {
+    .header__account {
+      display: block;
+    }
+  }
+
   .header__cart {
     position: relative;
   }
@@ -460,6 +478,13 @@
       "id": "show_search",
       "label": "Show search icon",
       "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show account icon",
+      "default": true,
+      "info": "Hidden on mobile. Needs customer accounts to be enabled."
     }
   ],
   "enabled_on": {

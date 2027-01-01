@@ -14,3 +14,13 @@
     margin-top: 1.25rem;
   }
 }
+
+.waitlist {
+  margin-top: 1rem;
+}
+
+@media (min-width: 1000px) {
+  .waitlist {
+    margin-top: 1.25rem;
+  }
+}

@@ -6,7 +6,7 @@
         "color_scheme": "cream",
         "products_per_page": 24,
         "show_breadcrumb": true,
-        "show_description": false,
+        "show_description": true,
         "enable_sorting": true
       }
     }

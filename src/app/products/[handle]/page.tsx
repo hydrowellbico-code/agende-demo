@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import PairItWith from "@/components/PairItWith";
 import ProductGallery from "@/components/ProductGallery";
 import ProductInfo from "@/components/ProductInfo";
-import { collectionUrl, getCollection, getCollectionProducts, getProduct, pairingCollections, products } from "@/lib/products";
+import { collectionUrl, getCollection, getCollectionProducts, getPairingCollections, getProduct, products } from "@/lib/products";
+import { getSwatches } from "@/lib/swatches";
 import styles from "./page.module.css";
 
 export const dynamicParams = false;
@@ -22,7 +23,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
   const product = getProduct(handle);
   if (!product) notFound();
 
-  const tabs = pairingCollections.map((tab) => ({
+  const tabs = getPairingCollections(product).map((tab) => ({
     title: tab.title,
     href: collectionUrl(tab.handle),
     products: getCollectionProducts(getCollection(tab.handle)!),
@@ -34,7 +35,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
         <div className={`container ${styles.container}`}>
           <div className={styles.product}>
             <ProductGallery images={product.images} title={product.title} />
-            <ProductInfo product={product} />
+            <ProductInfo product={product} swatches={getSwatches(product)} />
           </div>
         </div>
       </section>

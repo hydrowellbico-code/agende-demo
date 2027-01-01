@@ -14,7 +14,7 @@
     {%- endif -%}
     <div class="container container--xs">
       <h1 class="h1">{{ collection.title | escape }}</h1>
-      {%- if section.settings.show_description and collection.description != blank -%}
+      {%- if section.settings.show_description -%}
         <div class="prose collection-banner__description">{{ collection.description }}</div>
       {%- endif -%}
     </div>
@@ -135,8 +135,15 @@
     text-align: center;
   }
 
+  /* The space stays when the collection has no description, as on the original */
   .collection-banner__description {
     margin-top: 1rem;
+  }
+
+  @media (min-width: 700px) {
+    .collection-banner__description {
+      margin-top: 1.25rem;
+    }
   }
 
   .collection-banner__breadcrumb {

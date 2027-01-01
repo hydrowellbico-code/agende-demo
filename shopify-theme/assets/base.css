@@ -2,8 +2,8 @@
    Design tokens (colours come from theme settings, see snippets/theme-styles)
    ========================================================================== */
 :root {
-  --heading-font: "Krona One", "Arial Black", sans-serif;
-  --text-font: "Tinos", "Times New Roman", serif;
+  --heading-font: "Montserrat", sans-serif;
+  --text-font: "IBM Plex Serif", serif;
 
   --container-gutter: 1.25rem;
   --section-spacing: 2.5rem;
@@ -188,7 +188,7 @@ ol {
 .h5,
 .h6 {
   font-family: var(--heading-font);
-  font-weight: 400;
+  font-weight: 700;
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
@@ -450,7 +450,7 @@ ol {
 .prose h5,
 .prose h6 {
   font-family: var(--heading-font);
-  font-weight: 400;
+  font-weight: 700;
   text-transform: uppercase;
   line-height: 1.6;
 }

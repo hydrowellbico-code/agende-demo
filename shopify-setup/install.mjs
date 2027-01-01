@@ -1,4 +1,4 @@
-// Installs AGENDES on a Shopify store: logo, 34 products, 5 collections, 5 pages, 2 menus, theme (never published).
+// Installs AGENDES on a Shopify store: logo, 44 products, 6 collections, 6 pages, 2 menus, theme (never published).
 //   node shopify-setup/install.mjs --store my-store.myshopify.com
 // Uses the Shopify CLI (approve in the browser). Can be run again: what already exists is left as it is.
 import fs from "node:fs"; import os from "node:os"; import path from "node:path";
@@ -18,6 +18,7 @@ const sets = new Set(catalog.collections.find((c) => c.handle === "bundles").pro
 const pages = [
   { handle: "about", title: "About", templateSuffix: "about" },
   { handle: "a-page-of-her-own", title: "A Page Of Her Own", templateSuffix: "promise" },
+  { handle: "pre-order-information", title: "Pre-order Information", templateSuffix: "pre-order-information" },
   { handle: "build-your-agenda", title: "Build Your Agenda", templateSuffix: "build-your-agenda" },
   ...Object.entries(content).map(([handle, p]) => ({ handle, title: p.title, body: local(p.html) })),
 ];
@@ -71,7 +72,7 @@ try {
   const created = [];
   for (const c of collections.filter((c) => !colls[c.handle])) {
     const ids = c.products.map((h) => products[h]).filter(Boolean);
-    const d = await run(`Collection ${c.title}`, `mutation($input:CollectionInput!){collectionCreate(input:$input){collection{id} userErrors{message}}}`, { input: { title: c.title, handle: c.handle, sortOrder: "MANUAL", products: ids } });
+    const d = await run(`Collection ${c.title}`, `mutation($input:CollectionInput!){collectionCreate(input:$input){collection{id} userErrors{message}}}`, { input: { title: c.title, handle: c.handle, descriptionHtml: c.description ?? "", sortOrder: "MANUAL", products: ids } });
     const id = d.collectionCreate.collection?.id; if (!id) continue; colls[c.handle] = id; created.push(id);
     await run(`Ordre ${c.title}`, `mutation($id:ID!,$moves:[MoveInput!]!){collectionReorderProducts(id:$id,moves:$moves){userErrors{message}}}`, { id, moves: ids.map((x, i) => ({ id: x, newPosition: String(i) })) });
   }
@@ -90,9 +91,9 @@ try {
   const col = (title, h) => ({ title, type: "COLLECTION", resourceId: colls[h] }), page = (title, h) => ({ title, type: "PAGE", resourceId: pageIds[h] });
   const wanted = {
     "agende-main-menu": ["AGENDES main menu", [{ title: "Home", type: "FRONTPAGE", url: "/" },
-      { ...col("Shop", "agendes-shop-all"), items: [col("The Full Sets", "bundles"), col("Agendas", "agendas"), col("Leather Inserts", "leather-inserts"), col("Paper Refills", "paper-inserts"), col("Shop All", "agendes-shop-all")] },
+      { ...col("Shop", "agendes-shop-all"), items: [col("The Full Sets", "bundles"), col("Agendas", "agendas"), col("Leather Inserts", "leather-inserts"), col("Paper Refills", "paper-inserts"), col("Charms", "charms"), col("Shop All", "agendes-shop-all")] },
       page("About", "about"), page("Build", "build-your-agenda")]],
-    "agende-footer": ["AGENDES footer", [page("Get In Touch", "contact"), page("Privacy Policy", "privacy-policy"), page("Shipping & Returns", "shipping-and-returns"), page("Our Promise", "a-page-of-her-own"), page("Returns Portal", "shipping-and-returns")]],
+    "agende-footer": ["AGENDES footer", [page("Our Promise", "a-page-of-her-own"), page("Get In Touch", "contact"), page("Pre-order Information", "pre-order-information"), page("Shipping & Returns", "shipping-and-returns"), page("Returns Portal", "shipping-and-returns"), page("Privacy Policy", "privacy-policy")]],
   };
   for (const [handle, [title, items]] of Object.entries(wanted)) if (!menus[handle]) await run(`Menu ${handle}`, `mutation($title:String!,$handle:String!,$items:[MenuItemCreateInput!]!){menuCreate(title:$title,handle:$handle,items:$items){menu{id} userErrors{message}}}`, { title, handle, items });
   console.log("Menus : ok");

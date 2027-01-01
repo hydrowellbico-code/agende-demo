@@ -1,0 +1,101 @@
+<div class="announcement-banner scheme-{{ section.settings.color_scheme }}">
+  <div class="container">
+    <div class="announcement-banner__banner">
+      {%- if section.settings.show_icon -%}
+        {% render 'icon', icon: 'gift', class: 'announcement-banner__icon' %}
+      {%- endif -%}
+      <div class="announcement-banner__content">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="announcement-banner__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <p class="announcement-banner__message">{{ section.settings.text }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .announcement-banner {
+    padding-block-start: var(--section-spacing);
+  }
+
+  .announcement-banner__banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 24px;
+    background: rgb(var(--bordeaux));
+    color: rgb(var(--cream));
+    border: 1px solid rgb(var(--cream));
+  }
+
+  .announcement-banner__icon {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+  }
+
+  .announcement-banner__content {
+    min-width: 0;
+  }
+
+  .announcement-banner__heading {
+    font-family: var(--heading-font);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.2;
+  }
+
+  .announcement-banner__message {
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 749px) {
+    .announcement-banner__banner {
+      gap: 10px;
+      padding: 16px;
+    }
+
+    .announcement-banner__icon {
+      width: 32px;
+      height: 32px;
+    }
+
+    .announcement-banner__heading {
+      font-size: 18.7px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Gift banner",
+  "settings": [
+    { "type": "checkbox", "id": "show_icon", "label": "Show gift icon", "default": true },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Order in time for Christmas" },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "For items in stock, order by Wednesday 16th December for delivery in time for Christmas"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Colour scheme around the banner",
+      "options": [
+        { "value": "bordeaux", "label": "Bordeaux" },
+        { "value": "cream", "label": "Cream" },
+        { "value": "grey", "label": "Grey" }
+      ],
+      "default": "cream"
+    }
+  ],
+  "presets": [{ "name": "Gift banner" }]
+}
+{% endschema %}

@@ -1,44 +1,69 @@
 {%- comment -%}
-  Colour swatches linking products of the same family (same product type),
-  e.g. The Navy Agenda / The Tan Agenda. Colour is read from the product title.
+  Swatches linking products of the same family (same product type): the colours of an agenda, insert or set
+  (colour read from the product title), or the designs of the paper refills (fixed list of handles).
 {%- endcomment -%}
-{%- assign colours = 'Bordeaux,Navy,Noir,Chocolate Suede,Tan' | split: ',' -%}
+{%- liquid
+  assign family = collections['agendes-shop-all'].products | where: 'type', product.type
+  assign by_handle = false
+  assign swatch_label = 'products.product.colour' | t
+  assign keys = 'Bordeaux,Chocolate Suede,Navy,Noir,Tan' | split: ','
+  if product.type == 'Leather Agenda'
+    assign keys = 'Bordeaux,Navy,Noir,Chocolate Suede,Tan' | split: ','
+  elsif product.type == 'Paper Inserts'
+    assign by_handle = true
+    assign swatch_label = 'products.product.design' | t
+    assign keys = 'daily-manifesting-affirmations-a5-insert,lined-pages-a5-agenda-insert,plain-pages,saving-the-pennies-isobel-s-method-a5-money-planner-pack,the-daily-planner-a5-day-to-a-page-insert,the-to-do-list-a5-agenda-insert,the-weekly-planner-a5-week-to-view-insert,the-year-planner-a5-insert,the-manifesting-pack-a5-goal-setting-insert-pack' | split: ','
+  endif
 
-{%- assign current_colour = '' -%}
-{%- for colour in colours -%}
-  {%- if product.title contains colour -%}{%- assign current_colour = colour -%}{%- break -%}{%- endif -%}
-{%- endfor -%}
+  assign current_name = ''
+  for key in keys
+    if by_handle and product.handle == key
+      assign current_name = product.title
+    elsif by_handle == false and product.title contains key
+      assign current_name = key
+      break
+    endif
+  endfor
+-%}
 
-{%- if current_colour != blank -%}
-  {%- assign family = collections['agendes-shop-all'].products | where: 'type', product.type -%}
-  {%- if family.size > 1 -%}
-    <div class="colour-swatches">
-      <p class="colour-swatches__label">
-        <span class="colour-swatches__label-name">{{ 'products.product.colour' | t }}</span><span>{{ current_colour }}</span>
-      </p>
-      <div class="colour-swatches__list" role="list">
-        {%- for colour in colours -%}
-          {%- for sibling in family -%}
-            {%- if sibling.title contains colour -%}
-              {%- assign is_current = false -%}
-              {%- if sibling.id == product.id -%}{%- assign is_current = true -%}{%- endif -%}
-              <a
-                href="{{ sibling.url }}"
-                class="colour-swatches__item{% if is_current %} is-active{% endif %}{% unless sibling.available %} is-unavailable{% endunless %}"
-                role="listitem"
-                title="{{ colour }}"
-                aria-label="{{ 'products.product.colour' | t }}: {{ colour }}"
-                {% if is_current %}aria-current="page"{% endif %}
-              >
-                {%- if sibling.featured_media -%}
-                  {{ sibling.featured_media | image_url: width: 160, height: 160, crop: 'center' | image_tag: alt: colour, loading: 'lazy', width: 60, height: 60 }}
-                {%- endif -%}
-              </a>
-              {%- break -%}
+{%- if current_name != blank and family.size > 1 -%}
+  <div class="colour-swatches">
+    <p class="colour-swatches__label">
+      <span class="colour-swatches__label-name">{{ swatch_label }}</span><span>{{ current_name }}</span>
+    </p>
+    <div class="colour-swatches__list" role="list">
+      {%- for key in keys -%}
+        {%- for sibling in family -%}
+          {%- liquid
+            assign name = ''
+            if by_handle and sibling.handle == key
+              assign name = sibling.title
+            elsif by_handle == false and sibling.title contains key
+              assign name = key
+            endif
+            if name == blank
+              continue
+            endif
+            assign is_current = false
+            if sibling.id == product.id
+              assign is_current = true
+            endif
+          -%}
+          <a
+            href="{{ sibling.url }}"
+            class="colour-swatches__item{% if is_current %} is-active{% endif %}{% unless sibling.available %} is-unavailable{% endunless %}"
+            role="listitem"
+            title="{{ name | escape }}"
+            aria-label="{{ swatch_label }}: {{ name | escape }}"
+            {% if is_current %}aria-current="page"{% endif %}
+          >
+            {%- if sibling.featured_media -%}
+              {{ sibling.featured_media | image_url: width: 160, height: 160, crop: 'top' | image_tag: alt: name, loading: 'lazy', width: 60, height: 60 }}
             {%- endif -%}
-          {%- endfor -%}
+          </a>
+          {%- break -%}
         {%- endfor -%}
-      </div>
+      {%- endfor -%}
     </div>
-  {%- endif -%}
+  </div>
 {%- endif -%}

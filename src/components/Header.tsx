@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { collectionUrl, shopMenu } from "@/lib/products";
 import { useCart } from "./CartProvider";
-import { CartIcon, ChevronDown, CloseIcon, MenuIcon } from "./Icons";
+import { AccountIcon, CartIcon, ChevronDown, CloseIcon, MenuIcon } from "./Icons";
 import styles from "./Header.module.css";
 
 export default function Header() {
@@ -99,9 +99,13 @@ export default function Header() {
 
         <nav className={styles.secondaryNav} aria-label="Secondary navigation">
           <button type="button" className={`${styles.localization} heading`}>
-            <img src="https://cdn.shopify.com/static/images/flags/gb.svg" alt="" width={20} height={15} />
+            <img src="/agende-demo/img/flag-gb.svg" alt="" width={20} height={15} />
             <span>GBP £</span>
             <ChevronDown className={styles.chevron} />
+          </button>
+          <button type="button" className={styles.accountButton}>
+            <span className="sr-only">Login</span>
+            <AccountIcon className={styles.navIcon} />
           </button>
           <button type="button" className={styles.cartButton} onClick={open}>
             <span className="sr-only">Cart</span>

@@ -1,0 +1,53 @@
+.section {
+  padding-block-start: var(--section-spacing);
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  background: rgb(var(--bordeaux));
+  color: rgb(var(--cream));
+  border: 1px solid rgb(var(--cream));
+}
+
+.icon {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+}
+
+.content {
+  min-width: 0;
+}
+
+.heading {
+  font-family: var(--heading-font);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.message {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media (max-width: 749px) {
+  .banner {
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .heading {
+    font-size: 18.7px;
+  }
+}

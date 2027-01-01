@@ -26,6 +26,8 @@
 
 .logo img {
   width: var(--header-logo-width);
+  aspect-ratio: 1118 / 223;
+  object-fit: contain;
 }
 
 .primaryNav {
@@ -195,6 +197,16 @@
 
 .chevron {
   width: 0.5rem;
+}
+
+.accountButton {
+  display: none;
+}
+
+@media (min-width: 700px) {
+  .accountButton {
+    display: block;
+  }
 }
 
 .cartButton {

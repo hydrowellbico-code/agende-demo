@@ -34,7 +34,7 @@
         "max": 200,
         "step": 5,
         "unit": "px",
-        "default": 130
+        "default": 170
       },
       {
         "type": "image_picker",
@@ -138,6 +138,16 @@
         "step": 1,
         "unit": "d",
         "default": 16
+      },
+      {
+        "type": "range",
+        "id": "preorder_offset_days_charms",
+        "label": "Days until dispatch (charms)",
+        "min": 1,
+        "max": 60,
+        "step": 1,
+        "unit": "d",
+        "default": 11
       }
     ]
   }

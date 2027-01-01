@@ -30,7 +30,7 @@ export default function CartPage() {
             </tr>
           </thead>
           <tbody>
-            {lines.map(({ key, product, quantity, components }) => (
+            {lines.map(({ key, product, quantity, components, plan }) => (
               <tr key={key}>
                 <td>
                   <div className={styles.product}>
@@ -40,6 +40,7 @@ export default function CartPage() {
                         {product.title}
                       </Link>
                       <p className="text-subdued">{formatPrice(product.price)}</p>
+                      {plan && <p className="text-subdued">{plan}</p>}
                       {components && (
                         <ul className={styles.components}>
                           {components.map((item) => (

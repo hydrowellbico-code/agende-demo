@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
-import { Krona_One, Tinos } from "next/font/google";
+import { IBM_Plex_Serif, Montserrat } from "next/font/google";
 import CartDrawer from "@/components/CartDrawer";
 import { CartProvider } from "@/components/CartProvider";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import "./globals.css";
 
-// Free stand-ins for the licensed "PP Monument Extended" and "Office Times Round".
-const heading = Krona_One({
+// Same families as the live store since its January 2027 refresh.
+const heading = Montserrat({
   variable: "--font-heading",
-  weight: "400",
+  weight: "700",
   subsets: ["latin"],
 });
 
-const text = Tinos({
+const text = IBM_Plex_Serif({
   variable: "--font-text",
   weight: ["400", "700"],
+  style: ["normal", "italic"],
   subsets: ["latin"],
 });
 

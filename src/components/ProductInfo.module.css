@@ -1,16 +1,6 @@
-/* Each block gets margin above and below, like the theme's block rhythm (adjacent margins add up) */
-.info {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-}
-
+/* Each block gets margin above and below, like the theme's block rhythm (adjacent margins collapse) */
 .info > * {
   margin-block: 1rem;
-}
-
-.info > :first-child {
-  margin-top: 0;
 }
 
 @media (min-width: 1000px) {
@@ -26,6 +16,10 @@
   margin-block: 0.5rem;
 }
 
+.info > :first-child {
+  margin-top: 0;
+}
+
 .info > .separator,
 .info > .description {
   margin-block: 1.5rem;
@@ -35,16 +29,28 @@
   margin-block: 2rem 0;
 }
 
+/* Shop Pay's own line: always a sans-serif, whatever the theme's text font */
 .paymentTerms {
-  font-size: var(--text-sm);
-  color: rgb(var(--text-color) / 0.65);
+  min-height: 1.625rem;
+  font: 400 0.875rem / 1.5 system-ui, sans-serif;
 }
 
-.shop {
-  font-family: var(--heading-font);
-  font-size: 0.85em;
-  letter-spacing: -0.02em;
-  text-transform: lowercase;
+.shopLogo,
+.question {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.shopLogo {
+  color: #5433eb;
+}
+
+.question {
+  padding: 2px;
+}
+
+.shopGroup {
+  white-space: nowrap;
 }
 
 .separator {
@@ -128,11 +134,107 @@
   transition-delay: 0.1s;
 }
 
+/* Colour / design thumbnails */
+.swatches p {
+  margin-bottom: 0.3125rem;
+  font-size: 0.875rem;
+  line-height: 1.1875rem;
+}
+
+.swatchList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.swatch {
+  padding: 2px;
+  border: 2px solid #d6d6d6;
+}
+
+.swatch:hover,
+.swatch[aria-current] {
+  border-color: #4f5354;
+}
+
+.swatch img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* One-time purchase or subscription (paper refills) */
+.plans {
+  border: 1px solid rgb(var(--text-color));
+}
+
+.planGroup {
+  padding: 1.125rem;
+}
+
+.planGroup + .planGroup {
+  border-top: 1px solid rgb(var(--text-color));
+}
+
+.planGroup p {
+  margin-bottom: 0.75rem;
+}
+
+.plan {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 1.125rem;
+  cursor: pointer;
+}
+
+.subscriptionPlan {
+  padding-inline-start: 0.6875rem;
+}
+
+.subscriptionPlan + .subscriptionPlan {
+  margin-top: 0.375rem;
+}
+
+.plan input {
+  appearance: none;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(var(--text-color));
+  cursor: pointer;
+}
+
+.plan input:checked {
+  border: 2px solid rgb(var(--background));
+  background: rgb(var(--text-color));
+}
+
+.plan input:focus-visible {
+  outline: 2px solid rgb(var(--text-color));
+  outline-offset: 3px;
+}
+
+.planPrice {
+  margin-inline-start: auto;
+  font-weight: 500;
+}
+
+.planNote {
+  margin-top: 0.5rem;
+}
+
+.recurringTerms {
+  font-size: 0.75rem;
+}
+
 /* Quantity selector */
 .quantity {
   --h: 2.4rem;
-  align-self: flex-start;
-  display: inline-grid;
+  width: max-content;
+  display: grid;
   grid-template-columns: var(--h) auto var(--h);
   grid-auto-rows: var(--h);
   align-items: center;
@@ -198,19 +300,33 @@
 .shopPay {
   min-height: calc(1lh + 1.3rem + 2px);
   border-radius: 4px;
-  background: #5a31f4;
+  background: #5433eb;
   color: #fff;
   font: 500 1rem / 1.65 system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   transition: background 0.2s;
+}
+
+.shopPay svg {
+  width: 51px;
+  height: 21px;
 }
 
 .shopPay:hover {
   background: #390ced;
 }
 
-.shopPay .shop {
-  font-weight: 700;
-  font-size: 1.1em;
+.pay {
+  margin-inline-start: -3px;
+  padding-inline: 5px;
+  border-radius: 4px;
+  background: #fff;
+  color: #5433eb;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 }
 
 .morePayment {
@@ -221,6 +337,7 @@
 
 /* Sticky add-to-cart bar: floating button on mobile, full-width bar under the header from 700px */
 .stickyBar {
+  background: transparent;
   position: fixed;
   z-index: 3;
   left: 0;
@@ -255,7 +372,6 @@
     gap: 1.5rem;
     padding: 1.125rem var(--container-gutter);
     background: rgb(var(--background));
-    border-bottom: 1px solid rgb(var(--border-color));
   }
 
   .stickyInfo {

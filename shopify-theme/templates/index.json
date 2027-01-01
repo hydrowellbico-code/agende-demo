@@ -16,8 +16,15 @@
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "SOLD OUT - PRE-ORDER NOW over 100,000+ wait list",
+            "heading": "AGENDAS SOLD OUT - PRE-ORDER NOW",
             "size": "h5"
+          }
+        },
+        "waitlist": {
+          "type": "heading",
+          "settings": {
+            "heading": "over 100,000+ waitlist",
+            "size": "h6"
           }
         },
         "button": {
@@ -31,6 +38,7 @@
       },
       "block_order": [
         "heading",
+        "waitlist",
         "button"
       ],
       "settings": {
@@ -39,6 +47,15 @@
         "bordered": false,
         "padding_top": 64,
         "padding_bottom": 64
+      }
+    },
+    "gift_banner": {
+      "type": "announcement-banner",
+      "settings": {
+        "show_icon": true,
+        "heading": "Order in time for Christmas",
+        "text": "For items in stock, order by Wednesday 16th December for delivery in time for Christmas",
+        "color_scheme": "cream"
       }
     },
     "featured_collection": {
@@ -56,6 +73,7 @@
   "order": [
     "hero",
     "rich_text",
+    "gift_banner",
     "featured_collection"
   ]
 }

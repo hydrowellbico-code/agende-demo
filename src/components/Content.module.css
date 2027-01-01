@@ -104,7 +104,7 @@
 .pageBody h2,
 .pageBody h3 {
   font-family: var(--heading-font);
-  font-weight: 400;
+  font-weight: 700;
   text-transform: uppercase;
   line-height: 1.6;
 }

@@ -2,6 +2,16 @@
   assign product_form_id = 'ProductForm-' | append: section.id
   assign current_variant = product.selected_or_first_available_variant
   assign media_count = product.media.size
+  assign is_preorder = false
+  if product.vendor == 'AGENDES' or product.vendor == 'Agende'
+    assign is_preorder = true
+    if product.type == 'Charm'
+      assign is_preorder = false
+      if product.title contains 'PRE-ORDER'
+        assign is_preorder = true
+      endif
+    endif
+  endif
 -%}
 <section
   class="main-product scheme-{{ section.settings.color_scheme }}"
@@ -140,8 +150,20 @@
             {%- when 'description' -%}
               {%- if product.description != blank -%}
                 <div class="prose product-info__description" {{ block.shopify_attributes }}>
-                  {%- if product.description contains '5th October' -%}
-                    {%- assign offset_seconds = settings.preorder_offset_days | default: 16 | times: 86400 -%}
+                  {%- liquid
+                    assign ship_literal = ''
+                    assign ship_offset = settings.preorder_offset_days | default: 16
+                    if product.description contains '17TH JANUARY'
+                      assign ship_literal = '17TH JANUARY'
+                    elsif product.description contains '12TH JANUARY'
+                      assign ship_literal = '12TH JANUARY'
+                      assign ship_offset = settings.preorder_offset_days_charms | default: 11
+                    elsif product.description contains '5th October'
+                      assign ship_literal = '5th October'
+                    endif
+                  -%}
+                  {%- if ship_literal != blank -%}
+                    {%- assign offset_seconds = ship_offset | times: 86400 -%}
                     {%- assign ship_ts = 'now' | date: '%s' | plus: offset_seconds -%}
                     {%- assign ship_day = ship_ts | date: '%-d' | plus: 0 -%}
                     {%- assign ship_mod = ship_day | modulo: 10 -%}
@@ -150,8 +172,8 @@
                     {%- elsif ship_mod == 2 -%}{%- assign ship_suffix = 'nd' -%}
                     {%- elsif ship_mod == 3 -%}{%- assign ship_suffix = 'rd' -%}
                     {%- else -%}{%- assign ship_suffix = 'th' -%}{%- endif -%}
-                    {%- capture ship_label -%}<span data-preorder-ordinal data-offset-days="{{ settings.preorder_offset_days | default: 16 }}">{{ ship_day }}{{ ship_suffix }} {{ ship_ts | date: '%B' }}</span>{%- endcapture -%}
-                    {{ product.description | replace: '5th October', ship_label }}
+                    {%- capture ship_label -%}<span{% if ship_literal != '5th October' %} style="text-transform: uppercase"{% endif %} data-preorder-ordinal data-offset-days="{{ ship_offset }}">{{ ship_day }}{{ ship_suffix }} {{ ship_ts | date: '%B' }}</span>{%- endcapture -%}
+                    {{ product.description | replace: ship_literal, ship_label }}
                   {%- else -%}
                     {{ product.description }}
                   {%- endif -%}
@@ -168,6 +190,18 @@
 
             {%- when 'metafield_tabs' -%}
               {%- for tab in product.metafields.custom.accordions.value -%}
+                {%- liquid
+                  assign tab_key = tab.title | downcase
+                  assign tab_is_preorder = false
+                  if tab_key contains 'pre-order'
+                    assign tab_is_preorder = true
+                  endif
+                  if block.settings.tabs_shown == 'preorder' and tab_is_preorder == false
+                    continue
+                  elsif block.settings.tabs_shown == 'details' and tab_is_preorder
+                    continue
+                  endif
+                -%}
                 {%- if tab.title != blank and tab.html != blank -%}
                   <details class="product-accordion" {{ block.shopify_attributes }}>
                     <summary class="product-accordion__toggle h6">
@@ -255,7 +289,7 @@
                     {% unless current_variant.available %}disabled{% endunless %}
                   >
                     {%- if current_variant.available -%}
-                      {%- if product.vendor == 'AGENDES' or product.vendor == 'Agende' -%}{{ 'products.product.pre_order' | t }}{%- else -%}{{ 'products.product.add_to_cart' | t }}{%- endif -%}
+                      {%- if is_preorder -%}{{ 'products.product.pre_order' | t }}{%- else -%}{{ 'products.product.add_to_cart' | t }}{%- endif -%}
                     {%- else -%}
                       {{ 'products.product.sold_out' | t }}
                     {%- endif -%}
@@ -272,7 +306,7 @@
   </div>
 
   {%- if section.settings.show_sticky_bar -%}
-    <div class="product-sticky-bar scheme-{{ section.settings.color_scheme }}" aria-hidden="true" data-sticky-bar>
+    <div class="product-sticky-bar scheme-bordeaux" aria-hidden="true" data-sticky-bar>
       <div class="product-sticky-bar__info">
         {%- if product.featured_media -%}
           {{ product.featured_media.preview_image | image_url: width: 120 | image_tag: alt: '', loading: 'lazy' }}
@@ -291,7 +325,7 @@
         {% unless current_variant.available %}disabled{% endunless %}
       >
         {%- if current_variant.available -%}
-          {%- if product.vendor == 'AGENDES' or product.vendor == 'Agende' -%}{{ 'products.product.pre_order' | t }}{%- else -%}{{ 'products.product.add_to_cart' | t }}{%- endif -%}
+          {%- if is_preorder -%}{{ 'products.product.pre_order' | t }}{%- else -%}{{ 'products.product.add_to_cart' | t }}{%- endif -%}
         {%- else -%}
           {{ 'products.product.sold_out' | t }}
         {%- endif -%}
@@ -749,7 +783,6 @@
       gap: 1.5rem;
       padding: 1.125rem var(--container-gutter);
       background: rgb(var(--background));
-      border-bottom: 1px solid rgb(var(--border-color));
     }
 
     .product-sticky-bar__info {
@@ -819,8 +852,19 @@
     {
       "type": "metafield_tabs",
       "name": "Product tabs (metafield)",
-      "limit": 1,
+      "limit": 2,
       "settings": [
+        {
+          "type": "select",
+          "id": "tabs_shown",
+          "label": "Tabs to show",
+          "options": [
+            { "value": "all", "label": "All" },
+            { "value": "details", "label": "All except pre-order information" },
+            { "value": "preorder", "label": "Pre-order information only" }
+          ],
+          "default": "all"
+        },
         {
           "type": "paragraph",
           "content": "Renders the tabs stored in the product metafield custom.accordions (JSON list of {title, html})."

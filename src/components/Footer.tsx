@@ -6,11 +6,12 @@ import { ChevronDown, InstagramIcon, TiktokIcon } from "./Icons";
 import styles from "./Footer.module.css";
 
 const links = [
-  { label: "Get In Touch", href: "/pages/contact" },
-  { label: "Privacy Policy", href: "/pages/privacy-policy" },
-  { label: "Shipping & Returns", href: "/pages/shipping-and-returns" },
   { label: "Our Promise", href: "/pages/a-page-of-her-own" },
+  { label: "Get In Touch", href: "/pages/contact" },
+  { label: "Pre-order Information", href: "/pages/pre-order-information" },
+  { label: "Shipping & Returns", href: "/pages/shipping-and-returns" },
   { label: "Returns Portal", href: "/pages/shipping-and-returns" },
+  { label: "Privacy Policy", href: "/pages/privacy-policy" },
 ];
 
 export default function Footer() {
@@ -83,11 +84,11 @@ export default function Footer() {
 
         <div className={styles.aside}>
           <button type="button" className={`${styles.localization} heading link-faded`}>
-            <img src="https://cdn.shopify.com/static/images/flags/gb.svg" alt="" width={20} height={15} />
+            <img src="/agende-demo/img/flag-gb.svg" alt="" width={20} height={15} />
             <span>United Kingdom (GBP £)</span>
             <ChevronDown />
           </button>
-          <p className={`${styles.copyright} heading text-subdued`}>© 2026 – AGENDES</p>
+          <p className={`${styles.copyright} heading text-subdued`}>© 2027 - AGENDES</p>
         </div>
       </div>
     </footer>

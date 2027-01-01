@@ -116,7 +116,7 @@
   </div>
 
   {%- comment -%} Same rolling pre-order date as the product page; fillPreorderDates() writes the date {%- endcomment -%}
-  {%- capture ship_label -%}<span data-preorder-ordinal data-offset-days="{{ settings.preorder_offset_days | default: 16 }}"></span>{%- endcapture -%}
+  {%- capture ship_label -%}<span style="text-transform: uppercase" data-preorder-ordinal data-offset-days="{{ settings.preorder_offset_days | default: 16 }}"></span>{%- endcapture -%}
   <script type="application/json" data-bya-products>
     [
       {%- assign first = true -%}
@@ -139,7 +139,7 @@
               {{ image | image_url: width: 900 | json }}{% unless forloop.last %},{% endunless %}
             {%- endfor -%}
           ],
-          "description": {{ product.description | replace: '5th October', ship_label | json }}
+          "description": {{ product.description | replace: '17TH JANUARY', ship_label | replace: '5th October', ship_label | json }}
         }
       {%- endfor -%}
     ]
@@ -598,7 +598,7 @@
 
   @media (min-width: 768px) {
     .bya__card-info {
-      padding: 16px;
+      padding: 28px 16px 16px;
     }
   }
 
@@ -939,6 +939,7 @@
       gap: 20px;
       padding: 20px;
       overflow: hidden;
+      border-radius: 5px;
       background: rgb(var(--cream));
       color: rgb(var(--bordeaux));
       border: 1px solid rgb(var(--line));

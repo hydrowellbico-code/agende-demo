@@ -11,11 +11,14 @@ export type Product = {
   createdAt: string;
   description: string;
   accordions: Accordion[];
+  /** Delivery rhythms offered as a subscription, in months (paper refills only). */
+  subscriptionMonths?: number[];
 };
 
 export type Collection = {
   handle: string;
   title: string;
+  description?: string;
   products: string[];
 };
 
@@ -44,12 +47,25 @@ export const shopMenu = [
   { label: "Agendas", href: collectionUrl("agendas") },
   { label: "Leather Inserts", href: collectionUrl("leather-inserts") },
   { label: "Paper Refills", href: collectionUrl("paper-inserts") },
+  { label: "Charms", href: collectionUrl("charms") },
   { label: "Shop All", href: collectionUrl("all-products") },
 ];
 
-/** Collections shown as tabs in the "pair it with" block of product pages. */
-export const pairingCollections = [
+/** Amount taken off each delivery of a subscription. */
+export const SUBSCRIPTION_DISCOUNT = 1;
+
+const pairingCollections = [
   { title: "Agendas", handle: "agendas" },
   { title: "Leather Inserts", handle: "leather-inserts" },
   { title: "Paper Refills", handle: "paper-inserts" },
 ];
+
+const LEATHER_INSERT_TYPES = ["Pouch Insert", "Whiteboard Insert", "Mirror Insert"];
+
+/** Tabs of the "pair it with" block: every family except the one the product belongs to. */
+export const getPairingCollections = ({ type }: Product) =>
+  pairingCollections.filter(({ handle }) => {
+    if (handle === "agendas") return type !== "Leather Agenda";
+    if (handle === "leather-inserts") return !LEATHER_INSERT_TYPES.includes(type);
+    return type !== "Paper Inserts";
+  });

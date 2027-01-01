@@ -58,7 +58,7 @@ export default function CartDrawer() {
         ) : (
           <>
             <ul className={styles.lines}>
-              {lines.map(({ key, product, quantity, components }) => (
+              {lines.map(({ key, product, quantity, components, plan }) => (
                 <li key={key} className={styles.line}>
                   <img src={product.images[0]} alt="" width={120} height={150} />
                   <div className={styles.lineInfo}>
@@ -67,6 +67,7 @@ export default function CartDrawer() {
                         {product.title}
                       </Link>
                       <span className="h6 text-subdued">{formatPrice(product.price)}</span>
+                      {plan && <p className="text-subdued">{plan}</p>}
                       {components && (
                         <ul className={styles.components}>
                           {components.map((item) => (

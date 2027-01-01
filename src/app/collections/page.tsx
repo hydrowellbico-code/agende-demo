@@ -7,6 +7,7 @@ export const metadata: Metadata = { title: "Collections" };
 
 const cards = [
   { title: "Agendas", handle: "agendas", image: "/agende-demo/img/products/the-agenda-chocolate-suede-launch-edition-1.jpg" },
+  { title: "Charms", handle: "charms", image: "/agende-demo/img/products/the-little-bow-1.jpg" },
   { title: "Leather Inserts", handle: "leather-inserts", image: "/agende-demo/img/pages/col-leather.jpg" },
   { title: "Paper Refills", handle: "paper-inserts", image: "/agende-demo/img/pages/col-paper.jpg" },
   { title: "Shop All", handle: "all-products", image: "/agende-demo/img/products/the-agenda-chocolate-suede-launch-edition-1.jpg" },

@@ -1,9 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { formatPrice, type Product } from "@/lib/products";
+import { formatPrice, productUrl, SUBSCRIPTION_DISCOUNT, type Product } from "@/lib/products";
 import { usePreorderDescription } from "@/lib/preorder";
-import { useCart } from "./CartProvider";
+import type { Swatches } from "@/lib/swatches";
+import { subscriptionPlanName, useCart } from "./CartProvider";
+import { QuestionIcon, ShopLogo } from "./Icons";
 import styles from "./ProductInfo.module.css";
 
 function Accordion({ title, html }: { title: string; html: string }) {
@@ -57,10 +60,80 @@ const PlusSmallIcon = () => (
   </svg>
 );
 
-export default function ProductInfo({ product }: { product: Product }) {
+/** Thumbnails linking to the same product in another colour (or to another paper refill) */
+function SwatchPicker({ swatches, handle }: { swatches: Swatches; handle: string }) {
+  const current = swatches.options.find((option) => option.handle === handle);
+  return (
+    <div className={styles.swatches}>
+      <p>
+        {swatches.label}: {current?.name}
+      </p>
+      <div className={styles.swatchList} role="group" aria-label={swatches.label}>
+        {swatches.options.map((option) => (
+          <Link
+            key={option.handle}
+            href={productUrl(option.handle)}
+            className={styles.swatch}
+            aria-label={option.name}
+            title={option.name}
+            aria-current={option.handle === handle ? "page" : undefined}
+          >
+            <img src={option.image} alt="" width={60} height={60} />
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+type SubscriptionPickerProps = {
+  product: Product;
+  months: number[];
+  selected: number | null;
+  onSelect: (months: number | null) => void;
+};
+
+function SubscriptionPicker({ product, months, selected, onSelect }: SubscriptionPickerProps) {
+  return (
+    <fieldset className={styles.subscription}>
+      <legend className="sr-only">Purchase options</legend>
+      <div className={styles.plans}>
+        <div className={styles.planGroup}>
+          <label className={styles.plan}>
+            <input type="radio" name="purchase-option" checked={selected === null} onChange={() => onSelect(null)} />
+            <span>One-time purchase</span>
+            <span className={styles.planPrice}>{formatPrice(product.price)} GBP</span>
+          </label>
+        </div>
+        <div className={styles.planGroup}>
+          <p>Subscribe</p>
+          {months.map((count) => (
+            <label key={count} className={`${styles.plan} ${styles.subscriptionPlan}`}>
+              <input
+                type="radio"
+                name="purchase-option"
+                checked={selected === count}
+                onChange={() => onSelect(count)}
+              />
+              <span>{subscriptionPlanName(count)}</span>
+              <span className={styles.planPrice}>{formatPrice(product.price - SUBSCRIPTION_DISCOUNT)} GBP</span>
+            </label>
+          ))}
+        </div>
+      </div>
+      <p className={styles.planNote}>Auto-renews, skip or cancel anytime.</p>
+    </fieldset>
+  );
+}
+
+/** Shop Pay only splits orders from this amount */
+const INSTALMENT_MINIMUM = 50;
+
+export default function ProductInfo({ product, swatches }: { product: Product; swatches: Swatches | null }) {
   const { add } = useCart();
   const description = usePreorderDescription(product.description);
   const [quantity, setQuantity] = useState(1);
+  const [subscription, setSubscription] = useState<number | null>(null);
   const [showStickyBar, setShowStickyBar] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
 
@@ -84,7 +157,9 @@ export default function ProductInfo({ product }: { product: Product }) {
     return () => observer.disconnect();
   }, []);
 
-  const installment = product.price >= 50 ? Math.round((product.price / 3) * 100) / 100 : null;
+  const swatchPicker = swatches && <SwatchPicker swatches={swatches} handle={product.handle} />;
+  // The full sets show their colours above the accordions, the other products below
+  const swatchesFirst = product.type === "";
 
   return (
     <>
@@ -94,12 +169,26 @@ export default function ProductInfo({ product }: { product: Product }) {
           <span className="sr-only">Sale price</span>
           {formatPrice(product.price)}
         </p>
-        {installment && (
-          <p className={styles.paymentTerms}>
-            Pay in 3 interest-free instalments of £{installment} with <span className={styles.shop}>shop</span>{" "}
-            <span className="link">Learn more</span>
-          </p>
-        )}
+        <p className={styles.paymentTerms}>
+          {product.price >= INSTALMENT_MINIMUM ? (
+            <>
+              Pay in 3 interest-free instalments of <b>£{(product.price / 3).toFixed(2)}</b>
+            </>
+          ) : (
+            <>
+              Pay in 3 interest-free instalments for orders over <b>£{INSTALMENT_MINIMUM.toFixed(2)}</b>
+            </>
+          )}{" "}
+          with{" "}
+          <span className={styles.shopGroup}>
+            <span className={styles.shopLogo}>
+              <ShopLogo />
+            </span>
+            <span className={styles.question}>
+              <QuestionIcon />
+            </span>
+          </span>
+        </p>
 
         <hr className={styles.separator} />
 
@@ -107,12 +196,25 @@ export default function ProductInfo({ product }: { product: Product }) {
           <div className={`prose ${styles.description}`} dangerouslySetInnerHTML={{ __html: description }} />
         )}
 
+        {swatchesFirst && swatchPicker}
+
         {product.accordions.length > 0 && (
           <div className={styles.accordionGroup}>
             {product.accordions.map((accordion) => (
               <Accordion key={accordion.title} {...accordion} />
             ))}
           </div>
+        )}
+
+        {!swatchesFirst && swatchPicker}
+
+        {product.subscriptionMonths && (
+          <SubscriptionPicker
+            product={product}
+            months={product.subscriptionMonths}
+            selected={subscription}
+            onSelect={setSubscription}
+          />
         )}
 
         <div className={styles.quantity}>
@@ -134,19 +236,30 @@ export default function ProductInfo({ product }: { product: Product }) {
         </div>
 
         <div className={styles.buyButtons} ref={formRef}>
-          <button type="button" className="button button--outline" onClick={() => add(product, quantity)}>
+          <button type="button" className="button button--outline" onClick={() => add(product, quantity, subscription)}>
             Add to cart
           </button>
           <button type="button" className={styles.shopPay}>
-            Buy with <span className={styles.shop}>shop</span>
+            Buy with <ShopLogo />
+            <span className={styles.pay}>Pay</span>
           </button>
           <button type="button" className={`link ${styles.morePayment}`}>
             More payment options
           </button>
+          {subscription && (
+            <p className={styles.recurringTerms}>
+              This item is a deferred, subscription, or recurring purchase. By continuing, I agree to the{" "}
+              <span className="link">cancellation policy</span> and authorize you to charge my payment method at the
+              prices, frequency and dates listed on this page until my order is fulfilled or I cancel, if permitted.
+            </p>
+          )}
         </div>
       </div>
 
-      <div className={`${styles.stickyBar} ${showStickyBar ? styles.stickyBarVisible : ""}`} aria-hidden={!showStickyBar}>
+      <div
+        className={`scheme-bordeaux ${styles.stickyBar} ${showStickyBar ? styles.stickyBarVisible : ""}`}
+        aria-hidden={!showStickyBar}
+      >
         <div className={styles.stickyInfo}>
           <img src={product.images[0]} alt="" width={60} height={75} />
           <div>
@@ -158,7 +271,7 @@ export default function ProductInfo({ product }: { product: Product }) {
           type="button"
           className={`button ${styles.stickyButton}`}
           tabIndex={showStickyBar ? 0 : -1}
-          onClick={() => add(product, quantity)}
+          onClick={() => add(product, quantity, subscription)}
         >
           Add to cart
         </button>

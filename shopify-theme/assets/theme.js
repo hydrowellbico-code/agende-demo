@@ -618,7 +618,7 @@
   });
 })();
 
-// Rolling pre-order date inside product descriptions ("Shipped before 22nd October").
+// Rolling pre-order date inside product descriptions ("… on or before 17th January", upper-cased by CSS).
 document.querySelectorAll('[data-preorder-ordinal]').forEach(function (el) {
   var days = parseInt(el.getAttribute('data-offset-days'), 10) || 16;
   var d = new Date();

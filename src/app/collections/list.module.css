@@ -10,7 +10,7 @@
 
 .list {
   --per-row: 1;
-  --gap: 1.25rem;
+  --gap: 1.5rem;
   display: flex;
   flex-wrap: wrap;
   gap: var(--gap);
@@ -19,7 +19,7 @@
 @media (min-width: 700px) {
   .list {
     --per-row: 2;
-    --gap: 1.5rem;
+    --gap: 1.875rem;
   }
 }
 
@@ -58,13 +58,13 @@
   grid-area: 1 / 1;
   z-index: 2;
   place-self: end start;
-  padding: 1.25rem;
+  padding: 0.5rem 1.25rem;
   color: #fff;
 }
 
 @media (min-width: 1000px) {
   .title {
-    padding: 3rem;
+    padding: 2.25rem 3rem;
   }
 }
 
