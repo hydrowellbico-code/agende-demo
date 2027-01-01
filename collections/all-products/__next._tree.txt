@@ -1,7 +1,9 @@
-:HL["/agende-demo/_next/static/chunks/0uj8yth4zxfee.css","style"]
-:HL["/agende-demo/_next/static/media/b22b8ffdd838db61-s.p.1invpuxep94a8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/agende-demo/_next/static/media/b6993172ae5d8694-s.p.2yk4qfuofiic3.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/agende-demo/_next/static/media/f0bd9438cd939e22-s.p.09hbj2qs2d6mm.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/agende-demo/_next/static/chunks/1wp_g5t26abw9.css","style"]
-:HL["/agende-demo/_next/static/chunks/3hbag2w9dvs_g.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"collections","param":null,"prefetchHints":4192,"slots":{"children":{"name":"handle","param":{"type":"d","key":"all-products","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"O-Y9x2ZR1dNxoE3mE-W-c"}
+:HL["/agende-demo/_next/static/chunks/2zbd7afctpeq_.css","style"]
+:HL["/agende-demo/_next/static/media/0e64cfb82a47c250-s.p.1lv8u_7b7mo9m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/agende-demo/_next/static/media/10db712d90c20090-s.p.3svv976vioyt8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/agende-demo/_next/static/media/221faba0970ae6e0-s.p.3skrc41owg6lo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/agende-demo/_next/static/media/97f7e3833b6cf3b1-s.p.3ic1n354ovw4w.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/agende-demo/_next/static/media/ef7be03ed7e60a63-s.p.3v7282xeqat89.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/agende-demo/_next/static/chunks/15r9z-ykz2p6s.css","style"]
+:HL["/agende-demo/_next/static/chunks/17yxror_ouzys.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"collections","param":null,"prefetchHints":4192,"slots":{"children":{"name":"handle","param":{"type":"d","key":"all-products","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"brEiS9Pq-qAeMrrYTn5i-"}
