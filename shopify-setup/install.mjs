@@ -5,7 +5,7 @@ import fs from "node:fs"; import os from "node:os"; import path from "node:path"
 import { execFile, execSync, spawnSync } from "node:child_process"; import { fileURLToPath } from "node:url";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), VERSION = "2026-04", THEME = "AGENDES 1.0.0";
-const MEDIA = "https://hydrowellbico-code.github.io"; // public copy of public/img
+const MEDIA = "https://raw.githubusercontent.com/hydrowellbico-code/agende-demo/main/public"; // public/img on GitHub
 const SCOPES = "read_products,write_products,read_files,write_files,read_themes,write_themes,read_content,write_content,read_online_store_navigation,write_online_store_navigation,read_online_store_pages,write_online_store_pages,read_publications,write_publications";
 const store = process.argv[process.argv.indexOf("--store") + 1];
 if (!process.argv.includes("--store") || !/^[a-z0-9-]+\.myshopify\.com$/.test(store)) { console.error("Usage : node shopify-setup/install.mjs --store ma-boutique.myshopify.com"); process.exit(1); }
@@ -50,7 +50,7 @@ try {
   const products = index(s.products.nodes), colls = index(s.collections.nodes), pageIds = index(s.pages.nodes), menus = index(s.menus.nodes);
   const mine = catalog.products.filter((p) => !products[p.handle]);
 
-  if (!s.files.nodes.length) await run("Logo", `mutation($files:[FileCreateInput!]!){fileCreate(files:$files){files{id} userErrors{message}}}`, { files: [{ filename: "AGENDES_creme.png", contentType: "IMAGE", alt: "AGENDES", originalSource: `${MEDIA}/agende-demo/img/agendes-logo-creme.png` }] });
+  if (!s.files.nodes.length) await run("Logo", `mutation($files:[FileCreateInput!]!){fileCreate(files:$files){files{id} userErrors{message}}}`, { files: [{ filename: "AGENDES_creme.png", contentType: "IMAGE", alt: "AGENDES", originalSource: `${MEDIA}/img/agendes-logo-creme.png` }] });
 
   let next = 0, done = 0;
   await Promise.all([0, 1, 2].map(async () => { while (next < mine.length) {
@@ -61,7 +61,7 @@ try {
         title: p.title, handle: p.handle, descriptionHtml: local(p.description), vendor: "AGENDES", productType: p.type || (sets.has(p.handle) ? "Full Set" : ""), status: "ACTIVE",
         productOptions: [{ name: "Title", position: 1, values: [{ name: "Default Title" }] }],
         variants: [{ optionValues: [{ optionName: "Title", name: "Default Title" }], price: p.price.toFixed(2) }],
-        files: p.images.map((i) => ({ originalSource: MEDIA + i, contentType: "IMAGE", alt: p.title })),
+        files: p.images.map((i) => ({ originalSource: MEDIA + i.replace("/agende-demo", ""), contentType: "IMAGE", alt: p.title })),
         metafields: tabs.length ? [{ namespace: "custom", key: "accordions", type: "json", value: JSON.stringify(tabs) }] : [],
       } });
       if (d.productSet.product) products[p.handle] = d.productSet.product.id;
