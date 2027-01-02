@@ -4,6 +4,7 @@ import CartDrawer from "@/components/CartDrawer";
 import { CartProvider } from "@/components/CartProvider";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import VipTeaser from "@/components/VipTeaser";
 import "./globals.css";
 
 // Same families as the live store since its January 2027 refresh.
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main>{children}</main>
           <Footer />
           <CartDrawer />
+          <VipTeaser />
         </CartProvider>
       </body>
     </html>
